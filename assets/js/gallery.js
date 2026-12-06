@@ -131,7 +131,8 @@ function createLightboxModal() {
   document.body.appendChild(modal);
 
   // Close button listener
-  modal.querySelector('.lightbox-close-btn').addEventListener('click', closeLightbox);
+  const closeBtn = modal.querySelector('.lightbox-close-btn');
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
 
   // Outside click to close
   modal.addEventListener('click', (e) => {
@@ -141,15 +142,21 @@ function createLightboxModal() {
   });
 
   // Next / Prev buttons
-  modal.querySelector('.lightbox-nav-prev').addEventListener('click', (e) => {
-    e.stopPropagation();
-    navigateLightbox(-1);
-  });
+  const prevBtn = modal.querySelector('.lightbox-nav-prev');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateLightbox(-1);
+    });
+  }
 
-  modal.querySelector('.lightbox-nav-next').addEventListener('click', (e) => {
-    e.stopPropagation();
-    navigateLightbox(1);
-  });
+  const nextBtn = modal.querySelector('.lightbox-nav-next');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigateLightbox(1);
+    });
+  }
 
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {

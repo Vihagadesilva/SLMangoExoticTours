@@ -28,7 +28,7 @@ function initContactForm() {
 
 /**
  * Prefills Tour or Vehicle interest dropdown from URL parameters
- * Example: contact.html?tour=classic-sri-lanka or contact.html?vehicle=kdh-van
+ * Example: contact.html?tour=golden-pearl-of-sri-lanka or contact.html?vehicle=kdh-van
  */
 function prefillFromQueryParams(form) {
   const params = new URLSearchParams(window.location.search);
@@ -170,30 +170,30 @@ function showSubmissionActionModal(payload, formattedText) {
     modal.id = 'submission-handoff-modal';
     modal.className = 'lightbox-modal';
     modal.innerHTML = `
-      <div class="lightbox-dialog" style="background:#FFFFFF; border-radius:14px; padding:2.5rem; max-width:540px; text-align:left; color:#123B52; box-shadow:0 20px 60px rgba(0,0,0,0.3);">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Official Logo" style="width:76px; height:auto; display:block; margin:0 auto 1.25rem; filter:drop-shadow(0 4px 12px rgba(200,164,106,0.35));">
-        <h3 style="font-size:1.4rem; margin-bottom:0.75rem; color:#123B52; text-align:center;">Your Trip Details Are Ready</h3>
-        <p style="font-size:0.95rem; color:#617782; margin-bottom:1.5rem; line-height:1.6; text-align:center;">
+      <div class="lightbox-dialog" style="background:#FFFFFF; border-radius:8px; padding:2.5rem; max-width:540px; text-align:left; color:#303532; border:1px solid #E7E8E3; box-shadow:0 12px 32px rgba(23,59,53,0.16);">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Official Logo" style="width:72px; height:auto; display:block; margin:0 auto 1.25rem;">
+        <h3 style="font-size:1.4rem; margin-bottom:0.75rem; color:#173B35; text-align:center;">Your Trip Details Are Ready</h3>
+        <p style="font-size:0.95rem; color:#737A75; margin-bottom:1.5rem; line-height:1.6; text-align:center;">
           Thank you, <strong>${payload.name}</strong>! As a direct tour operator, we handle your enquiry with genuine human care. Please choose your preferred way to transmit your request:
         </p>
         
         <div style="display:flex; flex-direction:column; gap:0.85rem; margin-bottom:1.5rem;">
           <a id="handoff-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" 
-             class="btn btn-primary btn-lg" style="width:100%; text-align:center; background:#25D366; border-color:#25D366;">
+             class="btn btn-primary btn-lg" style="width:100%; text-align:center; background:#173B35; border-color:#173B35; color:#FFFFFF;">
             Send Instantly via WhatsApp
           </a>
 
           <a id="handoff-email-btn" href="#" 
-             class="btn btn-navy btn-lg" style="width:100%; text-align:center;">
+             class="btn btn-secondary btn-lg" style="width:100%; text-align:center;">
             Send via Direct Email
           </a>
         </div>
 
-        <p style="font-size:0.8rem; color:#8EACB9; line-height:1.45; text-align:center;">
+        <p style="font-size:0.8rem; color:#737A75; line-height:1.45; text-align:center;">
           Our tour director reviews all requests directly and replies within a few hours (Sri Lanka Time UTC+05:30).
         </p>
 
-        <button id="handoff-cancel-btn" style="margin-top:1rem; width:100%; background:none; border:none; color:#617782; cursor:pointer; font-size:0.85rem; text-decoration:underline;">
+        <button id="handoff-cancel-btn" style="margin-top:1rem; width:100%; background:none; border:none; color:#737A75; cursor:pointer; font-size:0.85rem; text-decoration:underline;">
           Close and Edit Form
         </button>
       </div>

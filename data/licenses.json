@@ -1,6 +1,6 @@
 [
   {
-    "file": "assets/images/hero/hero-home.jpg",
+    "file": "assets/images/hero/hero-home-sigiriya.jpg",
     "location": "Sigiriya, Central Province",
     "caption": "Dawn over Sigiriya Rock Fortress rising through the morning mist in the central plains",
     "wikimedia_title": "File:Sigiriya Rock Fortress View from Pidurangala Rock.jpg",
@@ -171,7 +171,7 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Toyota_PREMIO_2.0G_2WD_(ZRT261)_front.JPG"
   },
   {
-    "file": "assets/images/vehicles/kdh-van.jpg",
+    "file": "assets/images/vehicles/kdh-high-roof.jpg",
     "location": "Private Fleet, Sri Lanka",
     "caption": "Spacious Toyota HiAce KDH luxury high-roof passenger van with dual climate control",
     "wikimedia_title": "File:Sri Lanka, Kurunegala District, Ibbagamuwa (3).JPG",
@@ -477,5 +477,230 @@
     "license": "CC BY-SA 3.0",
     "artist": "Saqib Qayyum",
     "source_url": "https://commons.wikimedia.org/wiki/File:Bandaranaike_International_Airport.JPG"
+  },
+  {
+    "file": "assets/images/destinations/colombo.jpg",
+    "location": "Panoramic view of Colombo skyline and Indian Ocean coastline",
+    "caption": "Sri Lanka's vibrant ocean metropolis blending modern architecture and colonial coastal heritage.",
+    "wikimedia_title": "File:A view of Colombo's skyline from the Lotus Tower.jpg",
+    "license": "CC0",
+    "artist": "Thilina Alagiyawanna",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/A_view_of_Colombo%27s_skyline_from_the_Lotus_Tower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/colombo-independence-hall.jpg",
+    "location": "Independence Memorial Hall in Colombo",
+    "caption": "Colonial stone hall and national monument commemorating Sri Lankan independence in Colombo.",
+    "wikimedia_title": "File:Colombo-independence memory hall1.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "No machine-readable author provided. Jolle~commonswiki assumed (based on copyright claims).",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Colombo-independence_memory_hall1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/gangaramaya-temple.jpg",
+    "location": "Seema Malaka temple on Beira Lake in Colombo",
+    "caption": "The serene Seema Malaka water pavilion designed by Geoffrey Bawa on Beira Lake.",
+    "wikimedia_title": "File:Colombo Temple bouddhiste de Gangaramaya (15).JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Pierre André Leclercq",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Colombo_Temple_bouddhiste_de_Gangaramaya_%2815%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/nine-arch-bridge.jpg",
+    "location": "Demodara Nine Arch Bridge spanning lush emerald valley in Ella",
+    "caption": "Iconic 1921 colonial stone viaduct spanning the emerald tea valley between Ella and Demodara.",
+    "wikimedia_title": "File:Nine Arch Bridge in Demodara, Sri Lanka.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nicola perera 1998",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Nine_Arch_Bridge_in_Demodara%2C_Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/nuwara-eliya-post-office.jpg",
+    "location": "Colonial red-brick Tudor Post Office in Nuwara Eliya",
+    "caption": "Historic 1894 Victorian red-brick post office with clock spire in Nuwara Eliya.",
+    "wikimedia_title": "File:Post office of Nuwara Eliya..JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "L Manju",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Post_office_of_Nuwara_Eliya..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/gregory-lake.jpg",
+    "location": "Scenic waters of Lake Gregory in Nuwara Eliya",
+    "caption": "Tranquil mountain waters and scenic waterfront parklands of Lake Gregory in the central highlands.",
+    "wikimedia_title": "File:Gregory lake nuwara eliya.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Nisal Senanayaka",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Gregory_lake_nuwara_eliya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/seetha-amman-temple.jpg",
+    "location": "Colorful Hindu Kovil of Seetha Amman Temple in Seetha Eliya",
+    "caption": "Vibrant hillside temple dedicated to Goddess Sita nestled beside the stream in Seetha Eliya.",
+    "wikimedia_title": "File:Seetha amman temple-3-seetha eliya-nuwara eliya-Sri Lanka.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Yercaud-elango",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Seetha_amman_temple-3-seetha_eliya-nuwara_eliya-Sri_Lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/hakgala-gardens.jpg",
+    "location": "Subtropical flora and manicured lawns of Hakgala Botanical Garden",
+    "caption": "Highland botanical sanctuary founded in 1861, renowned for subtropical roses and cloud-forest ferns.",
+    "wikimedia_title": "File:Hakgala Botanical Garden.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Own work of Buddhika Mawella",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Hakgala_Botanical_Garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/hanuman-temple-ramboda.jpg",
+    "location": "Sri Bhakta Hanuman Temple overlooking mountain valley in Ramboda",
+    "caption": "Spiritual mountain temple dedicated to Lord Hanuman perched with sweeping vistas above Ramboda Falls.",
+    "wikimedia_title": "File:Near to Shri Bhakta Hanuman Temple, Nuwara Eliya.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Geetha Ariyathasan",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Near_to_Shri_Bhakta_Hanuman_Temple%2C_Nuwara_Eliya.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/ruwanwelisaya.jpg",
+    "location": "The monumental white dome of Ruwanwelisaya Stupa in Anuradhapura",
+    "caption": "Sacred 2nd-century BC white stupa built by King Dutugemunu in the ancient capital of Anuradhapura.",
+    "wikimedia_title": "File:Ruwanwelisaya Stupa Anuradhapura 2017-10-15 (5).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Z thomas",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Ruwanwelisaya_Stupa_Anuradhapura_2017-10-15_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/sri-maha-bodhi.jpg",
+    "location": "Sacred Jaya Sri Maha Bodhi tree in Anuradhapura",
+    "caption": "The oldest historically authenticated living planted tree in the world, brought to Sri Lanka in 288 BC.",
+    "wikimedia_title": "File:Anuradhapura Bo Tree at Jaya Sri Maha Bodhi.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Bernard Gagnon",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anuradhapura_Bo_Tree_at_Jaya_Sri_Maha_Bodhi.jpg"
+  },
+  {
+    "file": "assets/images/destinations/polonnaruwa-vatadage.jpg",
+    "location": "Circular stone relic house of the Vatadage in Polonnaruwa",
+    "caption": "Magnificent 12th-century circular relic house with concentric stone colonnades and moonstones.",
+    "wikimedia_title": "File:Polonnaruwa Vatadage.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Simon Frost",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Polonnaruwa_Vatadage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/gal-vihara.jpg",
+    "location": "Monumental rock-cut granite Buddha statues at Gal Vihara Polonnaruwa",
+    "caption": "Colossal 12th-century rock-cut Buddha images carved into a single slab of granite by King Parakramabahu I.",
+    "wikimedia_title": "File:Gal Vihara- Reclining image(js).jpg",
+    "license": "CC BY 3.0",
+    "artist": "Jerzy Strzelecki",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Gal_Vihara-_Reclining_image%28js%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/minneriya-elephants.jpg",
+    "location": "Herd of wild Asian elephants gathered around Minneriya reservoir",
+    "caption": "The world-famous Elephant Gathering where hundreds of wild Asian elephants congregate around the ancient tank.",
+    "wikimedia_title": "File:Elephants gather for water in the plains at Minneriya National Park in Sri Lanka. It is one of the largest gathering of - Flickr - Al Jazeera English.jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Al Jazeera English",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Elephants_gather_for_water_in_the_plains_at_Minneriya_National_Park_in_Sri_Lanka._It_is_one_of_the_largest_gathering_of_-_Flickr_-_Al_Jazeera_English.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/pinnawala-river-bathing.jpg",
+    "location": "Elephants bathing in the Maha Oya river at Pinnawala",
+    "caption": "Gentle herd of rescued Asian elephants cooling off and bathing in the flowing waters of Maha Oya.",
+    "wikimedia_title": "File:Pinnawala Elephant Orphanage 58.JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Cherubino",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Pinnawala_Elephant_Orphanage_58.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/whale-watching-mirissa.jpg",
+    "location": "Blue whale tail fluke surfacing in the deep waters off Mirissa",
+    "caption": "Encountering majestic blue whales and spinner dolphins in their natural deep-ocean migratory corridor off Mirissa.",
+    "wikimedia_title": "File:20160130 Sri Lanka 4271 crop Indian Ocean sRGB (25744960026).jpg",
+    "license": "CC BY-SA 2.0",
+    "artist": "Dan Lundberg",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/20160130_Sri_Lanka_4271_crop_Indian_Ocean_sRGB_%2825744960026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/bentota-beach.jpg",
+    "location": "Golden sands and swaying coconut palms along Bentota Beach",
+    "caption": "Golden-sand beaches and calm turquoise waters along Sri Lanka's premier southwest water sports haven.",
+    "wikimedia_title": "File:Sri Lanka, Bentota, beach (1).JPG",
+    "license": "CC BY-SA 3.0",
+    "artist": "Vincent van Zeijst",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Sri_Lanka%2C_Bentota%2C_beach_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/kitulgala-rafting.jpg",
+    "location": "White-water rafting crew navigating rapids on the Kelani River in Kitulgala",
+    "caption": "Thrilling white-water rafting through Grade 2 and 3 rapids enclosed by lush tropical rainforest in Kitulgala.",
+    "wikimedia_title": "File:KitulgalaRafting-March2013-01.JPG",
+    "license": "CC BY-SA 4.0",
+    "artist": "Rehman Abubakr",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/KitulgalaRafting-March2013-01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/udawalawe-transit-home.jpg",
+    "location": "Orphaned baby elephants receiving milk at Udawalawe Elephant Transit Home",
+    "caption": "Rehabilitating and feeding orphaned juvenile elephants prior to their release back into the wild.",
+    "wikimedia_title": "File:Udawalawe Elephant Transit Home 2017-10-27 (8).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Z thomas",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Udawalawe_Elephant_Transit_Home_2017-10-27_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/yala-leopard.jpg",
+    "location": "Wild Sri Lankan leopard resting atop a granite outcrop in Yala National Park",
+    "caption": "Encountering the apex predator of Ceylon — the rare and elusive Sri Lankan leopard (Panthera pardus kotiya).",
+    "wikimedia_title": "File:Sri Lankan Leopard (Panthera pardus kotiya).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Senalfernando",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Sri_Lankan_Leopard_%28Panthera_pardus_kotiya%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/matale-kovil.jpg",
+    "location": "Intricate ornate gopuram of Sri Muthumariamman Hindu Temple in Matale",
+    "caption": "Towering ornate Hindu gopuram adorned with thousands of vibrant sculpted deities in Matale.",
+    "wikimedia_title": "File:Muthumariamman tempel matale 2017-10-18 (8).jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Z thomas",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Muthumariamman_tempel_matale_2017-10-18_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/nalanda-gedige.jpg",
+    "location": "Ancient stone temple of Nalanda Gedige in Matale",
+    "caption": "Unique 8th-century stone temple blending Tantric Buddhist and Dravidian Hindu architecture at the geographic center of Sri Lanka.",
+    "wikimedia_title": "File:Nalanda Gedige - top.jpg",
+    "license": "CC BY-SA 3.0",
+    "artist": "Anton Croos",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Nalanda_Gedige_-_top.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/destinations/worlds-end.jpg",
+    "location": "Dramatic sheer precipice of World's End at Horton Plains National Park",
+    "caption": "The sheer 870-meter vertical drop of World's End overlooking tea valleys and the distant southern sea.",
+    "wikimedia_title": "File:Worlds end in horton plains in sri lanka.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Pamuditha2000",
+    "source_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Worlds_end_in_horton_plains_in_sri_lanka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  {
+    "file": "assets/images/tours/ceylon-romance/kandy-evening.jpg",
+    "location": "Kandy Lake & Temple of the Sacred Tooth Relic at night, Kandy",
+    "caption": "Illuminated Temple of the Sacred Tooth Relic reflecting across tranquil Kandy Lake at dusk.",
+    "wikimedia_title": "File:Kandy_by_night.jpg",
+    "license": "CC BY-SA 4.0",
+    "artist": "Wikimedia Commons Contributor",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kandy_by_night.jpg"
+  },
+  {
+    "file": "assets/images/tours/ceylon-romance/unawatuna-sunset.jpg",
+    "location": "Southern tropical coastline of Sri Lanka at sunset",
+    "caption": "Warm twilight skies framed by tropical palms along the southern coast.",
+    "wikimedia_title": "File:Colorful_sky_during_sunset_(Unsplash).jpg",
+    "license": "CC0 / Unsplash",
+    "artist": "Unsplash via Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Colorful_sky_during_sunset_(Unsplash).jpg"
   }
 ]

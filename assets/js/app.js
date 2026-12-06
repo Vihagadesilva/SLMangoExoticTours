@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeroVideo();
   initWondersOfCeylon();
   initSharedGalleryPreviews();
+  initFloating3DReviews();
   initFleetFilter();
   initCurrentYear();
 });
@@ -247,14 +248,33 @@ const FLOATING_3D_DESTINATIONS = [
 /**
  * Initializes and mounts the Floating Cinematic 3D Horizontal Gallery Carousel
  */
-function initFloating3DGallery() {
+function initFloating3DGallery(customItems, forceRefresh = false) {
   const mounts = document.querySelectorAll('.floating-3d-gallery-mount, .shared-gallery-preview-mount');
   if (!mounts.length) return;
 
-  const items = FLOATING_3D_DESTINATIONS;
+  const rawItems = (Array.isArray(customItems) && customItems.length)
+    ? customItems
+    : (window.activeTourDestinationGallery && window.activeTourDestinationGallery.length)
+      ? window.activeTourDestinationGallery
+      : FLOATING_3D_DESTINATIONS;
+
+  const items = rawItems.map(item => ({
+    title: item.title,
+    region: item.region || item.categoryLabel || 'Sri Lanka',
+    pill: item.pill || item.category || 'Scenic Highlight',
+    desc: item.desc || item.caption || '',
+    image: item.image || item.thumb || item.src,
+    alt: item.alt || item.title
+  }));
   const total = items.length;
 
   mounts.forEach(mount => {
+    // Prevent duplicate mounting if already initialized unless forced
+    if (mount.querySelector('.gallery-3d-stage')) {
+      if (!forceRefresh && !customItems) return;
+      mount.innerHTML = '';
+    }
+
     let activeIndex = 0;
     let autoplayTimer = null;
     let isDragging = false;
@@ -362,9 +382,7 @@ function initFloating3DGallery() {
 
         if (absDiff === 0) {
           // Center Active Card
-          const calcTiltX = tiltX * 7;
-          const calcTiltY = -tiltY * 5;
-          card.style.transform = `translateX(0%) translateZ(0px) rotateY(${calcTiltX}deg) rotateX(${calcTiltY}deg) scale(1)`;
+          card.style.transform = `translateX(0%) translateZ(0px) scale(1)`;
           card.style.opacity = '1';
           card.style.zIndex = '12';
           card.style.filter = 'none';
@@ -506,19 +524,7 @@ function initFloating3DGallery() {
     viewport.addEventListener('pointerup', handlePointerEnd);
     viewport.addEventListener('pointercancel', handlePointerEnd);
 
-    // Dynamic 3D Mouse Parallax Tilt on Active Card
-    stage.addEventListener('mousemove', (e) => {
-      if (isDragging) return;
-      const rect = stage.getBoundingClientRect();
-      const normX = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
-      const normY = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
-      updateTransforms(Math.max(-1, Math.min(1, normX)), Math.max(-1, Math.min(1, normY)));
-    });
-
-    stage.addEventListener('mouseleave', () => {
-      updateTransforms(0, 0);
-      startAutoplay();
-    });
+    stage.addEventListener('mouseleave', startAutoplay);
 
     stage.addEventListener('mouseenter', stopAutoplay);
     stage.addEventListener('focusin', stopAutoplay);
@@ -563,6 +569,11 @@ function initFloating3DGallery() {
  */
 function initSharedGalleryPreviews() {
   initFloating3DGallery();
+}
+
+if (typeof window !== 'undefined') {
+  window.initFloating3DGallery = initFloating3DGallery;
+  window.initSharedGalleryPreviews = initSharedGalleryPreviews;
 }
 
 /**
@@ -1199,7 +1210,7 @@ function initHeroVideo() {
         video.muted = false;
         video.volume = 1.0;
         if (video.paused) {
-          video.play().catch(() => {});
+          video.play().catch(() => { });
         }
       } else {
         video.muted = true;
@@ -1221,7 +1232,7 @@ function initHeroVideo() {
         video.play().then(() => {
           updateVideoUI(true);
           hidePoster();
-        }).catch(() => {});
+        }).catch(() => { });
       } else {
         video.pause();
         updateVideoUI(false);
@@ -1242,7 +1253,7 @@ function initHeroVideo() {
         video.play().then(() => {
           updateVideoUI(true);
           hidePoster();
-        }).catch(() => {});
+        }).catch(() => { });
       }
     }
   });
@@ -1262,7 +1273,7 @@ function initFleetFilter() {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const targetFilter = btn.getAttribute('data-fleet-filter');
-      
+
       filterBtns.forEach(b => {
         b.classList.remove('is-active');
         b.setAttribute('aria-selected', 'false');
@@ -1287,4 +1298,428 @@ function initFleetFilter() {
       });
     });
   });
+}
+
+
+/**
+ * --------------------------------------------------------------------------
+ * Curated Dataset of International Guest Reviews with SVG Country Flags
+ * --------------------------------------------------------------------------
+ */
+const FLOATING_3D_REVIEWS = [
+  {
+    id: "review-uk",
+    countryKey: "uk",
+    countryCode: "GB",
+    countryName: "United Kingdom",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 60 30" width="24" height="16" aria-hidden="true"><clipPath id="uk-flag-card"><path d="M0 0v30h60V0z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-flag-card)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>`,
+    guestName: "Arthur & Eleanor Pendelton",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Transportation Comfort & Chauffeur Excellence",
+    quote: "Our chauffeur's safe, courteous driving through the winding mountain roads from Kandy to Nuwara Eliya made our journey completely stress-free. The vehicle was immaculate every morning, with cool air-conditioning and plenty of space for our luggage. Exceptional professional care throughout.",
+    tourRoute: "The Golden Pearl of Sri Lanka (14 Days)"
+  },
+  {
+    id: "review-de",
+    countryKey: "de",
+    countryCode: "DE",
+    countryName: "Germany",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 5 3" width="24" height="16" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>`,
+    guestName: "Dr. Markus & Hanna Weber",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Cultural Heritage & Ancient Architecture",
+    quote: "Climbing Sigiriya Rock Fortress at sunrise and exploring the ancient Dambulla Cave Temples with our licensed guide brought Sri Lanka's deep history alive. Every hotel transfer was punctual, communication was flawless, and the daily pacing was thoughtful and respectful.",
+    tourRoute: "Cultural Heritage & Ancient Wonders"
+  },
+  {
+    id: "review-in",
+    countryKey: "in",
+    countryCode: "IN",
+    countryName: "India",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 225 150" width="24" height="16" aria-hidden="true"><rect width="225" height="50" fill="#FF9933"/><rect width="225" height="50" y="50" fill="#FFFFFF"/><rect width="225" height="50" y="100" fill="#128807"/><circle cx="112.5" cy="75" r="20" fill="none" stroke="#000080" stroke-width="3.5"/><circle cx="112.5" cy="75" r="4" fill="#000080"/></svg>`,
+    guestName: "Rajesh & Priya Sundaram",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Personalized Family Travel & Authentic Flavours",
+    quote: "Travelling with elderly parents and young children required genuine flexibility. The team arranged comfortable vehicle transfers, reliable vegetarian dining options, and gentle scenic walks. The traditional village lunch in Habarana was an absolute highlight for our entire family.",
+    tourRoute: "Bespoke Family Discovery Journey"
+  },
+  {
+    id: "review-au",
+    countryKey: "au",
+    countryCode: "AU",
+    countryName: "Australia",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 60 30" width="24" height="16" aria-hidden="true"><rect width="60" height="30" fill="#00008B"/><path d="M0 0v15h30V0z" fill="#012169"/><path d="M0 0l30 15m0-15L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15m0-15L0 15" stroke="#C8102E" stroke-width="2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="3"/><circle cx="45" cy="7" r="1.8" fill="#fff"/><circle cx="50" cy="12" r="1.8" fill="#fff"/><circle cx="45" cy="21" r="1.8" fill="#fff"/><circle cx="40" cy="14" r="1.8" fill="#fff"/><circle cx="15" cy="22" r="3" fill="#fff"/></svg>`,
+    guestName: "Liam & Chloe Campbell",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Wildlife Safari & Mountain Adventures",
+    quote: "Seeing wild elephant herds in Udawalawe at dusk and hiking Little Adam's Peak above the morning clouds in Ella exceeded all expectations. Having a dedicated private vehicle allowed us to stop spontaneously whenever we spotted scenic viewpoints and waterfalls.",
+    tourRoute: "Silver Isle Explorer (10 Days)"
+  },
+  {
+    id: "review-fr",
+    countryKey: "fr",
+    countryCode: "FR",
+    countryName: "France",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="1" height="2" x="0" fill="#002654"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#CE1126"/></svg>`,
+    guestName: "Camille & Julien Moreau",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Scenic Train Journey & Coastal Serenity",
+    quote: "The scenic train journey through emerald tea estates from Nanu Oya to Ella was magical. Our chauffeur met us directly on the station platform with our bags ready. Exploring the colonial architecture of Galle Fort and sunset in Mirissa were truly unforgettable.",
+    tourRoute: "Tea Hills & Golden Southern Coast"
+  },
+  {
+    id: "review-ca",
+    countryKey: "ca",
+    countryCode: "CA",
+    countryName: "Canada",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 20 10" width="24" height="16" aria-hidden="true"><rect width="5" height="10" fill="#FF0000"/><rect width="10" height="10" x="5" fill="#FFFFFF"/><rect width="5" height="10" x="15" fill="#FF0000"/><path d="M10 2l.8 1.8 1.8-.4-.8 1.4 1.4.8-1.7.5.3 1.9-1.3-.8-.5 1.8-.5-1.8-1.3.8.3-1.9-1.7-.5 1.4-.8-.8-1.4 1.8.4z" fill="#FF0000"/></svg>`,
+    guestName: "David & Sarah Tremblay",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Transparent Arrangements & Seamless Coordination",
+    quote: "From our initial WhatsApp enquiry to our airport departure, every detail was handled with complete clarity. No hidden costs, no hurried detours to tourist shops—just honest, dependable coordination, superb hospitality, and unforgettable island memories.",
+    tourRoute: "Complete Sri Lanka Grand Odyssey (12 Days)"
+  },
+  {
+    id: "review-nl",
+    countryKey: "nl",
+    countryCode: "NL",
+    countryName: "Netherlands",
+    flagSvg: `<svg class="country-flag-svg" viewBox="0 0 9 6" width="24" height="16" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg>`,
+    guestName: "Bram & Sophie van der Meer",
+    sampleTag: "Illustrative Sample Profile",
+    rating: "5.0 / 5.0",
+    aspect: "Eco-Tourism & Responsible Exploration",
+    quote: "We deeply appreciated the strong emphasis on ethical wildlife observation and conservation-conscious excursions. The boat safari along the Madu River mangroves was peaceful, rich with biodiversity, and conducted with profound respect for the natural environment.",
+    tourRoute: "Wildlife & Rainforest Expeditions"
+  }
+];
+
+/**
+ * Initializes and mounts the Floating Cinematic 3D Reviews Carousel with Country Flags
+ */
+function initFloating3DReviews() {
+  const mount = document.getElementById('reviews-3d-mount') || document.querySelector('.reviews-3d-stage-mount');
+  if (!mount) return;
+  if (mount.querySelector('.reviews-3d-stage')) return; // Prevent duplicate mount
+
+  const items = FLOATING_3D_REVIEWS;
+  const total = items.length;
+  let activeIndex = 0;
+  let autoplayTimer = null;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragDeltaX = 0;
+
+  // Create 3D Stage Markup
+  const stage = document.createElement('div');
+  stage.className = 'reviews-3d-stage';
+  stage.setAttribute('role', 'region');
+  stage.setAttribute('aria-roledescription', 'carousel');
+  stage.setAttribute('aria-label', 'International Guest Reviews 3D Carousel');
+  stage.tabIndex = 0;
+
+  stage.innerHTML = `
+    <button class="reviews-3d-nav-btn reviews-3d-nav-prev" aria-label="Previous guest review" title="Previous review">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="reviews-3d-viewport"></div>
+
+    <button class="reviews-3d-nav-btn reviews-3d-nav-next" aria-label="Next guest review" title="Next review">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="reviews-3d-pagination" role="tablist" aria-label="Guest review pagination"></div>
+  `;
+
+  const viewport = stage.querySelector('.reviews-3d-viewport');
+  const pagination = stage.querySelector('.reviews-3d-pagination');
+  const prevBtn = stage.querySelector('.reviews-3d-nav-prev');
+  const nextBtn = stage.querySelector('.reviews-3d-nav-next');
+  const filterBtns = document.querySelectorAll('.reviews-filter-btn');
+
+  // Build Review Cards & Pagination Dots
+  items.forEach((item, index) => {
+    const card = document.createElement('article');
+    card.className = 'reviews-3d-card';
+    card.setAttribute('data-index', index);
+    card.setAttribute('data-country', item.countryKey);
+    card.setAttribute('aria-label', `Review by ${item.guestName} from ${item.countryName}`);
+
+    card.innerHTML = `
+      <div class="reviews-3d-card-inner">
+        <div>
+          <div class="reviews-3d-card-header">
+            <div class="reviews-country-pill">
+              ${item.flagSvg}
+              <span class="reviews-country-code">${item.countryCode}</span>
+              <span>${item.countryName}</span>
+            </div>
+            <div class="reviews-stars-row" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span class="reviews-rating-num">${item.rating}</span>
+            </div>
+          </div>
+
+          <div class="reviews-guest-info">
+            <h3 class="reviews-guest-title">${item.guestName}</h3>
+            <span class="reviews-sample-badge">${item.sampleTag}</span>
+          </div>
+
+          <div class="reviews-aspect-pill">
+            <span class="reviews-aspect-dot"></span>
+            <span>${item.aspect}</span>
+          </div>
+
+          <p class="reviews-quote-text">
+            &ldquo;${item.quote}&rdquo;
+          </p>
+        </div>
+
+        <div class="reviews-3d-card-footer">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <span>Itinerary: ${item.tourRoute}</span>
+        </div>
+      </div>
+    `;
+
+    viewport.appendChild(card);
+
+    // Pagination Dot
+    const dot = document.createElement('button');
+    dot.className = `reviews-3d-dot ${index === 0 ? 'is-active' : ''}`;
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Go to review from ${item.countryName}`);
+    dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+    dot.addEventListener('click', () => goTo(index));
+    pagination.appendChild(dot);
+  });
+
+  const cardElements = viewport.querySelectorAll('.reviews-3d-card');
+  const dotElements = pagination.querySelectorAll('.reviews-3d-dot');
+
+  /**
+   * Calculates and applies 3D transforms, rotation angles, depth scaling and opacity
+   */
+  function updateTransforms() {
+    const isMobile = window.innerWidth <= 768;
+    const spacingX = isMobile ? 80 : 68;
+    const depthZ = isMobile ? 95 : 125;
+    const rotY = isMobile ? 14 : 18;
+
+    cardElements.forEach((card, i) => {
+      let diff = i - activeIndex;
+
+      // Circular loop offset calculation
+      if (diff > total / 2) diff -= total;
+      if (diff < -total / 2) diff += total;
+
+      const absDiff = Math.abs(diff);
+
+      if (absDiff === 0) {
+        // Active Center Card
+        card.style.transform = 'translateX(0%) translateZ(0px) rotateY(0deg) scale(1)';
+        card.style.opacity = '1';
+        card.style.zIndex = '12';
+        card.style.filter = 'none';
+        card.classList.add('is-active');
+      } else if (absDiff === 1) {
+        // Immediate Flanking Cards (Left & Right)
+        const sign = Math.sign(diff);
+        card.style.transform = `translateX(${sign * spacingX}%) translateZ(-${depthZ}px) rotateY(${-sign * rotY}deg) scale(0.86)`;
+        card.style.opacity = '0.78';
+        card.style.zIndex = '8';
+        card.style.filter = 'blur(0.5px)';
+        card.classList.remove('is-active');
+      } else if (absDiff === 2) {
+        // Outer Cards
+        const sign = Math.sign(diff);
+        card.style.transform = `translateX(${sign * spacingX * 1.68}%) translateZ(-${depthZ * 2.1}px) rotateY(${-sign * rotY * 1.4}deg) scale(0.72)`;
+        card.style.opacity = '0.38';
+        card.style.zIndex = '4';
+        card.style.filter = 'blur(1.5px)';
+        card.classList.remove('is-active');
+      } else {
+        // Hidden distant cards
+        const sign = Math.sign(diff);
+        card.style.transform = `translateX(${sign * spacingX * 2.1}%) translateZ(-${depthZ * 3.2}px) rotateY(${-sign * rotY * 1.6}deg) scale(0.58)`;
+        card.style.opacity = '0';
+        card.style.zIndex = '1';
+        card.style.filter = 'blur(3px)';
+        card.classList.remove('is-active');
+      }
+    });
+
+    // Update pagination dots
+    dotElements.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === activeIndex);
+      dot.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
+    });
+
+    // Update filter toolbar buttons active state
+    if (filterBtns.length) {
+      const activeCountryKey = items[activeIndex].countryKey;
+      filterBtns.forEach(btn => {
+        const fKey = btn.getAttribute('data-country-filter');
+        const isMatch = fKey === activeCountryKey;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+    }
+  }
+
+  function goTo(index) {
+    activeIndex = ((index % total) + total) % total;
+    updateTransforms();
+    pauseAutoplayBriefly();
+  }
+
+  function next() {
+    goTo(activeIndex + 1);
+  }
+
+  function prev() {
+    goTo(activeIndex - 1);
+  }
+
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    prev();
+  });
+
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    next();
+  });
+
+  // Clicking flanking cards directly jumps to them
+  cardElements.forEach((card, index) => {
+    card.addEventListener('click', () => {
+      if (index !== activeIndex) {
+        goTo(index);
+      }
+    });
+  });
+
+  // Filter toolbar event handlers (smooth jump to country card)
+  if (filterBtns.length) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterKey = btn.getAttribute('data-country-filter');
+        if (filterKey === 'all') {
+          goTo(0);
+        } else {
+          const matchIdx = items.findIndex(item => item.countryKey === filterKey);
+          if (matchIdx !== -1) {
+            goTo(matchIdx);
+          }
+        }
+      });
+    });
+  }
+
+  // Keyboard navigation
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      prev();
+    } else if (e.key === 'ArrowRight') {
+      next();
+    }
+  });
+
+  // Touch and Drag gestures
+  stage.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    dragStartX = e.clientX;
+    stopAutoplay();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    dragDeltaX = e.clientX - dragStartX;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (dragDeltaX < -45) next();
+    else if (dragDeltaX > 45) prev();
+    dragDeltaX = 0;
+    startAutoplay();
+  });
+
+  stage.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    dragStartX = e.touches[0].clientX;
+    stopAutoplay();
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    dragDeltaX = e.touches[0].clientX - dragStartX;
+  }, { passive: true });
+
+  stage.addEventListener('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (dragDeltaX < -45) next();
+    else if (dragDeltaX > 45) prev();
+    dragDeltaX = 0;
+    startAutoplay();
+  });
+
+  // Autoplay (cycles every 6 seconds)
+  function startAutoplay() {
+    stopAutoplay();
+    autoplayTimer = setInterval(next, 6000);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function pauseAutoplayBriefly() {
+    stopAutoplay();
+    clearTimeout(window.__reviews3dPauseTimeout);
+    window.__reviews3dPauseTimeout = setTimeout(startAutoplay, 8000);
+  }
+
+  stage.addEventListener('mouseenter', stopAutoplay);
+  stage.addEventListener('mouseleave', startAutoplay);
+
+  window.addEventListener('resize', () => {
+    updateTransforms();
+  }, { passive: true });
+
+  // Mount to DOM
+  mount.innerHTML = '';
+  mount.appendChild(stage);
+
+  // Initialize positions & start
+  updateTransforms();
+  startAutoplay();
+}
+
+if (typeof window !== 'undefined') {
+  window.initFloating3DReviews = initFloating3DReviews;
 }

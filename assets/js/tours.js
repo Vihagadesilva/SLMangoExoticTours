@@ -24,11 +24,8 @@ function initToursCatalog() {
   const mount = document.getElementById('tours-catalog-mount') || document.getElementById('featured-tours-mount');
   if (!mount || typeof TOURS_DATA === 'undefined') return;
 
-  const isHomeFeatured = mount.id === 'featured-tours-mount';
-  // If home featured, display top 3 packages (starting with Golden Pearl flagship); if catalog, display all
-  const toursToRender = isHomeFeatured ? TOURS_DATA.slice(0, 3) : TOURS_DATA;
-
-  renderTourCards(mount, toursToRender);
+  // Render all flagship packages cleanly (including Ceylon Romance Honeymoon Special)
+  renderTourCards(mount, TOURS_DATA);
 
   // Filter tabs on tours.html
   const filterBtns = document.querySelectorAll('.filter-btn[data-category]');
@@ -72,6 +69,12 @@ function initToursCatalog() {
  */
 function renderTourCards(container, toursList) {
   container.innerHTML = '';
+  container.classList.remove('tours-grid--2x2', 'tours-grid--single');
+  if (toursList.length === 4) {
+    container.classList.add('tours-grid--2x2');
+  } else if (toursList.length === 1) {
+    container.classList.add('tours-grid--single');
+  }
 
   if (!toursList.length) {
     container.innerHTML = `<div class="no-tours-found"><p>No tour packages found matching this category.</p></div>`;
@@ -82,10 +85,14 @@ function renderTourCards(container, toursList) {
     const card = document.createElement('article');
     const isGold = tour.slug === 'golden-pearl-of-sri-lanka' || Boolean(tour.isGoldPackage);
     const isSilver = tour.slug === 'silver-isle-explorer' || Boolean(tour.isSilverPackage);
+    const isHeritage = tour.slug === 'the-serendib-heritage-highland-escape' || Boolean(tour.isHeritagePackage);
+    const isHoneymoon = tour.slug === 'ceylon-romance' || Boolean(tour.isHoneymoonPackage);
 
     let packageClass = 'tour-card-standard';
     if (isGold) packageClass = 'tour-card-premium tour-card-gold-package';
     else if (isSilver) packageClass = 'tour-card-premium tour-card-silver-package';
+    else if (isHeritage) packageClass = 'tour-card-premium tour-card-heritage-package';
+    else if (isHoneymoon) packageClass = 'tour-card-premium tour-card-honeymoon-package';
 
     card.className = `tour-card ${packageClass}`;
     card.setAttribute('data-category', tour.categorySlug || 'all');
@@ -93,6 +100,7 @@ function renderTourCards(container, toursList) {
     // Button label
     let buttonLabel = 'Explore Tour';
     if (isSilver) buttonLabel = 'View Tour';
+    if (isHoneymoon) buttonLabel = 'Explore Package';
     const tourLink = `tour-details.html?tour=${tour.slug}`;
 
     // 1 & 2: Standardized Package Badge
@@ -147,13 +155,32 @@ function renderTourCards(container, toursList) {
           <span class="tour-badge-text">SILVER PACKAGE · ISLE EXPLORER</span>
         </span>
       `;
+    } else if (isHeritage) {
+      badgeHtml = `
+        <span class="tour-card-badge tour-badge-heritage" aria-label="Heritage & Nature Experience">
+          <svg class="tour-badge-icon heritage-badge-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a9 9 0 0 1 9 9c0 7-9 11-9 11S3 18 3 11a9 9 0 0 1 9-9z"></path>
+            <path d="M12 2v20"></path>
+          </svg>
+          <span class="tour-badge-text">HERITAGE &amp; NATURE EXPERIENCE</span>
+        </span>
+      `;
+    } else if (isHoneymoon) {
+      badgeHtml = `
+        <span class="tour-card-badge tour-badge-honeymoon" aria-label="Honeymoon Special">
+          <svg class="tour-badge-icon honeymoon-badge-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="tour-badge-text">HONEYMOON SPECIAL</span>
+        </span>
+      `;
     } else {
       const badgeName = (tour.badge || 'SIGNATURE').toUpperCase();
       badgeHtml = `
         <span class="tour-card-badge tour-badge-standard" aria-label="Curated · ${tour.badge || 'Signature'}">
           <svg class="tour-badge-icon standard-compass-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#8EC4DE" stroke="none"></polygon>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="#C6A36A" stroke="none"></polygon>
           </svg>
           <span class="tour-badge-text">CURATED · ${badgeName}</span>
         </span>
@@ -239,35 +266,193 @@ function renderTourCards(container, toursList) {
       </div>
     `;
 
-    // Add subtle 3D tilt interaction on mousemove for desktop
-    attach3DTilt(card);
-
     container.appendChild(card);
   });
 }
 
+const DEFAULT_COMMUNITY_GIVING = {
+  title: "A Journey That Gives Back",
+  tagline: "Thoughtful community support woven into your Sri Lankan travel story",
+  description: "Along the way, SL Mango Exotic Tours can help arrange a respectful community-support visit to a rural school or village, where travellers may donate useful educational supplies such as exercise books, pens, pencils, crayons and other school essentials. This optional charitable activity should be coordinated with the school or a trusted local contact to understand what is genuinely needed.",
+  disclaimer: "We encourage guests to contribute items requested by the school, respect local customs and privacy, and seek permission before taking photographs of children or sharing images. Visits depend on school schedules, community consent and prior arrangements; donations are voluntary and are not guaranteed to be part of the standard tour price.",
+  items: [
+    "Exercise books and ruled notebooks",
+    "Pens, pencils, erasers and sharpeners",
+    "Colour pencils, crayons and basic art supplies",
+    "Rulers, geometry sets and other requested classroom essentials"
+  ]
+};
+
 /**
- * Attaches a refined 3D mouse tilt effect to a card element
+ * Checks whether a tour includes the Nanu Oya to Ella scenic train journey.
+ * Evaluates slug, day destinations, day titles, activities, and inclusions.
+ *
+ * @param {Object} tour
+ * @returns {boolean}
  */
-function attach3DTilt(element) {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function hasNanuOyaTrainJourney(tour) {
+  if (!tour) return false;
+  if (tour.slug === 'golden-pearl-of-sri-lanka') return true;
 
-  element.addEventListener('mousemove', (e) => {
-    const rect = element.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
+  if (tour.days && Array.isArray(tour.days)) {
+    for (const d of tour.days) {
+      const dest = (d.destination || '').toLowerCase();
+      const title = (d.title || '').toLowerCase();
+      if ((dest.includes('nanu oya') || dest.includes('nanuoya')) && dest.includes('ella')) return true;
+      if ((title.includes('nanu oya') || title.includes('nanuoya')) && title.includes('ella')) return true;
+      if (d.activities && Array.isArray(d.activities)) {
+        for (const act of d.activities) {
+          const atitle = (act.title || '').toLowerCase();
+          const adesc = (act.description || '').toLowerCase();
+          if ((atitle.includes('nanu oya') || adesc.includes('nanu oya')) && (atitle.includes('ella') || adesc.includes('ella') || atitle.includes('train') || adesc.includes('train'))) {
+            return true;
+          }
+        }
+      }
+    }
+  }
 
-    const rotateX = ((y - centerY) / centerY) * -4;
-    const rotateY = ((x - centerX) / centerX) * 4;
+  if (tour.inclusions && Array.isArray(tour.inclusions)) {
+    for (const inc of tour.inclusions) {
+      const linc = inc.toLowerCase();
+      if (linc.includes('nanu oya') && linc.includes('ella')) return true;
+    }
+  }
 
-    element.style.transform = `perspective(1000px) translateY(-8px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  });
+  return false;
+}
 
-  element.addEventListener('mouseleave', () => {
-    element.style.transform = '';
-  });
+/**
+ * Renders the dedicated, visually prominent "IMPORTANT TRAIN BOOKING NOTICE"
+ * section for tours containing the Nanu Oya to Ella scenic train journey.
+ *
+ * Requirements:
+ * - Dedicated visually prominent section titled "IMPORTANT TRAIN BOOKING NOTICE"
+ * - Elegant golden or warm amber accent
+ * - Small train icon and subtle calendar icon
+ * - "35 DAYS IN ADVANCE" highlighted using a noticeable visual element
+ * - Slightly more prominent than standard inclusions/exclusions
+ * - Soft warm background, thin gold border, rounded corners, clean typography
+ * - Preserves existing notice wording
+ *
+ * @param {Object} tour
+ * @param {Object} [options]
+ * @returns {string} HTML markup
+ */
+function renderTrainBookingNotice(tour, options = {}) {
+  if (!hasNanuOyaTrainJourney(tour)) return '';
+
+  const isDayNotice = Boolean(options.inDay);
+  let trainDayNum = 7;
+  if (tour && Array.isArray(tour.days)) {
+    const matchedDay = tour.days.find(d =>
+      (d.destination && /nanu\s*oya/i.test(d.destination) && /ella/i.test(d.destination)) ||
+      (d.title && /nanu\s*oya/i.test(d.title) && /ella/i.test(d.title)) ||
+      (d.activities && d.activities.some(a => /nanu\s*oya/i.test(a.title) || /nanu\s*oya.*ella/i.test(a.description)))
+    );
+    if (matchedDay && matchedDay.day) trainDayNum = matchedDay.day;
+  }
+
+  return `
+    <section class="train-booking-notice-wrapper ${isDayNotice ? 'in-day-card' : 'in-inclusions-section'}" aria-label="Important Train Booking Notice">
+      <div class="train-booking-notice-card">
+        <!-- Notice Header -->
+        <div class="train-notice-header">
+          <div class="train-notice-title-group">
+            <div class="train-notice-icon-box" aria-hidden="true">
+              <!-- Small Train Icon -->
+              <svg class="train-svg-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="16" rx="2"></rect>
+                <path d="M4 11h16"></path>
+                <path d="M12 3v8"></path>
+                <path d="m8 19-2 3"></path>
+                <path d="m16 19 2 3"></path>
+                <circle cx="8" cy="15" r="1.2" fill="currentColor"></circle>
+                <circle cx="16" cy="15" r="1.2" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <div class="train-notice-title-text">
+              <span class="train-notice-eyebrow">Sri Lanka Railways · Essential Travel Requirement</span>
+              <h3 class="train-notice-title">IMPORTANT TRAIN BOOKING NOTICE</h3>
+            </div>
+          </div>
+
+          <!-- Prominent Visual Element: 35 DAYS IN ADVANCE Badge -->
+          <div class="train-notice-badge-wrapper">
+            <div class="train-advance-badge" role="note" aria-label="Reservation requirement: 35 Days in Advance">
+              <!-- Subtle Calendar Icon -->
+              <svg class="train-calendar-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span class="train-badge-prefix">RESERVATION REQUIRED:</span>
+              <span class="train-badge-highlight">35 DAYS IN ADVANCE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notice Content -->
+        <div class="train-notice-body">
+          <div class="train-notice-lead-banner">
+            <svg class="train-notice-lead-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p class="train-notice-lead-text">
+              <strong>Nanu Oya to Ella Scenic Mountain Train Journey (Day ${trainDayNum}):</strong> Planning note: Train tickets and preferred seating should be arranged in advance, subject to Sri Lanka Railways ticket reservation availability.
+            </p>
+          </div>
+
+          <div class="train-notice-grid">
+            <div class="train-notice-col">
+              <div class="train-bullet-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                  <circle cx="12" cy="15" r="2"></circle>
+                </svg>
+                <h4>Strict 35-Day Booking Window</h4>
+              </div>
+              <p>
+                The Government Department of Sri Lanka Railways officially opens seat reservations strictly <mark class="train-pill-tag">35 DAYS IN ADVANCE</mark>. Because reserved seats on the iconic blue train sell out almost immediately upon system release, all train ticket arrangements and advance payments must be finalized ahead of this 35-day window to secure confirmation.
+              </p>
+            </div>
+
+            <div class="train-notice-col">
+              <div class="train-bullet-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+                <h4>Luggage Transfer &amp; Platform Meet</h4>
+              </div>
+              <p>
+                Travellers enjoy the panoramic mountain journey unencumbered with only a light daypack. Your dedicated chauffeur securely transfers all main luggage by private vehicle directly from Nuwara Eliya to Ella, greeting you directly at Ella Railway Station upon your arrival.
+              </p>
+            </div>
+
+            <div class="train-notice-col train-notice-col-wide">
+              <div class="train-bullet-head">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+                <h4>Railway Contingency &amp; Route Continuity</h4>
+              </div>
+              <p>
+                In the rare event of government railway schedule changes, track maintenance, or sudden ticket unavailability by Sri Lanka Railways, executive private road transport along scenic mountain passes is seamlessly provided without disruption to your tour schedule.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
 }
 
 /**
@@ -287,6 +472,19 @@ function initTourDetailPage() {
 
   const isGoldenPearl = tour.slug === 'golden-pearl-of-sri-lanka' || tour.isGoldPackage;
   const isSilverExplorer = tour.slug === 'silver-isle-explorer' || tour.isSilverPackage;
+  const isHeritageEscape = tour.slug === 'the-serendib-heritage-highland-escape' || tour.isHeritagePackage;
+  const isHoneymoon = tour.slug === 'ceylon-romance' || Boolean(tour.isHoneymoonPackage);
+  const hasNanuOyaTrain = hasNanuOyaTrainJourney(tour);
+
+  // Toggle theme classes on hero and detail container cleanly
+  const detailMountEl = document.getElementById('tour-detail-mount');
+  const heroSectionEl = document.querySelector('.hero-tour-detail');
+  if (detailMountEl) {
+    detailMountEl.classList.toggle('tour-detail-honeymoon', isHoneymoon);
+  }
+  if (heroSectionEl) {
+    heroSectionEl.classList.toggle('hero-tour-honeymoon', isHoneymoon);
+  }
 
   // Update page title & meta tags
   if (isSilverExplorer) {
@@ -294,6 +492,18 @@ function initTourDetailPage() {
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', `10 Day Sri Lanka Tour Package: Explore Sri Lanka through ancient heritage, elephant encounters, mountain adventures, tea country, river safaris and tropical beaches. Private guided tour by SL Mango Exotic Tours.`);
+    }
+  } else if (isHeritageEscape) {
+    document.title = `${tour.title} — 7 Days | 6 Nights – Sri Lanka | SL Mango Exotic Tours`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', `Discover Sri Lanka on the 7-day Serendib Heritage & Highland Escape. Sacred Ramayana landmarks, misty tea-covered mountains, cultural treasures, thrilling river adventures and relaxing southern beaches.`);
+    }
+  } else if (isHoneymoon) {
+    document.title = `${tour.title} — A Romantic Journey Through Sri Lanka (${tour.duration}) | SL Mango Exotic Tours`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', `Ceylon Romance (7 Days / 6 Nights Honeymoon Special): ${tour.shortDescription}`);
     }
   } else {
     document.title = `${tour.title} — ${tour.duration} | SL Mango Exotic Tours`;
@@ -393,6 +603,23 @@ function initTourDetailPage() {
         </svg>
         <span>Gold Package &bull; Grand Discovery</span>
       `;
+    } else if (isHeritageEscape) {
+      heroBadge.className = 'badge tour-card-badge-heritage';
+      heroBadge.innerHTML = `
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D6AD68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+          <path d="M12 2a9 9 0 0 1 9 9c0 7-9 11-9 11S3 18 3 11a9 9 0 0 1 9-9z"></path>
+          <path d="M12 2v20"></path>
+        </svg>
+        <span style="color: #FFFFFF; font-weight: 600; letter-spacing: 0.04em;">Heritage &amp; Nature Experience</span>
+      `;
+    } else if (isHoneymoon) {
+      heroBadge.className = 'badge tour-card-badge-honeymoon';
+      heroBadge.innerHTML = `
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Honeymoon Special &bull; ${tour.packageLevel || 'Medium / Comfort'}</span>
+      `;
     } else {
       heroBadge.textContent = tour.category;
     }
@@ -432,10 +659,15 @@ function initTourDetailPage() {
       `;
     }
 
-    const subtitleColor = isSilverExplorer ? '#E2E8F0' : 'var(--color-ceylon-gold)';
+    const subtitleColor = isSilverExplorer ? '#E2E8F0' : (isHoneymoon ? '#F5DEC2' : 'var(--color-ceylon-gold)');
+    const quoteHtml = tour.heroQuote
+      ? `<p class="hero-romantic-quote">"${tour.heroQuote}"</p>`
+      : '';
+
     subtitleBlock.innerHTML = `
       ${coinMedallionMarkup}
-      ${tour.subtitle ? `<div style="font-family: var(--font-heading); font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 500; color: ${subtitleColor}; margin-top: -0.25rem; margin-bottom: 0.75rem; letter-spacing: 0.03em;">${tour.subtitle}</div>` : ''}
+      ${tour.subtitle ? `<div style="font-family: var(--font-heading); font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 500; color: ${subtitleColor}; margin-top: -0.25rem; margin-bottom: 0.65rem; letter-spacing: 0.03em;">${tour.subtitle}</div>` : ''}
+      ${quoteHtml}
       ${badgesMarkup}
     `;
 
@@ -469,6 +701,11 @@ function initTourDetailPage() {
         <span class="tour-meta-label">Duration</span>
         <span class="tour-meta-value">${tour.duration}</span>
       </div>
+      ${tour.packageLevel ? `
+      <div class="tour-meta-block">
+        <span class="tour-meta-label">Package Category &amp; Level</span>
+        <span class="tour-meta-value">${tour.badge || 'Curated'} &bull; ${tour.packageLevel}</span>
+      </div>` : ''}
       <div class="tour-meta-block">
         <span class="tour-meta-label">Travel Style</span>
         <span class="tour-meta-value">${tour.pace}</span>
@@ -504,14 +741,23 @@ function initTourDetailPage() {
         'Authentic Local Experiences': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>',
         'Scenic Hill Country': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
         'Coastal Adventures': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
-        'Community Giving': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'
+        'Community Giving': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        'Hill Country Romance': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
+        'Scenic Highland Train': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/></svg>',
+        'Southern Beach Bliss': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+        'Comfortable Mid-Range Stays': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 16h18"/></svg>'
       };
+
+      const featureEyebrow = isHoneymoon ? 'Romantic Journey Pillars' : (isGoldenPearl ? 'Grand Discovery Pillars' : 'Package Pillars');
+      const featureTitle = isHoneymoon
+        ? 'Why Couples Love Ceylon Romance'
+        : (isGoldenPearl ? 'What Makes This Gold Package Special?' : 'What Makes This Package Special?');
 
       specialFeaturesHtml = `
         <div class="special-features-section" style="margin-top: 2.5rem;">
           <div class="section-header text-left" style="margin-bottom: 1rem;">
-            <span class="section-tag">Grand Discovery Pillars</span>
-            <h3 class="h3" style="color: var(--color-ocean-navy);">What Makes This Gold Package Special?</h3>
+            <span class="section-tag">${featureEyebrow}</span>
+            <h3 class="h3" style="color: var(--color-ocean-navy);">${featureTitle}</h3>
             <span class="accent-line"></span>
           </div>
           <div class="special-features-grid">
@@ -529,9 +775,51 @@ function initTourDetailPage() {
       `;
     }
 
+    // Dedicated Honeymoon Special Experiences Showcase Section
+    let honeymoonExperiencesHtml = '';
+    if (tour.honeymoonExperiences && Array.isArray(tour.honeymoonExperiences.items)) {
+      const hx = tour.honeymoonExperiences;
+      const romanceIcons = {
+        bed: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg>',
+        cake: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>',
+        candle: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 2 2.5 3.5 1.5 5a2 2 0 0 1-3 0C9.5 6.5 10.5 5 12 3z"/><rect x="9" y="10" width="6" height="11" rx="1"/><path d="M7 21h10"/></svg>',
+        camera: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+        beach: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+        spa: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 6-8 6-12a6 6 0 0 0-12 0c0 4 2 8 6 12z"/><path d="M12 12c-2-2-5-3-8-2 0 3 1.5 6 4 8"/><path d="M12 12c2-2 5-3 8-2 0 3-1.5 6-4 8"/></svg>'
+      };
+
+      honeymoonExperiencesHtml = `
+        <section class="honeymoon-experiences-section" id="honeymoon-experiences" aria-label="Honeymoon Special Experiences">
+          <div class="honeymoon-exp-header">
+            <span class="honeymoon-exp-eyebrow">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span>Romantic Touches &amp; Surprises</span>
+            </span>
+            <h3 class="honeymoon-exp-title">${hx.title || 'Honeymoon Special Experiences'}</h3>
+            <p class="honeymoon-exp-subtitle">${hx.subtitle || ''}</p>
+          </div>
+          <div class="honeymoon-exp-grid">
+            ${hx.items.map(item => `
+              <div class="honeymoon-exp-card">
+                <div class="honeymoon-exp-icon" aria-hidden="true">
+                  ${romanceIcons[item.icon] || romanceIcons.bed}
+                </div>
+                <div class="honeymoon-exp-content">
+                  <h4 class="honeymoon-exp-card-title">${item.title}</h4>
+                  <p class="honeymoon-exp-card-desc">${item.desc}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
     // Guide Selection Section
     let guideSectionHtml = '';
-    if (tour.guideOptions) {
+    if (tour.guideOptions && tour.guideOptions.optionA && tour.guideOptions.optionB) {
       const go = tour.guideOptions;
       guideSectionHtml = `
         <div class="guide-selection-section" id="guide-selection">
@@ -585,25 +873,56 @@ function initTourDetailPage() {
     let accommodationSectionHtml = '';
     if (tour.accommodationInfo) {
       const acc = tour.accommodationInfo;
+      const tiersList = Array.isArray(acc.tiers) ? acc.tiers : [];
+      const staysList = Array.isArray(acc.stays) ? acc.stays : [];
+      const title = acc.title || 'Curated Accommodation — Minimum 3-Star Standard';
+      const desc = acc.description || (Array.isArray(acc) ? acc.join(' • ') : '');
+
+      const staysHtml = staysList.length ? `
+        <div class="accommodation-stays-wrap">
+          <div class="accommodation-stays-label">Planned 6-Night Distribution</div>
+          <div class="accommodation-stays-grid">
+            ${staysList.map(s => `
+              <div class="accommodation-stay-card">
+                <div class="accommodation-stay-top">
+                  <span class="accommodation-stay-city">${s.location}</span>
+                  <span class="accommodation-stay-nights">${s.nights}</span>
+                </div>
+                <p class="accommodation-stay-exp">${s.experience}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const tiersHtml = tiersList.length ? `
+        <div class="accommodation-tier-grid">
+          ${tiersList.map((t, idx) => `
+            <div class="accommodation-tier-card ${idx === 0 ? 'included' : ''}">
+              <span class="accommodation-tier-tag ${idx === 0 ? 'included-tag' : 'upgrade-tag'}">${t.tag || (idx === 0 ? 'Included in Package' : 'Optional Upgrade')}</span>
+              <h4 class="accommodation-tier-title">${t.name}</h4>
+              <p class="accommodation-tier-desc">${t.desc}</p>
+            </div>
+          `).join('')}
+        </div>
+      ` : (Array.isArray(acc) ? `
+        <ul style="list-style: disc; padding-left: 1.25rem; margin-bottom: 1.25rem; color: var(--color-text-main); font-size: 0.95rem; line-height: 1.6;">
+          ${acc.map(item => `<li>${item}</li>`).join('')}
+        </ul>
+      ` : '');
+
       accommodationSectionHtml = `
         <div class="accommodation-section-box" id="accommodation-section">
           <div class="section-header text-left" style="margin-bottom: 0.75rem;">
             <span class="section-tag" style="background: rgba(140, 153, 168, 0.18); color: #4A5568;">Curated Hospitality</span>
-            <h3 class="h3" style="color: var(--color-ocean-navy);">${acc.title}</h3>
+            <h3 class="h3" style="color: var(--color-ocean-navy);">${title}</h3>
             <span class="accent-line" style="background: #8C99A8;"></span>
           </div>
           <p style="font-size: 0.95rem; color: var(--color-text-main); margin-bottom: 1.25rem; line-height: 1.6;">
-            ${acc.description}
+            ${desc}
           </p>
-          <div class="accommodation-tier-grid">
-            ${acc.tiers.map((t, idx) => `
-              <div class="accommodation-tier-card ${idx === 0 ? 'included' : ''}">
-                <span class="accommodation-tier-tag ${idx === 0 ? 'included-tag' : 'upgrade-tag'}">${t.tag}</span>
-                <h4 class="accommodation-tier-title">${t.name}</h4>
-                <p class="accommodation-tier-desc">${t.desc}</p>
-              </div>
-            `).join('')}
-          </div>
+          ${staysHtml}
+          ${tiersHtml}
           <div class="pricing-guidance-box">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
@@ -618,12 +937,18 @@ function initTourDetailPage() {
       `;
     }
 
+    const overviewParagraphs = (tour.overview || '')
+      .split('\n\n')
+      .filter(p => p.trim().length > 0)
+      .map(p => `<p>${p.trim()}</p>`)
+      .join('');
+
     overviewMount.innerHTML = `
       <div class="tour-narrative-overview">
         <span class="section-tag">Tour Overview</span>
         <h2 class="h2" style="margin-bottom: 1.25rem;">About This Handcrafted Journey</h2>
-        <p class="lead">${tour.shortDescription}</p>
-        <p>${tour.overview}</p>
+        ${!isHoneymoon ? `<p class="lead">${tour.shortDescription}</p>` : ''}
+        ${overviewParagraphs}
         <p><strong>Route Circuit:</strong> ${tour.routeOverview}</p>
 
         <div class="tour-highlights-box">
@@ -633,6 +958,7 @@ function initTourDetailPage() {
           </ul>
         </div>
 
+        ${honeymoonExperiencesHtml}
         ${specialFeaturesHtml}
         ${guideSectionHtml}
         ${accommodationSectionHtml}
@@ -768,6 +1094,15 @@ function initTourDetailPage() {
         `;
       }
 
+      // Day Train Booking Notice (for Nanu Oya to Ella train journey day)
+      let dayTrainNoticeHtml = '';
+      const isTrainDay = (day.destination && /nanu\s*oya/i.test(day.destination) && /ella/i.test(day.destination)) ||
+                         (day.title && /nanu\s*oya/i.test(day.title) && /ella/i.test(day.title)) ||
+                         (day.activities && day.activities.some(a => /nanu\s*oya/i.test(a.title) || /nanu\s*oya.*ella/i.test(a.description)));
+      if (isTrainDay) {
+        dayTrainNoticeHtml = renderTrainBookingNotice(tour, { inDay: true });
+      }
+
       // Teaser preview images for collapsed state
       const previewThumbnails = (day.dayGallery && day.dayGallery.length) 
         ? day.dayGallery.slice(0, 3).map(img => `<img src="${img.src}" alt="${img.alt}" class="day-preview-thumb" loading="lazy">`).join('')
@@ -787,13 +1122,13 @@ function initTourDetailPage() {
                 <div class="day-meta-tags">
                   <span class="badge badge-gold">DAY ${formattedDayNum}</span>
                   <span class="badge badge-navy">${day.destination}</span>
-                  ${day.overnight ? `<span class="badge" style="background:#EBF5F9; color:#123B52; font-weight:500;">Overnight: ${day.overnight}</span>` : ''}
+                  ${day.overnight ? `<span class="badge" style="background:#F7F5EF; color:#173B35; border:1px solid #E7E8E3; font-weight:500;">Overnight: ${day.overnight}</span>` : ''}
                 </div>
                 <h3 class="day-title">${day.title}</h3>
                 ${day.subtitle ? `<div class="day-subtitle">${day.subtitle}</div>` : ''}
               </div>
               <button class="day-toggle-btn" type="button" aria-label="Collapse Day ${formattedDayNum} details">
-                <svg class="day-toggle-chevron" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#D6AD68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="day-toggle-chevron" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#C6A36A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
@@ -807,6 +1142,8 @@ function initTourDetailPage() {
               <div class="day-activities-list">
                 ${activitiesHtml}
               </div>
+
+              ${dayTrainNoticeHtml}
 
               ${safetyNoticeHtml}
 
@@ -897,21 +1234,27 @@ function initTourDetailPage() {
     }
   }
 
+  // 4b. Hydrate Tour Roadmap (Interactive Sri Lanka Map)
+  const roadmapMount = document.getElementById('tour-roadmap-mount');
+  if (roadmapMount && typeof renderTourRoadmap === 'function') {
+    renderTourRoadmap(roadmapMount, tour);
+  }
+
   // 5. Hydrate Inclusions & Exclusions & Community Giving
   const inclusionsMount = document.getElementById('detail-inclusions-mount');
   if (inclusionsMount) {
-    const incHtml = tour.inclusions.map(i => `
+    const incHtml = (tour.inclusions || []).map(i => `
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--color-jungle-green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
         <span>${i}</span>
       </li>
     `).join('');
 
-    const excHtml = tour.exclusions.map(e => `
+    const excHtml = (tour.exclusions || []).map(e => `
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#B25353" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -919,13 +1262,15 @@ function initTourDetailPage() {
       </li>
     `).join('');
 
+    const cg = tour.communityGiving || DEFAULT_COMMUNITY_GIVING;
     let communityGivingHtml = '';
-    if (tour.communityGiving) {
-      const cg = tour.communityGiving;
+    if (cg) {
+      const donationItems = (cg.items && cg.items.length) ? cg.items : DEFAULT_COMMUNITY_GIVING.items;
+      const disclaimerText = cg.disclaimer || DEFAULT_COMMUNITY_GIVING.disclaimer;
       communityGivingHtml = `
         <div class="community-giving-box">
           <div class="community-giving-header">
-            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--color-jungle-green)" stroke-width="2">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="var(--color-jungle-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
             <div>
@@ -937,26 +1282,52 @@ function initTourDetailPage() {
             ${cg.description}
           </p>
 
-          <h5 style="font-size: 0.95rem; color: var(--color-ocean-navy); margin-bottom: 0.5rem; font-weight: 600;">
+          <h5 class="community-donation-subtitle">
             Suggested Educational Donation Items:
           </h5>
           <div class="community-donation-items-grid">
-            ${cg.items.map(item => `
+            ${donationItems.map(item => `
               <div class="community-donation-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 <span>${item}</span>
               </div>
             `).join('')}
           </div>
 
           <p class="community-disclaimer">
-            ${cg.disclaimer}
+            ${disclaimerText}
           </p>
         </div>
       `;
     }
 
+    const trainNoticeHtml = hasNanuOyaTrain ? renderTrainBookingNotice(tour, { inInclusions: true }) : '';
+
+    let travelNotesHtml = '';
+    if (Array.isArray(tour.importantTravelNotes) && tour.importantTravelNotes.length) {
+      travelNotesHtml = `
+        <div class="important-travel-notes-box" id="important-travel-info" style="margin-top: 2rem;">
+          <div class="travel-notes-header">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <div>
+              <span class="travel-notes-eyebrow">Essential Guidelines</span>
+              <h4 class="travel-notes-title">Important Travel Information</h4>
+            </div>
+          </div>
+          <ul class="travel-notes-list">
+            ${tour.importantTravelNotes.map(note => `<li>${note}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
     inclusionsMount.innerHTML = `
+      ${trainNoticeHtml}
+
       <div class="inclusions-exclusions-grid">
         <div class="inclusions-box">
           <h3>
@@ -983,11 +1354,15 @@ function initTourDetailPage() {
         </div>
       </div>
 
+      ${travelNotesHtml}
+
       <!-- Luxury Upgrade Banner -->
       <div class="tour-highlights-box" style="margin-top: 2rem; background: #FFFFFF; border-left: 4px solid var(--color-ceylon-gold);">
-        <h4 style="color: var(--color-ocean-navy); margin-bottom: 0.4rem;">Want a More Luxurious Stay?</h4>
+        <h4 style="color: var(--color-ocean-navy); margin-bottom: 0.4rem;">${isHoneymoon ? 'Customize Your Honeymoon Stays?' : 'Want a More Luxurious Stay?'}</h4>
         <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-bottom: 0;">
-          Accommodation at hotels meeting a minimum 3-star standard is included in the package, subject to availability. Guests who prefer 4-star or 5-star hotels, luxury resorts, or private boutique villas can contact SL Mango Exotic Tours. We are delighted to customize the package to your preferred hotel category, travel style, and budget. Upgrades may incur additional charges.
+          ${isHoneymoon
+            ? 'Carefully selected mid-range hotels (Medium / Comfort) are included in the Ceylon Romance package, subject to availability. Couples who wish to upgrade to 4-star boutique retreats, luxury tea bungalows, or private beachfront villas can contact SL Mango Exotic Tours to tailor stays to your exact preferences and budget.'
+            : 'Accommodation at hotels meeting a minimum 3-star standard is included in the package, subject to availability. Guests who prefer 4-star or 5-star hotels, luxury resorts, or private boutique villas can contact SL Mango Exotic Tours. We are delighted to customize the package to your preferred hotel category, travel style, and budget. Upgrades may incur additional charges.'}
         </p>
       </div>
 
@@ -1005,7 +1380,7 @@ function initTourDetailPage() {
   const sidebarMount = document.getElementById('detail-sidebar-mount');
   if (sidebarMount) {
     let sidebarBadge = `<span class="badge badge-gold">${tour.badge || 'Tailored Private Tour'}</span>`;
-    let sidebarEmblem = `<img src="assets/images/logo.png" alt="SL Mango Exotic Tours Emblem" style="width:48px; height:auto; filter:drop-shadow(0 2px 6px rgba(200,164,106,0.35));">`;
+    let sidebarEmblem = `<img src="assets/images/logo.png" alt="SL Mango Exotic Tours Emblem" style="width:46px; height:auto;">`;
     let guideRowText = 'National Tourist Guide throughout';
 
     if (isSilverExplorer) {
@@ -1015,8 +1390,31 @@ function initTourDetailPage() {
           <span>${tour.badge || 'Silver Collection'}</span>
         </span>
       `;
-      sidebarEmblem = `<img src="assets/images/silver-coin-emblem.svg" alt="Silver Isle Explorer Medallion" style="width:52px; height:52px; filter:drop-shadow(0 2px 8px rgba(180,195,215,0.5));">`;
+      sidebarEmblem = `<img src="assets/images/silver-coin-emblem.svg" alt="Silver Isle Explorer Medallion" style="width:48px; height:48px;">`;
       guideRowText = 'Choice of National Guide or Chauffeur Guide';
+    } else if (isHeritageEscape) {
+      sidebarBadge = `
+        <span class="badge tour-badge-heritage" style="font-size:0.75rem; padding:0.35rem 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a9 9 0 0 1 9 9c0 7-9 11-9 11S3 18 3 11a9 9 0 0 1 9-9z"></path>
+            <path d="M12 2v20"></path>
+          </svg>
+          <span>${tour.badge || 'Heritage & Nature Experience'}</span>
+        </span>
+      `;
+      sidebarEmblem = `<img src="assets/images/logo.png" alt="SL Mango Exotic Tours Emblem" style="width:46px; height:auto;">`;
+      guideRowText = 'Specialist Guide or Chauffeur Guide';
+    } else if (isHoneymoon) {
+      sidebarBadge = `
+        <span class="badge tour-badge-honeymoon" style="font-size:0.75rem; padding:0.35rem 0.85rem;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span>Honeymoon Special</span>
+        </span>
+      `;
+      sidebarEmblem = `<img src="assets/images/logo.png" alt="SL Mango Exotic Tours Emblem" style="width:46px; height:auto;">`;
+      guideRowText = 'English-speaking Chauffeur Guide';
     }
 
     sidebarMount.innerHTML = `
@@ -1051,14 +1449,33 @@ function initTourDetailPage() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>3-Star minimum with 4★/5★ upgrade options</span>
+            <span>${isHoneymoon ? '6 Nights selected mid-range hotels (Customizable)' : '3-Star minimum with 4★/5★ upgrade options'}</span>
           </div>
+          ${isHoneymoon ? `
+          <div class="sidebar-feature-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Romantic candlelight dinner &amp; room touches</span>
+          </div>` : ''}
           <div class="sidebar-feature-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <span>Direct tour operator (No middlemen)</span>
           </div>
+          ${hasNanuOyaTrain ? `
+            <div class="sidebar-feature-row sidebar-feature-train">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#C8A46A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="16" rx="2"></rect>
+                <path d="M4 11h16"></path>
+                <path d="M12 3v8"></path>
+                <circle cx="8" cy="15" r="1.2" fill="#C8A46A"></circle>
+                <circle cx="16" cy="15" r="1.2" fill="#C8A46A"></circle>
+              </svg>
+              <span><strong>Scenic Train:</strong> Reserved 35 days in advance</span>
+            </div>
+          ` : ''}
         </div>
 
         <a href="#enquiry-section" class="btn btn-primary btn-lg" style="width: 100%; text-align: center; margin-bottom: 0.75rem;">
@@ -1126,52 +1543,86 @@ function toggleDayCard(dayCardEl) {
 }
 
 /**
- * Renders the dedicated interactive Destination Photo Gallery with category tabs
+ * Renders the dedicated destination gallery (Floating 3D Coverflow Carousel or fallback)
  */
 function renderDedicatedDestinationGallery(tour) {
+  // 1. If page has 3D floating gallery mount, activate 3D carousel
+  const mount3d = document.querySelector('.floating-3d-gallery-mount, .shared-gallery-preview-mount');
+  if (mount3d) {
+    if (typeof initFloating3DGallery === 'function') {
+      const tourGallery = (tour.destinationGallery && tour.destinationGallery.length) ? tour.destinationGallery : null;
+      initFloating3DGallery(tourGallery, true);
+    }
+    const heading = document.getElementById('tour-gallery-heading') || mount3d.closest('section')?.querySelector('.section-title');
+    if (heading && tour && tour.title) {
+      heading.textContent = `Scenes Along the Journey`;
+    }
+    return;
+  }
+
   let galleryMount = document.getElementById('tour-destination-gallery-mount');
-  if (!galleryMount) {
-    // If mount point not present in HTML, place before related tours or shared preview
-    const parentContainer = document.querySelector('.shared-gallery-preview-mount');
-    if (parentContainer && parentContainer.closest('section')) {
-      const section = parentContainer.closest('section');
-      section.className = 'section section-bg-cloud tour-destination-gallery-section';
-      section.id = 'tour-gallery-section';
-      section.innerHTML = `
-        <div class="container">
-          <div class="section-header text-center">
-            <span class="section-tag">Visual Storytelling</span>
-            <h2 class="section-title">Scenes from This 14-Day Grand Discovery</h2>
-            <span class="accent-line"></span>
-            <p class="section-description">
-              A curated photographic journey through the ancient temples, misty highlands, wild elephant corridors, and golden coastlines featured across this itinerary.
-            </p>
-          </div>
-          <div id="tour-destination-gallery-mount"></div>
-        </div>
-      `;
-      galleryMount = document.getElementById('tour-destination-gallery-mount');
+  if (!galleryMount) return;
+
+  // Update section title if existing in HTML
+  const gallerySection = galleryMount.closest('section');
+  if (gallerySection) {
+    const titleEl = gallerySection.querySelector('.section-title');
+    if (titleEl && tour.title) {
+      titleEl.textContent = `Scenes from ${tour.title}`;
     }
   }
 
-  if (!galleryMount) return;
+  // Get gallery items (custom tour gallery or fallback to global GALLERY_DATA)
+  let galleryItems = (tour.destinationGallery && tour.destinationGallery.length) 
+    ? tour.destinationGallery 
+    : (typeof GALLERY_DATA !== 'undefined' && Array.isArray(GALLERY_DATA) ? GALLERY_DATA : []);
+  
+  if ((!galleryItems || !galleryItems.length) && typeof window !== 'undefined' && window.GALLERY_DATA) {
+    galleryItems = window.GALLERY_DATA;
+  }
 
-  const galleryItems = tour.destinationGallery || (typeof GALLERY_DATA !== 'undefined' ? GALLERY_DATA.slice(0, 18) : []);
-  if (!galleryItems.length) return;
+  if (!galleryItems || !galleryItems.length) return;
 
   // Active gallery dataset for Lightbox navigation
   window.activeTourGallerySet = [...galleryItems];
 
-  const categories = [
-    { key: 'all', label: 'All Highlights' },
-    { key: 'culture', label: 'Culture & Heritage' },
-    { key: 'wildlife', label: 'Wildlife Safari' },
-    { key: 'highlands', label: 'Hill Country & Tea' },
-    { key: 'waterfalls', label: 'Waterfalls & Adventure' },
-    { key: 'train', label: 'Scenic Train Journey' },
-    { key: 'beaches', label: 'Tropical Beaches' },
-    { key: 'experiences', label: 'Local Experiences' }
-  ];
+  const categoryLabels = {
+    all: 'All Highlights',
+    culture: 'Culture & Heritage',
+    heritage: 'Culture & Heritage',
+    wildlife: 'Wildlife Safari',
+    highlands: 'Hill Country & Tea',
+    waterfalls: 'Waterfalls & Adventure',
+    train: 'Scenic Train Journey',
+    beaches: 'Tropical Beaches',
+    coastlines: 'Tropical Beaches',
+    experiences: 'Local Experiences'
+  };
+
+  // Determine which categories actually exist in this gallery
+  const presentKeys = new Set(galleryItems.map(item => item.category).filter(Boolean));
+  const categories = [{ key: 'all', label: 'All Highlights' }];
+
+  const preferredOrder = ['culture', 'heritage', 'wildlife', 'highlands', 'waterfalls', 'train', 'beaches', 'coastlines', 'experiences'];
+  const seenLabels = new Set(['All Highlights']);
+
+  preferredOrder.forEach(key => {
+    if (presentKeys.has(key)) {
+      const label = categoryLabels[key] || (key.charAt(0).toUpperCase() + key.slice(1));
+      if (!seenLabels.has(label)) {
+        categories.push({ key, label });
+        seenLabels.add(label);
+      }
+    }
+  });
+
+  presentKeys.forEach(key => {
+    const label = categoryLabels[key] || (key.charAt(0).toUpperCase() + key.slice(1));
+    if (!seenLabels.has(label)) {
+      categories.push({ key, label });
+      seenLabels.add(label);
+    }
+  });
 
   galleryMount.innerHTML = `
     <div class="tour-gallery-filter-tabs" role="tablist" aria-label="Filter destination gallery">
@@ -1185,7 +1636,7 @@ function renderDedicatedDestinationGallery(tour) {
   `;
 
   const gridInner = document.getElementById('tour-gallery-grid-inner');
-  renderDestinationGalleryCards(gridInner, galleryItems);
+  renderDestinationGalleryCards(gridInner, galleryItems, categoryLabels);
 
   // Tab click listeners
   const tabBtns = galleryMount.querySelectorAll('.tour-gallery-filter-btn');
@@ -1201,15 +1652,22 @@ function renderDedicatedDestinationGallery(tour) {
       const cat = btn.getAttribute('data-cat');
       const filtered = cat === 'all' 
         ? galleryItems 
-        : galleryItems.filter(item => item.category === cat);
+        : galleryItems.filter(item => {
+            if (item.category === cat) return true;
+            if (cat === 'culture' && item.category === 'heritage') return true;
+            if (cat === 'heritage' && item.category === 'culture') return true;
+            if (cat === 'beaches' && item.category === 'coastlines') return true;
+            if (cat === 'coastlines' && item.category === 'beaches') return true;
+            return false;
+          });
 
       window.activeTourGallerySet = filtered;
-      renderDestinationGalleryCards(gridInner, filtered);
+      renderDestinationGalleryCards(gridInner, filtered, categoryLabels);
     });
   });
 }
 
-function renderDestinationGalleryCards(container, items) {
+function renderDestinationGalleryCards(container, items, categoryLabels = {}) {
   container.innerHTML = '';
   if (!items.length) {
     container.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--color-text-muted);">No photographs found in this category.</p>`;
@@ -1223,12 +1681,14 @@ function renderDestinationGalleryCards(container, items) {
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', `View photograph: ${item.title}`);
 
+    const catLabel = item.categoryLabel || categoryLabels[item.category] || item.category;
+
     card.innerHTML = `
-      <img src="${item.thumb || item.image}" alt="${item.alt}" loading="lazy" width="600" height="450" onerror="this.onerror=null;this.src='assets/images/destinations/sigiriya.jpg';">
+      <img src="${item.thumb || item.image}" alt="${item.alt || item.title}" loading="lazy" width="600" height="450" onerror="this.onerror=null;this.src='assets/images/destinations/sigiriya.jpg';">
       <div class="tour-gallery-card-overlay">
-        <span class="tour-gallery-category-tag">${item.categoryLabel || item.category}</span>
+        <span class="tour-gallery-category-tag">${catLabel}</span>
         <h4 class="tour-gallery-card-title">${item.title}</h4>
-        <p class="tour-gallery-card-caption">${item.caption}</p>
+        <p class="tour-gallery-card-caption">${item.caption || item.location || ''}</p>
       </div>
     `;
 
@@ -1270,17 +1730,20 @@ function renderTourEnquirySection(tour) {
   if (!enquirySection) return;
 
   const isSilver = tour.slug === 'silver-isle-explorer' || tour.isSilverPackage;
+  const isHoneymoon = tour.slug === 'ceylon-romance' || Boolean(tour.isHoneymoonPackage);
   const tourSubtitle = tour.subtitle || `${tour.duration} Handcrafted Itinerary`;
 
   enquirySection.innerHTML = `
     <div class="container">
-      <div class="tour-enquiry-card">
+      <div class="tour-enquiry-card ${isHoneymoon ? 'tour-enquiry-card-honeymoon' : ''}">
         <div class="tour-enquiry-header">
-          <span class="section-tag">${isSilver ? 'Silver Collection Booking &amp; Tailoring' : 'Start Planning Your Ceylon Journey'}</span>
+          <span class="section-tag">${isHoneymoon ? 'Honeymoon Special Booking &amp; Tailoring' : (isSilver ? 'Silver Collection Booking &amp; Tailoring' : 'Start Planning Your Ceylon Journey')}</span>
           <h2 class="tour-enquiry-title">Enquire About ${tour.title}</h2>
-          <div class="tour-enquiry-subtitle">${tour.duration}. Countless authentic experiences. One seamless private journey.</div>
+          <div class="tour-enquiry-subtitle">${isHoneymoon ? 'Seven days. Six nights. A thousand beautiful memories.' : `${tour.duration}. Countless authentic experiences. One seamless private journey.`}</div>
           <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-top: 0.5rem; margin-bottom: 0;">
-            Share your preferred dates, party size, and travel style. Our tour director reviews all enquiries directly and returns a comprehensive, transparent quotation with confirmed hotel categories within a few hours.
+            ${isHoneymoon
+              ? 'Share your preferred wedding or travel dates, accommodation style, and romantic wishes. Our tour director reviews every honeymoon enquiry directly and prepares a personalized quotation within a few hours.'
+              : 'Share your preferred dates, party size, and travel style. Our tour director reviews all enquiries directly and returns a comprehensive, transparent quotation with confirmed hotel categories within a few hours.'}
           </p>
         </div>
 

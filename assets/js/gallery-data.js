@@ -313,6 +313,10 @@ if (typeof Object.freeze === 'function') {
   Object.freeze(GALLERY_DATA);
 }
 
+if (typeof window !== 'undefined') {
+  window.GALLERY_DATA = GALLERY_DATA;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = GALLERY_DATA;
 }
