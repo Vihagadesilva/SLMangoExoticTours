@@ -5,7 +5,12 @@
  * and transparent, honest handoffs via WhatsApp or Email without fake database claims.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+const _formT = (path, fallback, vars) => (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t(path, fallback, vars) : fallback;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (window.I18N && typeof window.I18N.ready === 'function') {
+    await window.I18N.ready();
+  }
   initContactForm();
 });
 
@@ -95,26 +100,26 @@ function handleFormSubmit(e) {
 
   // Name check
   if (!nameInput.value.trim()) {
-    setError(nameInput, 'Please provide your full name.');
+    setError(nameInput, _formT('forms.errorName', 'Please provide your full name.'));
     isValid = false;
   }
 
   // Email check
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailInput.value.trim() || !emailPattern.test(emailInput.value.trim())) {
-    setError(emailInput, 'Please provide a valid email address.');
+    setError(emailInput, _formT('forms.errorEmail', 'Please provide a valid email address.'));
     isValid = false;
   }
 
   // Message check
   if (!messageInput.value.trim()) {
-    setError(messageInput, 'Please write a brief note about your travel plans.');
+    setError(messageInput, _formT('forms.errorMessage', 'Please write a brief note about your travel plans.'));
     isValid = false;
   }
 
   if (!isValid) {
     if (typeof showToast === 'function') {
-      showToast('Please correct the highlighted fields before sending.');
+      showToast(_formT('forms.toastFormInvalid', 'Please correct the highlighted fields before sending.'));
     }
     return;
   }
@@ -169,41 +174,43 @@ function showSubmissionActionModal(payload, formattedText) {
     modal = document.createElement('div');
     modal.id = 'submission-handoff-modal';
     modal.className = 'lightbox-modal';
-    modal.innerHTML = `
-      <div class="lightbox-dialog" style="background:#FFFFFF; border-radius:8px; padding:2.5rem; max-width:540px; text-align:left; color:#303532; border:1px solid #E7E8E3; box-shadow:0 12px 32px rgba(23,59,53,0.16);">
+    document.body.appendChild(modal);
+  }
+  const dir = (window.I18N && typeof window.I18N.getDir === 'function') ? window.I18N.getDir() : 'ltr';
+  const align = dir === 'rtl' ? 'right' : 'left';
+  const safeName = String(payload.name || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  modal.innerHTML = `
+      <div class="lightbox-dialog" style="background:#FFFFFF; border-radius:8px; padding:2.5rem; max-width:540px; text-align:${align}; color:#303532; border:1px solid #E7E8E3; box-shadow:0 12px 32px rgba(23,59,53,0.16);">
         <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Official Logo" style="width:72px; height:auto; display:block; margin:0 auto 1.25rem;">
-        <h3 style="font-size:1.4rem; margin-bottom:0.75rem; color:#173B35; text-align:center;">Your Trip Details Are Ready</h3>
+        <h3 style="font-size:1.4rem; margin-bottom:0.75rem; color:#173B35; text-align:center;">${_formT('forms.modalTitle', 'Your Trip Details Are Ready')}</h3>
         <p style="font-size:0.95rem; color:#737A75; margin-bottom:1.5rem; line-height:1.6; text-align:center;">
-          Thank you, <strong>${payload.name}</strong>! As a direct tour operator, we handle your enquiry with genuine human care. Please choose your preferred way to transmit your request:
+          ${_formT('forms.modalIntroTemplate', 'Thank you, <strong>{name}</strong>! As a direct tour operator, we handle your enquiry with genuine human care. Please choose your preferred way to transmit your request:', { name: safeName })}
         </p>
         
         <div style="display:flex; flex-direction:column; gap:0.85rem; margin-bottom:1.5rem;">
           <a id="handoff-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" 
              class="btn btn-primary btn-lg" style="width:100%; text-align:center; background:#173B35; border-color:#173B35; color:#FFFFFF;">
-            Send Instantly via WhatsApp
+            ${_formT('forms.sendWhatsapp', 'Send Instantly via WhatsApp')}
           </a>
 
           <a id="handoff-email-btn" href="#" 
              class="btn btn-secondary btn-lg" style="width:100%; text-align:center;">
-            Send via Direct Email
+            ${_formT('forms.sendEmail', 'Send via Direct Email')}
           </a>
         </div>
 
         <p style="font-size:0.8rem; color:#737A75; line-height:1.45; text-align:center;">
-          Our tour director reviews all requests directly and replies within a few hours (Sri Lanka Time UTC+05:30).
+          ${_formT('forms.modalReplyNote', 'Our tour director reviews all requests directly and replies within a few hours (Sri Lanka Time UTC+05:30).')}
         </p>
 
         <button id="handoff-cancel-btn" style="margin-top:1rem; width:100%; background:none; border:none; color:#737A75; cursor:pointer; font-size:0.85rem; text-decoration:underline;">
-          Close and Edit Form
+          ${_formT('forms.closeAndEdit', 'Close and Edit Form')}
         </button>
       </div>
     `;
-    document.body.appendChild(modal);
-
-    modal.querySelector('#handoff-cancel-btn').addEventListener('click', () => {
-      modal.classList.remove('is-open');
-    });
-  }
+  modal.querySelector('#handoff-cancel-btn').addEventListener('click', () => {
+    modal.classList.remove('is-open');
+  });
 
   // WhatsApp Link
   const waNumber = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.contact && SITE_CONFIG.contact.whatsappNumber) 

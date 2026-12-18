@@ -28,6 +28,47 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- Multilingual SEO hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/gallery.html?lang=en">
+  <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/gallery.html?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://slmangoexotictours.com/gallery.html?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://slmangoexotictours.com/gallery.html?lang=es">
+  <link rel="alternate" hreflang="it" href="https://slmangoexotictours.com/gallery.html?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://slmangoexotictours.com/gallery.html?lang=ru">
+  <link rel="alternate" hreflang="zh" href="https://slmangoexotictours.com/gallery.html?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://slmangoexotictours.com/gallery.html?lang=ja">
+  <link rel="alternate" hreflang="hi" href="https://slmangoexotictours.com/gallery.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://slmangoexotictours.com/gallery.html?lang=ar">
+  <link rel="alternate" hreflang="cs" href="https://slmangoexotictours.com/gallery.html?lang=cs">
+  <link rel="alternate" hreflang="pl" href="https://slmangoexotictours.com/gallery.html?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://slmangoexotictours.com/gallery.html">
+  <!-- I18N Early Language & RTL Direction Boot -->
+  <script>
+    (function(){
+      var s=['en','de','fr','es','it','ru','zh','ja','hi','ar','cs','pl'];
+      var l='en';
+      try {
+        var q=new URLSearchParams(window.location.search).get('lang');
+        var m=window.location.pathname.match(/^\/(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)(?:\/|$)/i);
+        var st=localStorage.getItem('slmango_lang');
+        if(q&&s.indexOf(q.toLowerCase())!==-1) l=q.toLowerCase();
+        else if(m&&s.indexOf(m[1].toLowerCase())!==-1) l=m[1].toLowerCase();
+        else if(st&&s.indexOf(st)!==-1) l=st;
+        else {
+          var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+          var p=nav.toLowerCase().split('-')[0];
+          if(s.indexOf(p)!==-1) l=p;
+        }
+      } catch(e){}
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+      if(l!=='en'){
+        document.documentElement.classList.add('i18n-loading');
+        setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},850);
+      }
+      window.__INITIAL_LANG__ = l;
+    })();
+  </script>
 </head>
 
 <body>
@@ -35,28 +76,41 @@
   <!-- GLOBAL HEADER -->
   <header class="site-header" role="banner" id="site-header">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54"
-          height="54">
+      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home" data-i18n-aria-label="attr_1_sl_mango_exotic_tours_home">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
         <div class="brand-text-block">
           <span class="brand-name">SL Mango Exotic Tours</span>
-          <span class="brand-tagline">Sri Lanka, Beyond the Ordinary</span>
+          <span class="brand-tagline" data-i18n="index_3_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary</span>
         </div>
       </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="tours.html" class="nav-link">Tours</a>
-        <a href="services.html" class="nav-link">Services &amp; Transport</a>
-        <a href="gallery.html" class="nav-link active">Gallery</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;">Plan Your Trip</a>
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation" data-i18n-aria-label="attr_4_main_navigation">
+        <a href="index.html" class="nav-link" data-i18n="index_5_home">Home</a>
+        <a href="tours.html" class="nav-link" data-i18n="index_6_tours">Tours</a>
+        <a href="services.html" class="nav-link" data-i18n="index_7_services_transport">Services &amp; Transport</a>
+        <a href="gallery.html" class="nav-link active" data-i18n="index_8_gallery">Gallery</a>
+        <a href="about.html" class="nav-link" data-i18n="index_9_about">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="index_10_contact">Contact</a>
+        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+  <div class="mobile-lang-switcher" id="mobile-lang-switcher"></div>
       </nav>
 
-      <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn">Plan Your Trip</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <div class="header-actions"><!-- LANG_SWITCHER_START --><div class="lang-switcher" id="desktop-lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select website language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current-code">EN</span>
+            <svg class="lang-chevron-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Choose Language"></div>
+        </div><!-- LANG_SWITCHER_END -->
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" data-i18n-aria-label="attr_12_toggle_navigation_menu">
           <span></span>
           <span></span>
           <span></span>
@@ -67,21 +121,20 @@
 
   <main id="main-content">
     <!-- PAGE HERO -->
-    <section class="hero hero-inner-page" aria-label="Gallery Hero">
+    <section class="hero hero-inner-page" aria-label="Gallery Hero" data-i18n-aria-label="attr_492_gallery_hero">
       <div class="hero-bg-media">
-        <img src="assets/images/hero/hero-gallery.jpg" alt="Coconut Tree Hill overlooking Mirissa Bay in Sri Lanka"
-          width="1600" height="900">
+        <img src="assets/images/hero/hero-gallery.jpg" alt="Coconut Tree Hill overlooking Mirissa Bay in Sri Lanka" width="1600" height="900" data-i18n-alt="attr_493_coconut_tree_hill_overlooking_mi">
       </div>
       <div class="hero-overlay"></div>
 
       <div class="container hero-content">
         <div class="hero-eyebrow">
-          <span>Authentic Visual Journey</span>
+          <span data-i18n="gallery_494_authentic_visual_journey">Authentic Visual Journey</span>
         </div>
-        <h1 class="hero-title" aria-label="Sri Lanka in Light &amp; Shadow">
-          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Sri Lanka in Light &amp; Shadow</span></span>
+        <h1 class="hero-title" aria-label="Sri Lanka in Light &amp; Shadow" data-i18n-aria-label="attr_495_sri_lanka_in_light_shadow">
+          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_495_sri_lanka_in_light_shadow">Sri Lanka in Light &amp; Shadow</span></span>
         </h1>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="gallery_496_a_curated_collection_of_genuine_">
           A curated collection of genuine, geographically verified photography capturing the ancient wonders, misty
           highlands, wild wildlife sanctuaries, and golden shores of our island.
         </p>
@@ -92,18 +145,13 @@
     <section class="section section-bg-cloud">
       <div class="container">
         <!-- Category Filter Tabs -->
-        <div class="filter-tabs" role="tablist" aria-label="Filter gallery by theme">
-          <button class="filter-btn gallery-filter-btn active" data-category="all" role="tab" aria-selected="true">All Moments (25)</button>
-          <button class="filter-btn gallery-filter-btn" data-category="highlands" role="tab"
-            aria-selected="false">Highlands &amp; Tea</button>
-          <button class="filter-btn gallery-filter-btn" data-category="coastlines" role="tab"
-            aria-selected="false">Coastlines</button>
-          <button class="filter-btn gallery-filter-btn" data-category="heritage" role="tab"
-            aria-selected="false">Ancient Heritage</button>
-          <button class="filter-btn gallery-filter-btn" data-category="wildlife" role="tab"
-            aria-selected="false">Wildlife Safari</button>
-          <button class="filter-btn gallery-filter-btn" data-category="experiences" role="tab"
-            aria-selected="false">Local Experiences</button>
+        <div class="filter-tabs" role="tablist" aria-label="Filter gallery by theme" data-i18n-aria-label="attr_497_filter_gallery_by_theme">
+          <button class="filter-btn gallery-filter-btn active" data-category="all" role="tab" aria-selected="true" data-i18n="gallery_498_all_moments_25">All Moments (25)</button>
+          <button class="filter-btn gallery-filter-btn" data-category="highlands" role="tab" aria-selected="false" data-i18n="gallery_499_highlands_tea">Highlands &amp; Tea</button>
+          <button class="filter-btn gallery-filter-btn" data-category="coastlines" role="tab" aria-selected="false" data-i18n="gallery_500_coastlines">Coastlines</button>
+          <button class="filter-btn gallery-filter-btn" data-category="heritage" role="tab" aria-selected="false" data-i18n="gallery_501_ancient_heritage">Ancient Heritage</button>
+          <button class="filter-btn gallery-filter-btn" data-category="wildlife" role="tab" aria-selected="false" data-i18n="gallery_502_wildlife_safari">Wildlife Safari</button>
+          <button class="filter-btn gallery-filter-btn" data-category="experiences" role="tab" aria-selected="false" data-i18n="gallery_503_local_experiences">Local Experiences</button>
         </div>
 
         <!-- Gallery Grid Mount Container (Hydrated by gallery.js) -->
@@ -112,9 +160,9 @@
         <!-- Licensing & Transparency Note -->
         <div
           style="margin-top: 4rem; padding: 1.75rem 2rem; background: #FFFFFF; border-radius: var(--radius-md); border: var(--border-subtle); max-width: 820px; margin-left: auto; margin-right: auto; text-align: center;">
-          <h4 style="font-size: 1rem; color: var(--color-ocean-navy); margin-bottom: 0.5rem;">Authentic Photography
+          <h4 style="font-size: 1rem; color: var(--color-ocean-navy); margin-bottom: 0.5rem;" data-i18n="gallery_504_authentic_photography_commitment">Authentic Photography
             Commitment</h4>
-          <p style="font-size: 0.86rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 0;">
+          <p style="font-size: 0.86rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 0;" data-i18n="gallery_505_every_photograph_presented_on_th">
             Every photograph presented on this website portrays an authentic, geographically verified Sri Lankan
             destination. We never substitute foreign locations or AI-generated illusions for Sri Lanka. All images are
             locally hosted and curated under permissive Creative Commons licenses with photographer credits documented
@@ -131,24 +179,22 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58"
-              height="58">
+            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
             <span class="brand-name">SL Mango Exotic Tours</span>
           </div>
-          <p class="footer-bio">
+          <p class="footer-bio" data-i18n="index_271_bespoke_private_tours_executive_">
             Bespoke private tours, executive chauffeur transport, and curated cultural expeditions across Sri Lanka.
             Direct local operator with dedicated on-ground care.
           </p>
           <div class="footer-social-links">
-            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank"
-              rel="noopener noreferrer">
+            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="attr_272_chat_on_whatsapp">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path
                   d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
                 </path>
               </svg>
             </a>
-            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email">
+            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email" data-i18n-aria-label="attr_273_send_email">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -158,36 +204,36 @@
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Navigation</h4>
+          <h4 class="footer-col-title" data-i18n="index_274_navigation">Navigation</h4>
           <ul class="footer-nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="tours.html">All Tour Packages</a></li>
-            <li><a href="services.html">Services &amp; Transport</a></li>
-            <li><a href="gallery.html">Photo Gallery</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Plan Your Trip</a></li>
+            <li><a href="index.html" data-i18n="index_5_home">Home</a></li>
+            <li><a href="tours.html" data-i18n="index_275_all_tour_packages">All Tour Packages</a></li>
+            <li><a href="services.html" data-i18n="index_7_services_transport">Services &amp; Transport</a></li>
+            <li><a href="gallery.html" data-i18n="index_276_photo_gallery">Photo Gallery</a></li>
+            <li><a href="about.html" data-i18n="index_277_about_us">About Us</a></li>
+            <li><a href="contact.html" data-i18n="index_11_plan_your_trip">Plan Your Trip</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Popular Itineraries</h4>
+          <h4 class="footer-col-title" data-i18n="index_278_popular_itineraries">Popular Itineraries</h4>
           <ul class="footer-nav-list">
-            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka">The Golden Pearl of Sri Lanka (14D)</a></li>
-            <li><a href="tour-details.html?tour=silver-isle-explorer">Silver Isle Explorer (10D)</a></li>
-            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
-            <li><a href="tour-details.html?tour=ceylon-romance">Ceylon Romance — Honeymoon Special (7D)</a></li>
-            <li><a href="contact.html">Custom Bespoke Itinerary</a></li>
+            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka" data-i18n="index_279_the_golden_pearl_of_sri_lanka_14">The Golden Pearl of Sri Lanka (14D)</a></li>
+            <li><a href="tour-details.html?tour=silver-isle-explorer" data-i18n="index_280_silver_isle_explorer_10d">Silver Isle Explorer (10D)</a></li>
+            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape" data-i18n="index_281_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
+            <li><a href="tour-details.html?tour=ceylon-romance" data-i18n="index_282_ceylon_romance_honeymoon_special">Ceylon Romance — Honeymoon Special (7D)</a></li>
+            <li><a href="contact.html" data-i18n="index_283_custom_bespoke_itinerary">Custom Bespoke Itinerary</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Contact &amp; Support</h4>
+          <h4 class="footer-col-title" data-i18n="index_284_contact_support">Contact &amp; Support</h4>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
-            <span>Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
+            <span data-i18n="index_285_temple_road_colombo_kandy_sri_la">Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -195,26 +241,26 @@
                 d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
               </path>
             </svg>
-            <span>WhatsApp / Phone: +94 77 982 4310</span>
+            <span data-i18n="index_286_whatsapp_phone_94_77_982_4310">WhatsApp / Phone: +94 77 982 4310</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
               <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
-            <span>Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
+            <span data-i18n="index_287_mon_sun_07_00_22_00_sl_time_utc_">Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <div>
+        <div data-i18n-html="index_288_span_id_current_year_2026_span_s">
           &copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.
         </div>
         <div class="footer-bottom-links">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <a href="sitemap.xml">Sitemap</a>
+          <a href="privacy-policy.html" data-i18n="index_289_privacy_policy">Privacy Policy</a>
+          <a href="terms.html" data-i18n="index_290_terms_conditions">Terms &amp; Conditions</a>
+          <a href="sitemap.xml" data-i18n="index_291_sitemap">Sitemap</a>
         </div>
       </div>
     </div>
@@ -227,6 +273,7 @@
   <script src="assets/js/destinations-data.js"></script>
   <script src="assets/js/gallery-data.js"></script>
   <script src="assets/js/tours-data.js"></script>
+<script src="js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/tours.js"></script>

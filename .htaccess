@@ -1,0 +1,11 @@
+# SL Mango Exotic Tours — Multilingual Clean URL Routing (Apache / Hostinger)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Pass language subdirectory prefixes cleanly to ?lang= while preserving assets
+  RewriteRule ^(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)/?$ index.html?lang=$1 [L,QSA]
+  RewriteRule ^(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)/(tours|services|gallery|about|contact|tour-details|privacy-policy|terms)/?$ $2.html?lang=$1 [L,QSA]
+  RewriteRule ^(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)/(.+\.html)$ $2?lang=$1 [L,QSA]
+</IfModule>
+
+ErrorDocument 404 /404.html

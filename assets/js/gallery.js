@@ -8,7 +8,12 @@
 let currentLightboxIndex = 0;
 let activeGallerySet = [];
 
-document.addEventListener('DOMContentLoaded', () => {
+const _galT = (path, fallback) => (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t(path, fallback) : fallback;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (window.I18N && typeof window.I18N.ready === 'function') {
+    await window.I18N.ready();
+  }
   initGalleryPage();
   createLightboxModal();
 });
@@ -16,17 +21,28 @@ document.addEventListener('DOMContentLoaded', () => {
 /**
  * Initializes the full gallery page if #gallery-grid-mount exists
  */
-function initGalleryPage() {
+function initGalleryPage(initialCategory = 'all') {
   const mount = document.getElementById('gallery-grid-mount');
   if (!mount || typeof GALLERY_DATA === 'undefined') return;
 
-  activeGallerySet = [...GALLERY_DATA];
+  const filterBtns = document.querySelectorAll('.gallery-filter-btn[data-category]');
+  let targetCat = initialCategory || 'all';
+  if (filterBtns.length) {
+    filterBtns.forEach(b => {
+      const isMatch = b.getAttribute('data-category') === targetCat;
+      b.classList.toggle('active', isMatch);
+      b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+  }
+
+  activeGallerySet = targetCat === 'all' ? [...GALLERY_DATA] : GALLERY_DATA.filter(item => item.category === targetCat);
   renderGalleryGrid(mount, activeGallerySet);
 
   // Category filter tabs on gallery.html
-  const filterBtns = document.querySelectorAll('.gallery-filter-btn[data-category]');
   if (filterBtns.length) {
     filterBtns.forEach(btn => {
+      if (btn.dataset.i18nBound) return;
+      btn.dataset.i18nBound = '1';
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
@@ -51,6 +67,8 @@ function initGalleryPage() {
   }
 }
 
+window.initGalleryPage = initGalleryPage;
+
 /**
  * Renders gallery cards into the mount container
  */
@@ -58,7 +76,7 @@ function renderGalleryGrid(container, items) {
   container.innerHTML = '';
 
   if (!items.length) {
-    container.innerHTML = `<div class="no-photos-found"><p>No photographs found in this category.</p></div>`;
+    container.innerHTML = `<div class="no-photos-found"><p>${_galT('tourDetail.noPhotosCategory', 'No photographs found in this category.')}</p></div>`;
     return;
   }
 
@@ -68,7 +86,7 @@ function renderGalleryGrid(container, items) {
     card.setAttribute('data-index', index);
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', `View photograph: ${item.title}`);
+    card.setAttribute('aria-label', `${_galT('tourDetail.viewPhotoPrefix', 'View photo:')} ${item.title}`);
 
     card.innerHTML = `
       <img src="${item.thumb}" alt="${item.alt}" loading="lazy" width="600" height="450">
@@ -103,12 +121,12 @@ function createLightboxModal() {
   modal.className = 'lightbox-modal';
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', 'Image preview');
+  modal.setAttribute('aria-label', _galT('gallery3d.imagePreviewAria', 'Image preview'));
 
   modal.innerHTML = `
     <div class="lightbox-dialog">
-      <button class="lightbox-close-btn" aria-label="Close lightbox">&times;</button>
-      <button class="lightbox-nav-btn lightbox-nav-prev" aria-label="Previous photograph">
+      <button class="lightbox-close-btn" aria-label="${_galT('gallery3d.closeLightbox', 'Close lightbox')}">&times;</button>
+      <button class="lightbox-nav-btn lightbox-nav-prev" aria-label="${_galT('gallery3d.prevPhoto', 'Previous photograph')}">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -116,7 +134,7 @@ function createLightboxModal() {
       <div class="lightbox-image-wrap">
         <img src="" alt="" id="lightbox-active-img">
       </div>
-      <button class="lightbox-nav-btn lightbox-nav-next" aria-label="Next photograph">
+      <button class="lightbox-nav-btn lightbox-nav-next" aria-label="${_galT('gallery3d.nextPhoto', 'Next photograph')}">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>

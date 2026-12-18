@@ -25,33 +25,88 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- Multilingual SEO hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/contact.html?lang=en">
+  <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/contact.html?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://slmangoexotictours.com/contact.html?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://slmangoexotictours.com/contact.html?lang=es">
+  <link rel="alternate" hreflang="it" href="https://slmangoexotictours.com/contact.html?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://slmangoexotictours.com/contact.html?lang=ru">
+  <link rel="alternate" hreflang="zh" href="https://slmangoexotictours.com/contact.html?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://slmangoexotictours.com/contact.html?lang=ja">
+  <link rel="alternate" hreflang="hi" href="https://slmangoexotictours.com/contact.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://slmangoexotictours.com/contact.html?lang=ar">
+  <link rel="alternate" hreflang="cs" href="https://slmangoexotictours.com/contact.html?lang=cs">
+  <link rel="alternate" hreflang="pl" href="https://slmangoexotictours.com/contact.html?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://slmangoexotictours.com/contact.html">
+  <!-- I18N Early Language & RTL Direction Boot -->
+  <script>
+    (function(){
+      var s=['en','de','fr','es','it','ru','zh','ja','hi','ar','cs','pl'];
+      var l='en';
+      try {
+        var q=new URLSearchParams(window.location.search).get('lang');
+        var m=window.location.pathname.match(/^\/(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)(?:\/|$)/i);
+        var st=localStorage.getItem('slmango_lang');
+        if(q&&s.indexOf(q.toLowerCase())!==-1) l=q.toLowerCase();
+        else if(m&&s.indexOf(m[1].toLowerCase())!==-1) l=m[1].toLowerCase();
+        else if(st&&s.indexOf(st)!==-1) l=st;
+        else {
+          var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+          var p=nav.toLowerCase().split('-')[0];
+          if(s.indexOf(p)!==-1) l=p;
+        }
+      } catch(e){}
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+      if(l!=='en'){
+        document.documentElement.classList.add('i18n-loading');
+        setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},850);
+      }
+      window.__INITIAL_LANG__ = l;
+    })();
+  </script>
 </head>
 <body>
 
   <!-- GLOBAL HEADER -->
   <header class="site-header" role="banner" id="site-header">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54">
+      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home" data-i18n-aria-label="attr_1_sl_mango_exotic_tours_home">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
         <div class="brand-text-block">
           <span class="brand-name">SL Mango Exotic Tours</span>
-          <span class="brand-tagline">Sri Lanka, Beyond the Ordinary</span>
+          <span class="brand-tagline" data-i18n="index_3_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary</span>
         </div>
       </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="tours.html" class="nav-link">Tours</a>
-        <a href="services.html" class="nav-link">Services &amp; Transport</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link active">Contact</a>
-        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;">Plan Your Trip</a>
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation" data-i18n-aria-label="attr_4_main_navigation">
+        <a href="index.html" class="nav-link" data-i18n="index_5_home">Home</a>
+        <a href="tours.html" class="nav-link" data-i18n="index_6_tours">Tours</a>
+        <a href="services.html" class="nav-link" data-i18n="index_7_services_transport">Services &amp; Transport</a>
+        <a href="gallery.html" class="nav-link" data-i18n="index_8_gallery">Gallery</a>
+        <a href="about.html" class="nav-link" data-i18n="index_9_about">About</a>
+        <a href="contact.html" class="nav-link active" data-i18n="index_10_contact">Contact</a>
+        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+  <div class="mobile-lang-switcher" id="mobile-lang-switcher"></div>
       </nav>
 
-      <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn">Plan Your Trip</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <div class="header-actions"><!-- LANG_SWITCHER_START --><div class="lang-switcher" id="desktop-lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select website language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current-code">EN</span>
+            <svg class="lang-chevron-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Choose Language"></div>
+        </div><!-- LANG_SWITCHER_END -->
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" data-i18n-aria-label="attr_12_toggle_navigation_menu">
           <span></span>
           <span></span>
           <span></span>
@@ -62,20 +117,20 @@
 
   <main id="main-content">
     <!-- PAGE HERO -->
-    <section class="hero hero-inner-page" aria-label="Contact Hero">
+    <section class="hero hero-inner-page" aria-label="Contact Hero" data-i18n-aria-label="attr_506_contact_hero">
       <div class="hero-bg-media">
-        <img src="assets/images/hero/hero-contact.jpg" alt="Sunset over palm trees on the Sri Lankan coast" width="1600" height="900">
+        <img src="assets/images/hero/hero-contact.jpg" alt="Sunset over palm trees on the Sri Lankan coast" width="1600" height="900" data-i18n-alt="attr_507_sunset_over_palm_trees_on_the_sr">
       </div>
       <div class="hero-overlay"></div>
 
       <div class="container hero-content">
         <div class="hero-eyebrow">
-          <span>Personalised Trip Coordination</span>
+          <span data-i18n="contact_508_personalised_trip_coordination">Personalised Trip Coordination</span>
         </div>
-        <h1 class="hero-title" aria-label="Let Us Craft Your Journey">
-          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Let Us Craft Your Journey</span></span>
+        <h1 class="hero-title" aria-label="Let Us Craft Your Journey" data-i18n-aria-label="attr_509_let_us_craft_your_journey">
+          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_509_let_us_craft_your_journey">Let Us Craft Your Journey</span></span>
         </h1>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="contact_510_share_your_travel_ideas_preferre">
           Share your travel ideas, preferred dates, or transport requirements with our local team. We prepare tailored, all-inclusive route proposals with prompt, honest communication.
         </p>
       </div>
@@ -89,10 +144,10 @@
           <div class="contact-info-panel">
             <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.75rem;">
               <img src="assets/images/logo.png" alt="SL Mango Exotic Tours" class="contact-logo-badge" style="width:44px; height:auto; filter:drop-shadow(0 2px 6px rgba(200,164,106,0.35));" width="44" height="50">
-              <span class="section-tag" style="margin-bottom:0;">Direct Communication</span>
+              <span class="section-tag" style="margin-bottom:0;" data-i18n="contact_511_direct_communication">Direct Communication</span>
             </div>
-            <h2 class="h2" style="margin-bottom: 1.25rem;">We Are Ready to Help</h2>
-            <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:1.65; margin-bottom:2rem;">
+            <h2 class="h2" style="margin-bottom: 1.25rem;" data-i18n="contact_512_we_are_ready_to_help">We Are Ready to Help</h2>
+            <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:1.65; margin-bottom:2rem;" data-i18n="contact_513_whether_you_have_already_chosen_">
               Whether you have already chosen one of our four signature tour packages or want an entirely customised itinerary from scratch, our tour directors are available seven days a week.
             </p>
 
@@ -104,13 +159,13 @@
                 </svg>
               </div>
               <div class="contact-text-box">
-                <h4>WhatsApp &amp; Telephone</h4>
+                <h4 data-i18n="contact_514_whatsapp_telephone">WhatsApp &amp; Telephone</h4>
                 <p>
-                  <a href="https://wa.me/94779824310" target="_blank" rel="noopener noreferrer" style="color:var(--color-ocean-navy); font-weight:500;">
+                  <a href="https://wa.me/94779824310" target="_blank" rel="noopener noreferrer" style="color:var(--color-ocean-navy); font-weight:500;" data-i18n="contact_515_94_77_982_4310_instant_whatsapp">
                     +94 77 982 4310 (Instant WhatsApp)
                   </a>
                 </p>
-                <span style="font-size:0.8rem; color:var(--color-text-light);">Direct operator chat • Quick responses</span>
+                <span style="font-size:0.8rem; color:var(--color-text-light);" data-i18n="contact_516_direct_operator_chat_quick_respo">Direct operator chat • Quick responses</span>
               </div>
             </div>
 
@@ -123,13 +178,13 @@
                 </svg>
               </div>
               <div class="contact-text-box">
-                <h4>Email Inquiries</h4>
+                <h4 data-i18n="contact_517_email_inquiries">Email Inquiries</h4>
                 <p>
                   <a href="mailto:explore@slmangoexotictours.com" style="color:var(--color-ocean-navy); font-weight:500;">
                     explore@slmangoexotictours.com
                   </a>
                 </p>
-                <span style="font-size:0.8rem; color:var(--color-text-light);">Detailed proposals and attachments</span>
+                <span style="font-size:0.8rem; color:var(--color-text-light);" data-i18n="contact_518_detailed_proposals_and_attachmen">Detailed proposals and attachments</span>
               </div>
             </div>
 
@@ -142,17 +197,17 @@
                 </svg>
               </div>
               <div class="contact-text-box">
-                <h4>Operating Hours &amp; Location</h4>
-                <p>07:00 – 22:00 Sri Lanka Time (UTC +05:30)</p>
-                <span style="font-size:0.8rem; color:var(--color-text-light);">Operational bases in Colombo and Kandy, Sri Lanka</span>
+                <h4 data-i18n="contact_519_operating_hours_location">Operating Hours &amp; Location</h4>
+                <p data-i18n="contact_520_07_00_22_00_sri_lanka_time_utc_0">07:00 – 22:00 Sri Lanka Time (UTC +05:30)</p>
+                <span style="font-size:0.8rem; color:var(--color-text-light);" data-i18n="contact_521_operational_bases_in_colombo_and">Operational bases in Colombo and Kandy, Sri Lanka</span>
               </div>
             </div>
           </div>
 
           <!-- Right Column: Interactive Enquiry Form -->
           <div class="form-card">
-            <h3 class="h3" style="margin-bottom: 0.5rem;">Trip Enquiry Form</h3>
-            <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:1.75rem;">
+            <h3 class="h3" style="margin-bottom: 0.5rem;" data-i18n="contact_522_trip_enquiry_form">Trip Enquiry Form</h3>
+            <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:1.75rem;" data-i18n="contact_523_fill_in_your_details_below_you_w">
               Fill in your details below. You will be able to transmit your request instantly via WhatsApp or direct email to our tour directors.
             </p>
 
@@ -160,76 +215,76 @@
               <div class="form-grid">
                 <!-- Full Name -->
                 <div class="form-group">
-                  <label for="form-name" class="form-label">Full Name <span class="required">*</span></label>
-                  <input type="text" id="form-name" class="form-input" placeholder="e.g. Eleanor Vance" required autocomplete="name">
-                  <span class="form-field-error">Please enter your full name.</span>
+                  <label for="form-name" class="form-label" data-i18n-html="contact_524_full_name_span_class_required_sp">Full Name <span class="required">*</span></label>
+                  <input type="text" id="form-name" class="form-input" placeholder="e.g. Eleanor Vance" required autocomplete="name" data-i18n-placeholder="attr_525_e_g_eleanor_vance">
+                  <span class="form-field-error" data-i18n="contact_526_please_enter_your_full_name">Please enter your full name.</span>
                 </div>
 
                 <!-- Email -->
                 <div class="form-group">
-                  <label for="form-email" class="form-label">Email Address <span class="required">*</span></label>
-                  <input type="email" id="form-email" class="form-input" placeholder="e.g. eleanor@example.com" required autocomplete="email">
-                  <span class="form-field-error">Please enter a valid email address.</span>
+                  <label for="form-email" class="form-label" data-i18n-html="contact_527_email_address_span_class_require">Email Address <span class="required">*</span></label>
+                  <input type="email" id="form-email" class="form-input" placeholder="e.g. eleanor@example.com" required autocomplete="email" data-i18n-placeholder="attr_528_e_g_eleanor_example_com">
+                  <span class="form-field-error" data-i18n="contact_529_please_enter_a_valid_email_addre">Please enter a valid email address.</span>
                 </div>
 
                 <!-- Phone / WhatsApp -->
                 <div class="form-group">
-                  <label for="form-phone" class="form-label">Phone or WhatsApp (Optional)</label>
-                  <input type="tel" id="form-phone" class="form-input" placeholder="e.g. +44 7700 900077" autocomplete="tel">
+                  <label for="form-phone" class="form-label" data-i18n="contact_530_phone_or_whatsapp_optional">Phone or WhatsApp (Optional)</label>
+                  <input type="tel" id="form-phone" class="form-input" placeholder="e.g. +44 7700 900077" autocomplete="tel" data-i18n-placeholder="attr_531_e_g_44_7700_900077">
                 </div>
 
                 <!-- Number of Travellers -->
                 <div class="form-group">
-                  <label for="form-travellers" class="form-label">Number of Travellers</label>
+                  <label for="form-travellers" class="form-label" data-i18n="contact_532_number_of_travellers">Number of Travellers</label>
                   <select id="form-travellers" class="form-select">
-                    <option value="Solo Traveller">Solo Traveller (1 Adult)</option>
-                    <option value="2 Adults (Couple / Friends)" selected>2 Adults (Couple / Friends)</option>
-                    <option value="3 - 4 Adults">3 – 4 Adults</option>
-                    <option value="Family (2 Adults + Children)">Family (2 Adults + Children)</option>
-                    <option value="Family (Multi-Generational)">Family (Multi-Generational)</option>
-                    <option value="Group (5 - 8 Travellers)">Group (5 – 8 Travellers)</option>
-                    <option value="Large Group (9+ Travellers)">Large Group (9+ Travellers)</option>
+                    <option value="Solo Traveller" data-i18n="contact_533_solo_traveller_1_adult">Solo Traveller (1 Adult)</option>
+                    <option value="2 Adults (Couple / Friends)" selected data-i18n="contact_534_2_adults_couple_friends">2 Adults (Couple / Friends)</option>
+                    <option value="3 - 4 Adults" data-i18n="contact_535_3_4_adults">3 – 4 Adults</option>
+                    <option value="Family (2 Adults + Children)" data-i18n="contact_536_family_2_adults_children">Family (2 Adults + Children)</option>
+                    <option value="Family (Multi-Generational)" data-i18n="contact_537_family_multi_generational">Family (Multi-Generational)</option>
+                    <option value="Group (5 - 8 Travellers)" data-i18n="contact_538_group_5_8_travellers">Group (5 – 8 Travellers)</option>
+                    <option value="Large Group (9+ Travellers)" data-i18n="contact_539_large_group_9_travellers">Large Group (9+ Travellers)</option>
                   </select>
                 </div>
 
                 <!-- Proposed Dates -->
                 <div class="form-group col-span-2">
-                  <label for="form-dates" class="form-label">Approximate Travel Dates or Month</label>
-                  <input type="text" id="form-dates" class="form-input" placeholder="e.g. November 2026 (Approx. 10 days) or specific dates">
+                  <label for="form-dates" class="form-label" data-i18n="contact_540_approximate_travel_dates_or_mont">Approximate Travel Dates or Month</label>
+                  <input type="text" id="form-dates" class="form-input" placeholder="e.g. November 2026 (Approx. 10 days) or specific dates" data-i18n-placeholder="attr_541_e_g_november_2026_approx_10_days">
                 </div>
 
                 <!-- Package / Service Interest -->
                 <div class="form-group col-span-2">
-                  <label for="form-interest" class="form-label">Package or Transport Interest</label>
+                  <label for="form-interest" class="form-label" data-i18n="contact_542_package_or_transport_interest">Package or Transport Interest</label>
                   <select id="form-interest" class="form-select">
-                    <option value="general">Custom Itinerary (Tailored from scratch)</option>
-                    <option value="golden-pearl-of-sri-lanka">The Golden Pearl of Sri Lanka (14 Days / 13 Nights — Gold Package)</option>
-                    <option value="silver-isle-explorer">Silver Isle Explorer (10 Days / 9 Nights — Silver Collection)</option>
-                    <option value="the-serendib-heritage-highland-escape">The Serendib Heritage &amp; Highland Escape (7 Days / 6 Nights — Heritage &amp; Nature)</option>
-                    <option value="ceylon-romance">Ceylon Romance — A Romantic Journey Through Sri Lanka (7 Days / 6 Nights — Honeymoon Special)</option>
-                    <option value="prius-premio">Prius Car / Premio Car (1–2 Pax with Full A/C &amp; Chauffeur Guide)</option>
-                    <option value="kdh-flat-roof">KDH Flat Roof Van (4 Pax with Full A/C &amp; Chauffeur Guide)</option>
-                    <option value="kdh-high-roof">High Roof KDH Luxury Van (6–8 Pax with Full A/C &amp; National Tour Guide)</option>
-                    <option value="coaster-bus">Toyota Coaster Bus (10+ Pax with Full Ducted A/C &amp; National Tour Guide)</option>
-                    <option value="transfers">Airport Transfer Only</option>
+                    <option value="general" data-i18n="contact_543_custom_itinerary_tailored_from_s">Custom Itinerary (Tailored from scratch)</option>
+                    <option value="golden-pearl-of-sri-lanka" data-i18n="contact_544_the_golden_pearl_of_sri_lanka_14">The Golden Pearl of Sri Lanka (14 Days / 13 Nights — Gold Package)</option>
+                    <option value="silver-isle-explorer" data-i18n="contact_545_silver_isle_explorer_10_days_9_n">Silver Isle Explorer (10 Days / 9 Nights — Silver Collection)</option>
+                    <option value="the-serendib-heritage-highland-escape" data-i18n="contact_546_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7 Days / 6 Nights — Heritage &amp; Nature)</option>
+                    <option value="ceylon-romance" data-i18n="contact_547_ceylon_romance_a_romantic_journe">Ceylon Romance — A Romantic Journey Through Sri Lanka (7 Days / 6 Nights — Honeymoon Special)</option>
+                    <option value="prius-premio" data-i18n="contact_548_prius_car_premio_car_1_2_pax_wit">Prius Car / Premio Car (1–2 Pax with Full A/C &amp; Chauffeur Guide)</option>
+                    <option value="kdh-flat-roof" data-i18n="contact_549_kdh_flat_roof_van_4_pax_with_ful">KDH Flat Roof Van (4 Pax with Full A/C &amp; Chauffeur Guide)</option>
+                    <option value="kdh-high-roof" data-i18n="contact_550_high_roof_kdh_luxury_van_6_8_pax">High Roof KDH Luxury Van (6–8 Pax with Full A/C &amp; National Tour Guide)</option>
+                    <option value="coaster-bus" data-i18n="contact_551_toyota_coaster_bus_10_pax_with_f">Toyota Coaster Bus (10+ Pax with Full Ducted A/C &amp; National Tour Guide)</option>
+                    <option value="transfers" data-i18n="contact_552_airport_transfer_only">Airport Transfer Only</option>
                   </select>
                 </div>
 
                 <!-- Message -->
                 <div class="form-group col-span-2">
-                  <label for="form-message" class="form-label">Your Message or Special Wishes <span class="required">*</span></label>
-                  <textarea id="form-message" class="form-textarea" placeholder="Tell us about what you want to see (wildlife, train ride, beach time, accommodation preferences, etc.)..." required></textarea>
-                  <span class="form-field-error">Please write a brief note about your travel plans.</span>
+                  <label for="form-message" class="form-label" data-i18n-html="contact_553_your_message_or_special_wishes_s">Your Message or Special Wishes <span class="required">*</span></label>
+                  <textarea id="form-message" class="form-textarea" placeholder="Tell us about what you want to see (wildlife, train ride, beach time, accommodation preferences, etc.)..." required data-i18n-placeholder="attr_554_tell_us_about_what_you_want_to_s"></textarea>
+                  <span class="form-field-error" data-i18n="contact_555_please_write_a_brief_note_about_">Please write a brief note about your travel plans.</span>
                 </div>
               </div>
 
               <div class="form-actions-row">
-                <button type="submit" class="btn btn-primary btn-lg">
+                <button type="submit" class="btn btn-primary btn-lg" data-i18n="contact_556_submit_trip_enquiry">
                   Submit Trip Enquiry
                 </button>
               </div>
 
-              <p class="form-honest-notice">
+              <p class="form-honest-notice" data-i18n="contact_557_we_respect_your_privacy_we_never">
                 We respect your privacy. We never share your contact details with external marketing third parties. Submitting this form prepares your details for direct transmission via WhatsApp or email.
               </p>
             </form>
@@ -242,13 +297,13 @@
     <section class="section section-bg-white">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Destination Gallery</span>
-          <h2 class="section-title">Scenes Along Our Journeys</h2>
+          <span class="section-tag" data-i18n="tours_307_destination_gallery">Destination Gallery</span>
+          <h2 class="section-title" data-i18n="about_491_scenes_along_our_journeys">Scenes Along Our Journeys</h2>
           <span class="accent-line"></span>
         </div>
         <div class="shared-gallery-preview-mount"></div>
         <div style="text-align: center; margin-top: 2.5rem;">
-          <a href="gallery.html" class="btn btn-secondary btn-sm">Explore Full Photo Gallery</a>
+          <a href="gallery.html" class="btn btn-secondary btn-sm" data-i18n="services_450_explore_full_photo_gallery">Explore Full Photo Gallery</a>
         </div>
       </div>
     </section>
@@ -260,19 +315,19 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58">
+            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
             <span class="brand-name">SL Mango Exotic Tours</span>
           </div>
-          <p class="footer-bio">
+          <p class="footer-bio" data-i18n="index_271_bespoke_private_tours_executive_">
             Bespoke private tours, executive chauffeur transport, and curated cultural expeditions across Sri Lanka. Direct local operator with dedicated on-ground care.
           </p>
           <div class="footer-social-links">
-            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="attr_272_chat_on_whatsapp">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
             </a>
-            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email">
+            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email" data-i18n-aria-label="attr_273_send_email">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -282,53 +337,53 @@
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Navigation</h4>
+          <h4 class="footer-col-title" data-i18n="index_274_navigation">Navigation</h4>
           <ul class="footer-nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="tours.html">All Tour Packages</a></li>
-            <li><a href="services.html">Services &amp; Transport</a></li>
-            <li><a href="gallery.html">Photo Gallery</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Plan Your Trip</a></li>
+            <li><a href="index.html" data-i18n="index_5_home">Home</a></li>
+            <li><a href="tours.html" data-i18n="index_275_all_tour_packages">All Tour Packages</a></li>
+            <li><a href="services.html" data-i18n="index_7_services_transport">Services &amp; Transport</a></li>
+            <li><a href="gallery.html" data-i18n="index_276_photo_gallery">Photo Gallery</a></li>
+            <li><a href="about.html" data-i18n="index_277_about_us">About Us</a></li>
+            <li><a href="contact.html" data-i18n="index_11_plan_your_trip">Plan Your Trip</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Popular Itineraries</h4>
+          <h4 class="footer-col-title" data-i18n="index_278_popular_itineraries">Popular Itineraries</h4>
           <ul class="footer-nav-list">
-            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka">The Golden Pearl of Sri Lanka (14D)</a></li>
-            <li><a href="tour-details.html?tour=silver-isle-explorer">Silver Isle Explorer (10D)</a></li>
-            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
-            <li><a href="tour-details.html?tour=ceylon-romance">Ceylon Romance — Honeymoon Special (7D)</a></li>
-            <li><a href="contact.html">Custom Bespoke Itinerary</a></li>
+            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka" data-i18n="index_279_the_golden_pearl_of_sri_lanka_14">The Golden Pearl of Sri Lanka (14D)</a></li>
+            <li><a href="tour-details.html?tour=silver-isle-explorer" data-i18n="index_280_silver_isle_explorer_10d">Silver Isle Explorer (10D)</a></li>
+            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape" data-i18n="index_281_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
+            <li><a href="tour-details.html?tour=ceylon-romance" data-i18n="index_282_ceylon_romance_honeymoon_special">Ceylon Romance — Honeymoon Special (7D)</a></li>
+            <li><a href="contact.html" data-i18n="index_283_custom_bespoke_itinerary">Custom Bespoke Itinerary</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Contact &amp; Support</h4>
+          <h4 class="footer-col-title" data-i18n="index_284_contact_support">Contact &amp; Support</h4>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span>Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
+            <span data-i18n="index_285_temple_road_colombo_kandy_sri_la">Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <span>WhatsApp / Phone: +94 77 982 4310</span>
+            <span data-i18n="index_286_whatsapp_phone_94_77_982_4310">WhatsApp / Phone: +94 77 982 4310</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
+            <span data-i18n="index_287_mon_sun_07_00_22_00_sl_time_utc_">Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <div>
+        <div data-i18n-html="index_288_span_id_current_year_2026_span_s">
           &copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.
         </div>
         <div class="footer-bottom-links">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <a href="sitemap.xml">Sitemap</a>
+          <a href="privacy-policy.html" data-i18n="index_289_privacy_policy">Privacy Policy</a>
+          <a href="terms.html" data-i18n="index_290_terms_conditions">Terms &amp; Conditions</a>
+          <a href="sitemap.xml" data-i18n="index_291_sitemap">Sitemap</a>
         </div>
       </div>
     </div>
@@ -341,6 +396,7 @@
   <script src="assets/js/destinations-data.js"></script>
   <script src="assets/js/gallery-data.js"></script>
   <script src="assets/js/tours-data.js"></script>
+<script src="js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/tours.js"></script>

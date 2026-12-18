@@ -18,57 +18,113 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- Multilingual SEO hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/404.html?lang=en">
+  <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/404.html?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://slmangoexotictours.com/404.html?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://slmangoexotictours.com/404.html?lang=es">
+  <link rel="alternate" hreflang="it" href="https://slmangoexotictours.com/404.html?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://slmangoexotictours.com/404.html?lang=ru">
+  <link rel="alternate" hreflang="zh" href="https://slmangoexotictours.com/404.html?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://slmangoexotictours.com/404.html?lang=ja">
+  <link rel="alternate" hreflang="hi" href="https://slmangoexotictours.com/404.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://slmangoexotictours.com/404.html?lang=ar">
+  <link rel="alternate" hreflang="cs" href="https://slmangoexotictours.com/404.html?lang=cs">
+  <link rel="alternate" hreflang="pl" href="https://slmangoexotictours.com/404.html?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://slmangoexotictours.com/404.html">
+  <!-- I18N Early Language & RTL Direction Boot -->
+  <script>
+    (function(){
+      var s=['en','de','fr','es','it','ru','zh','ja','hi','ar','cs','pl'];
+      var l='en';
+      try {
+        var q=new URLSearchParams(window.location.search).get('lang');
+        var m=window.location.pathname.match(/^\/(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)(?:\/|$)/i);
+        var st=localStorage.getItem('slmango_lang');
+        if(q&&s.indexOf(q.toLowerCase())!==-1) l=q.toLowerCase();
+        else if(m&&s.indexOf(m[1].toLowerCase())!==-1) l=m[1].toLowerCase();
+        else if(st&&s.indexOf(st)!==-1) l=st;
+        else {
+          var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+          var p=nav.toLowerCase().split('-')[0];
+          if(s.indexOf(p)!==-1) l=p;
+        }
+      } catch(e){}
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+      if(l!=='en'){
+        document.documentElement.classList.add('i18n-loading');
+        setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},850);
+      }
+      window.__INITIAL_LANG__ = l;
+    })();
+  </script>
 </head>
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
 
   <!-- GLOBAL HEADER -->
   <header class="site-header header-solid" role="banner">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54">
+      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home" data-i18n-aria-label="attr_1_sl_mango_exotic_tours_home">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
         <div class="brand-text-block">
           <span class="brand-name">SL Mango Exotic Tours</span>
-          <span class="brand-tagline">Sri Lanka, Beyond the Ordinary</span>
+          <span class="brand-tagline" data-i18n="index_3_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary</span>
         </div>
       </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="tours.html" class="nav-link">Tours</a>
-        <a href="services.html" class="nav-link">Services &amp; Transport</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation" data-i18n-aria-label="attr_4_main_navigation">
+        <a href="index.html" class="nav-link" data-i18n="index_5_home">Home</a>
+        <a href="tours.html" class="nav-link" data-i18n="index_6_tours">Tours</a>
+        <a href="services.html" class="nav-link" data-i18n="index_7_services_transport">Services &amp; Transport</a>
+        <a href="gallery.html" class="nav-link" data-i18n="index_8_gallery">Gallery</a>
+        <a href="about.html" class="nav-link" data-i18n="index_9_about">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="index_10_contact">Contact</a>
+  <div class="mobile-lang-switcher" id="mobile-lang-switcher"></div>
       </nav>
 
-      <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn">Plan Your Trip</a>
+      <div class="header-actions"><!-- LANG_SWITCHER_START --><div class="lang-switcher" id="desktop-lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select website language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current-code">EN</span>
+            <svg class="lang-chevron-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Choose Language"></div>
+        </div><!-- LANG_SWITCHER_END -->
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
       </div>
     </div>
   </header>
 
   <main id="main-content" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 6rem 1.5rem;">
     <div style="max-width: 620px; text-align: center;">
-      <span class="badge badge-gold" style="font-size: 1rem; padding: 0.5rem 1.25rem; margin-bottom: 1.5rem;">404 Error</span>
-      <h1 class="h1" style="margin-bottom: 1rem; color: var(--color-ocean-navy);">A Road Less Travelled</h1>
-      <p class="lead" style="margin-bottom: 2.25rem;">
+      <span class="badge badge-gold" style="font-size: 1rem; padding: 0.5rem 1.25rem; margin-bottom: 1.5rem;" data-i18n="404_582_404_error">404 Error</span>
+      <h1 class="h1" style="margin-bottom: 1rem; color: var(--color-ocean-navy);" data-i18n="404_583_a_road_less_travelled">A Road Less Travelled</h1>
+      <p class="lead" style="margin-bottom: 2.25rem;" data-i18n="404_584_the_page_you_are_looking_for_mig">
         The page you are looking for might have been moved or does not exist. Let us guide you back to the main path through extraordinary Sri Lanka.
       </p>
 
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="index.html" class="btn btn-primary btn-lg">Return to Home</a>
-        <a href="tours.html" class="btn btn-navy btn-lg">Browse Our Tours</a>
+        <a href="index.html" class="btn btn-primary btn-lg" data-i18n="404_585_return_to_home">Return to Home</a>
+        <a href="tours.html" class="btn btn-navy btn-lg" data-i18n="404_586_browse_our_tours">Browse Our Tours</a>
       </div>
     </div>
   </main>
 
   <footer class="site-footer" style="padding-top: 2rem; padding-bottom: 2rem;">
-    <div class="container text-center" style="font-size: 0.85rem; color: var(--color-ice-blue);">
+    <div class="container text-center" style="font-size: 0.85rem; color: var(--color-ice-blue);" data-i18n-html="index_288_span_id_current_year_2026_span_s">
       &copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.
     </div>
   </footer>
 
   <script src="assets/js/site-config.js"></script>
+<script src="js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

@@ -3755,6 +3755,10 @@ const TOURS_DATA = [
   }
 ];
 
+if (typeof window !== 'undefined') {
+  window.TOURS_DATA = TOURS_DATA;
+}
+
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { TOURS_DATA };
 }

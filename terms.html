@@ -22,6 +22,47 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <!-- Multilingual SEO hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/terms.html?lang=en">
+  <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/terms.html?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://slmangoexotictours.com/terms.html?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://slmangoexotictours.com/terms.html?lang=es">
+  <link rel="alternate" hreflang="it" href="https://slmangoexotictours.com/terms.html?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://slmangoexotictours.com/terms.html?lang=ru">
+  <link rel="alternate" hreflang="zh" href="https://slmangoexotictours.com/terms.html?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://slmangoexotictours.com/terms.html?lang=ja">
+  <link rel="alternate" hreflang="hi" href="https://slmangoexotictours.com/terms.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://slmangoexotictours.com/terms.html?lang=ar">
+  <link rel="alternate" hreflang="cs" href="https://slmangoexotictours.com/terms.html?lang=cs">
+  <link rel="alternate" hreflang="pl" href="https://slmangoexotictours.com/terms.html?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://slmangoexotictours.com/terms.html">
+  <!-- I18N Early Language & RTL Direction Boot -->
+  <script>
+    (function(){
+      var s=['en','de','fr','es','it','ru','zh','ja','hi','ar','cs','pl'];
+      var l='en';
+      try {
+        var q=new URLSearchParams(window.location.search).get('lang');
+        var m=window.location.pathname.match(/^\/(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)(?:\/|$)/i);
+        var st=localStorage.getItem('slmango_lang');
+        if(q&&s.indexOf(q.toLowerCase())!==-1) l=q.toLowerCase();
+        else if(m&&s.indexOf(m[1].toLowerCase())!==-1) l=m[1].toLowerCase();
+        else if(st&&s.indexOf(st)!==-1) l=st;
+        else {
+          var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+          var p=nav.toLowerCase().split('-')[0];
+          if(s.indexOf(p)!==-1) l=p;
+        }
+      } catch(e){}
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+      if(l!=='en'){
+        document.documentElement.classList.add('i18n-loading');
+        setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},850);
+      }
+      window.__INITIAL_LANG__ = l;
+    })();
+  </script>
 </head>
 
 <body>
@@ -29,27 +70,40 @@
   <!-- GLOBAL HEADER -->
   <header class="site-header header-solid" role="banner">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54"
-          height="54">
+      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home" data-i18n-aria-label="attr_1_sl_mango_exotic_tours_home">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
         <div class="brand-text-block">
           <span class="brand-name">SL Mango Exotic Tours</span>
-          <span class="brand-tagline">Sri Lanka, Beyond the Ordinary</span>
+          <span class="brand-tagline" data-i18n="index_3_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary</span>
         </div>
       </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="tours.html" class="nav-link">Tours</a>
-        <a href="services.html" class="nav-link">Services &amp; Transport</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation" data-i18n-aria-label="attr_4_main_navigation">
+        <a href="index.html" class="nav-link" data-i18n="index_5_home">Home</a>
+        <a href="tours.html" class="nav-link" data-i18n="index_6_tours">Tours</a>
+        <a href="services.html" class="nav-link" data-i18n="index_7_services_transport">Services &amp; Transport</a>
+        <a href="gallery.html" class="nav-link" data-i18n="index_8_gallery">Gallery</a>
+        <a href="about.html" class="nav-link" data-i18n="index_9_about">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="index_10_contact">Contact</a>
+  <div class="mobile-lang-switcher" id="mobile-lang-switcher"></div>
       </nav>
 
-      <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn">Plan Your Trip</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <div class="header-actions"><!-- LANG_SWITCHER_START --><div class="lang-switcher" id="desktop-lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select website language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current-code">EN</span>
+            <svg class="lang-chevron-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Choose Language"></div>
+        </div><!-- LANG_SWITCHER_END -->
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" data-i18n-aria-label="attr_12_toggle_navigation_menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -59,31 +113,31 @@
   <main id="main-content">
     <section class="section section-bg-cloud" style="padding-top: calc(var(--header-height-scrolled) + 3rem);">
       <div class="container container-narrow">
-        <span class="section-tag">Booking Guidelines</span>
-        <h1 class="h2" style="margin-bottom: 1rem;">Terms &amp; Conditions</h1>
-        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:2.5rem;">
+        <span class="section-tag" data-i18n="terms_570_booking_guidelines">Booking Guidelines</span>
+        <h1 class="h2" style="margin-bottom: 1rem;" data-i18n="index_290_terms_conditions">Terms &amp; Conditions</h1>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:2.5rem;" data-i18n="terms_571_clear_honest_booking_parameters_">
           Clear, honest booking parameters governing our travel coordination and private chauffeur agreements.
         </p>
 
         <div
           style="background:#FFFFFF; border-radius:var(--radius-lg); padding:clamp(1.8rem, 4vw, 3rem); border:var(--border-subtle); line-height:1.75; font-size:0.96rem;">
-          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-bottom:0.75rem;">1. Nature of Proposed Itineraries</h3>
-          <p>
+          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-bottom:0.75rem;" data-i18n="terms_572_1_nature_of_proposed_itineraries">1. Nature of Proposed Itineraries</h3>
+          <p data-i18n="terms_573_all_itineraries_published_on_thi">
             All itineraries published on this website represent proposed sample routes. They become confirmed travel
             packages only upon mutual agreement on finalized dates, passenger numbers, vehicle class, and formal written
             confirmation by SL Mango Exotic Tours.
           </p>
 
-          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;">2. Quotations &amp; Price Integrity</h3>
-          <p>
+          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;" data-i18n="terms_574_2_quotations_price_integrity">2. Quotations &amp; Price Integrity</h3>
+          <p data-i18n="terms_575_our_quotes_for_private_vehicle_r">
             Our quotes for private vehicle rental and chauffeur services include the vehicle, professional driver
             allowance, fuel, highway expressway tolls, and vehicle parking. Entrance fees to national parks, cultural
             monuments, train tickets, and meals are either specified as included or excluded in writing prior to
             confirmation.
           </p>
 
-          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;">3. Railway &amp; Weather Contingencies</h3>
-          <p>
+          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;" data-i18n="terms_576_3_railway_weather_contingencies">3. Railway &amp; Weather Contingencies</h3>
+          <p data-i18n="terms_577_the_scenic_highland_mountain_rai">
             The scenic highland mountain railway (Kandy – Nuwara Eliya – Ella) is operated by the Government Department
             of Sri Lanka Railways. Seat reservations open strictly 35 days in advance. While we make every professional effort to
             secure preferred reserved observation carriages, in the rare event of government train cancellations or line
@@ -91,15 +145,15 @@
             seamlessly.
           </p>
 
-          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;">4. Travel Insurance Requirement</h3>
-          <p>
+          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;" data-i18n="terms_578_4_travel_insurance_requirement">4. Travel Insurance Requirement</h3>
+          <p data-i18n="terms_579_while_our_vehicles_carry_full_pa">
             While our vehicles carry full passenger insurance required by Sri Lankan transport law, all international
             travellers are strongly advised to secure comprehensive personal travel and medical insurance covering
             flight delays, personal belongings, and medical emergencies.
           </p>
 
-          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;">5. Governing Law</h3>
-          <p>
+          <h3 style="font-size:1.25rem; color:var(--color-ocean-navy); margin-top:2rem; margin-bottom:0.75rem;" data-i18n="terms_580_5_governing_law">5. Governing Law</h3>
+          <p data-i18n="terms_581_all_direct_service_agreements_ar">
             All direct service agreements are governed by the applicable laws of the Democratic Socialist Republic of
             Sri Lanka.
           </p>
@@ -112,17 +166,18 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-bottom-bar">
-        <div>&copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.</div>
+        <div data-i18n-html="index_288_span_id_current_year_2026_span_s">&copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.</div>
         <div class="footer-bottom-links">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <a href="sitemap.xml">Sitemap</a>
+          <a href="privacy-policy.html" data-i18n="index_289_privacy_policy">Privacy Policy</a>
+          <a href="terms.html" data-i18n="index_290_terms_conditions">Terms &amp; Conditions</a>
+          <a href="sitemap.xml" data-i18n="index_291_sitemap">Sitemap</a>
         </div>
       </div>
     </div>
   </footer>
 
   <script src="assets/js/site-config.js"></script>
+<script src="js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 

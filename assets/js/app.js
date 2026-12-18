@@ -5,15 +5,23 @@
  * shared gallery preview rendering, toast notifications, and common utilities.
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+const _appT = (path, fallback, vars) => (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t(path, fallback, vars) : fallback;
+
+document.addEventListener('DOMContentLoaded', async () => {
   initHeader();
   initMobileNav();
   initHeroVideo();
+  initFleetFilter();
+  initCurrentYear();
+
+  if (window.I18N && typeof window.I18N.ready === 'function') {
+    await window.I18N.ready();
+  }
+
   initWondersOfCeylon();
   initSharedGalleryPreviews();
   initFloating3DReviews();
-  initFleetFilter();
-  initCurrentYear();
+  initHeroVideo(); // refresh video button aria/titles cleanly
 });
 
 /**
@@ -260,8 +268,8 @@ function initFloating3DGallery(customItems, forceRefresh = false) {
 
   const items = rawItems.map(item => ({
     title: item.title,
-    region: item.region || item.categoryLabel || 'Sri Lanka',
-    pill: item.pill || item.category || 'Scenic Highlight',
+    region: item.region || item.categoryLabel || _appT('gallery3d.defaultRegion', 'Sri Lanka'),
+    pill: item.pill || item.category || _appT('gallery3d.defaultPill', 'Scenic Highlight'),
     desc: item.desc || item.caption || '',
     image: item.image || item.thumb || item.src,
     alt: item.alt || item.title
@@ -286,11 +294,11 @@ function initFloating3DGallery(customItems, forceRefresh = false) {
     stage.className = 'gallery-3d-stage';
     stage.setAttribute('role', 'region');
     stage.setAttribute('aria-roledescription', 'carousel');
-    stage.setAttribute('aria-label', 'Sri Lanka Floating 3D Destination Gallery');
+    stage.setAttribute('aria-label', _appT('gallery3d.regionAria', 'Sri Lanka Floating 3D Destination Gallery'));
     stage.tabIndex = 0;
 
     stage.innerHTML = `
-      <button class="gallery-3d-nav-btn gallery-3d-nav-prev" aria-label="Previous destination" title="Previous destination">
+      <button class="gallery-3d-nav-btn gallery-3d-nav-prev" aria-label="${_appT('gallery3d.prevDest', 'Previous destination')}" title="${_appT('gallery3d.prevDest', 'Previous destination')}">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
@@ -298,13 +306,13 @@ function initFloating3DGallery(customItems, forceRefresh = false) {
 
       <div class="gallery-3d-viewport"></div>
 
-      <button class="gallery-3d-nav-btn gallery-3d-nav-next" aria-label="Next destination" title="Next destination">
+      <button class="gallery-3d-nav-btn gallery-3d-nav-next" aria-label="${_appT('gallery3d.nextDest', 'Next destination')}" title="${_appT('gallery3d.nextDest', 'Next destination')}">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </button>
 
-      <div class="gallery-3d-pagination" role="tablist" aria-label="Destination slides"></div>
+      <div class="gallery-3d-pagination" role="tablist" aria-label="${_appT('gallery3d.slidesAria', 'Destination slides')}"></div>
     `;
 
     const viewport = stage.querySelector('.gallery-3d-viewport');
@@ -337,7 +345,7 @@ function initFloating3DGallery(customItems, forceRefresh = false) {
             <p class="gallery-3d-desc">${item.desc}</p>
             <div class="gallery-3d-footer">
               <span class="gallery-3d-action-btn" role="button" tabindex="0">
-                <span>View Full Photo</span>
+                <span>${_appT('gallery3d.viewFullPhoto', 'View Full Photo')}</span>
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
@@ -572,6 +580,7 @@ function initSharedGalleryPreviews() {
 }
 
 if (typeof window !== 'undefined') {
+  window.FLOATING_3D_DESTINATIONS = FLOATING_3D_DESTINATIONS;
   window.initFloating3DGallery = initFloating3DGallery;
   window.initSharedGalleryPreviews = initSharedGalleryPreviews;
 }
@@ -802,14 +811,18 @@ const WONDERS_OF_CEYLON_DATA = [
 /**
  * Initializes "The Wonders of Ceylon" Editorial Travel Journal
  */
-function initWondersOfCeylon() {
+let _wondersState = { currentCategory: 'all', activeId: null };
+
+function initWondersOfCeylon(forceRefresh = false) {
   const journalEl = document.getElementById('wonders-journal');
   if (!journalEl) return;
 
   const allItems = WONDERS_OF_CEYLON_DATA;
-  let currentCategory = 'all';
-  let filteredItems = allItems.slice();
-  let activeId = allItems[0].id;
+  let currentCategory = forceRefresh ? (_wondersState.currentCategory || 'all') : 'all';
+  let filteredItems = currentCategory === 'all' ? allItems.slice() : allItems.filter(item => item.category === currentCategory);
+  let activeId = (forceRefresh && _wondersState.activeId) ? _wondersState.activeId : allItems[0].id;
+  _wondersState.currentCategory = currentCategory;
+  _wondersState.activeId = activeId;
 
   // DOM Elements
   const heroFrame = journalEl.querySelector('.wonders-hero-frame');
@@ -839,7 +852,7 @@ function initWondersOfCeylon() {
     if (filteredItems.length === 0) {
       selectorList.innerHTML = `
         <div class="wonders-empty-filter">
-          No attractions found in this category.
+          ${_appT('wondersUI.noAttractions', 'No attractions found in this category.')}
         </div>
       `;
       return;
@@ -896,6 +909,7 @@ function initWondersOfCeylon() {
     if (!attraction) return;
 
     activeId = id;
+    _wondersState.activeId = id;
 
     // Update active state in selector cards
     const cards = selectorList ? selectorList.querySelectorAll('.wonders-card') : [];
@@ -978,6 +992,7 @@ function initWondersOfCeylon() {
    */
   function filterCategory(category) {
     currentCategory = category;
+    _wondersState.currentCategory = category;
 
     // Update filter buttons
     filterBtns.forEach(btn => {
@@ -1012,7 +1027,12 @@ function initWondersOfCeylon() {
 
   // Initial render & active selection
   renderSelectorCards();
-  selectAttraction(allItems[0].id);
+  selectAttraction(activeId);
+}
+
+if (typeof window !== 'undefined') {
+  window.WONDERS_OF_CEYLON_DATA = WONDERS_OF_CEYLON_DATA;
+  window.initWondersOfCeylon = initWondersOfCeylon;
 }
 
 
@@ -1080,13 +1100,15 @@ function initHeroVideo() {
     if (isPlaying) {
       if (iconPause) iconPause.style.display = 'block';
       if (iconPlay) iconPlay.style.display = 'none';
-      toggleBtn.setAttribute('aria-label', 'Pause background video');
-      toggleBtn.setAttribute('title', 'Pause background video');
+      const lbl = _appT('heroVideo.pauseVideo', 'Pause background video');
+      toggleBtn.setAttribute('aria-label', lbl);
+      toggleBtn.setAttribute('title', lbl);
     } else {
       if (iconPause) iconPause.style.display = 'none';
       if (iconPlay) iconPlay.style.display = 'block';
-      toggleBtn.setAttribute('aria-label', 'Play background video');
-      toggleBtn.setAttribute('title', 'Play background video');
+      const lbl = _appT('heroVideo.playVideo', 'Play background video');
+      toggleBtn.setAttribute('aria-label', lbl);
+      toggleBtn.setAttribute('title', lbl);
     }
   }
 
@@ -1095,9 +1117,17 @@ function initHeroVideo() {
     const isMuted = video.muted || video.volume === 0;
     if (iconAudioOn) iconAudioOn.style.display = isMuted ? 'none' : 'block';
     if (iconAudioMuted) iconAudioMuted.style.display = isMuted ? 'block' : 'none';
-    audioToggleBtn.setAttribute('aria-label', isMuted ? 'Unmute video audio' : 'Mute video audio');
-    audioToggleBtn.setAttribute('title', isMuted ? 'Unmute audio' : 'Mute audio');
+    const lbl = isMuted ? _appT('heroVideo.unmuteAudio', 'Unmute video audio') : _appT('heroVideo.muteAudio', 'Mute video audio');
+    audioToggleBtn.setAttribute('aria-label', lbl);
+    audioToggleBtn.setAttribute('title', lbl);
   }
+
+  if (video.dataset.heroInit === '1') {
+    updateVideoUI(!video.paused);
+    updateAudioUI();
+    return;
+  }
+  video.dataset.heroInit = '1';
 
   function hidePoster() {
     if (poster) {
@@ -1403,14 +1433,19 @@ const FLOATING_3D_REVIEWS = [
 /**
  * Initializes and mounts the Floating Cinematic 3D Reviews Carousel with Country Flags
  */
-function initFloating3DReviews() {
+let _reviewsActiveIdx = 0;
+
+function initFloating3DReviews(forceRefresh = false) {
   const mount = document.getElementById('reviews-3d-mount') || document.querySelector('.reviews-3d-stage-mount');
   if (!mount) return;
-  if (mount.querySelector('.reviews-3d-stage')) return; // Prevent duplicate mount
+  if (mount.querySelector('.reviews-3d-stage')) {
+    if (!forceRefresh) return;
+    mount.innerHTML = '';
+  }
 
   const items = FLOATING_3D_REVIEWS;
   const total = items.length;
-  let activeIndex = 0;
+  let activeIndex = forceRefresh ? Math.min(_reviewsActiveIdx, total - 1) : 0;
   let autoplayTimer = null;
   let isDragging = false;
   let dragStartX = 0;
@@ -1421,11 +1456,11 @@ function initFloating3DReviews() {
   stage.className = 'reviews-3d-stage';
   stage.setAttribute('role', 'region');
   stage.setAttribute('aria-roledescription', 'carousel');
-  stage.setAttribute('aria-label', 'International Guest Reviews 3D Carousel');
+  stage.setAttribute('aria-label', _appT('reviews3d.regionAria', 'International Guest Reviews Carousel'));
   stage.tabIndex = 0;
 
   stage.innerHTML = `
-    <button class="reviews-3d-nav-btn reviews-3d-nav-prev" aria-label="Previous guest review" title="Previous review">
+    <button class="reviews-3d-nav-btn reviews-3d-nav-prev" aria-label="${_appT('reviews3d.prevReview', 'Previous guest review')}" title="${_appT('reviews3d.prevReview', 'Previous guest review')}">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
@@ -1433,13 +1468,13 @@ function initFloating3DReviews() {
 
     <div class="reviews-3d-viewport"></div>
 
-    <button class="reviews-3d-nav-btn reviews-3d-nav-next" aria-label="Next guest review" title="Next review">
+    <button class="reviews-3d-nav-btn reviews-3d-nav-next" aria-label="${_appT('reviews3d.nextReview', 'Next guest review')}" title="${_appT('reviews3d.nextReview', 'Next guest review')}">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     </button>
 
-    <div class="reviews-3d-pagination" role="tablist" aria-label="Guest review pagination"></div>
+    <div class="reviews-3d-pagination" role="tablist" aria-label="${_appT('reviews3d.paginationAria', 'Guest review pagination')}"></div>
   `;
 
   const viewport = stage.querySelector('.reviews-3d-viewport');
@@ -1454,7 +1489,7 @@ function initFloating3DReviews() {
     card.className = 'reviews-3d-card';
     card.setAttribute('data-index', index);
     card.setAttribute('data-country', item.countryKey);
-    card.setAttribute('aria-label', `Review by ${item.guestName} from ${item.countryName}`);
+    card.setAttribute('aria-label', _appT('reviews3d.reviewByTemplate', 'Review by {guest} from {country}', { guest: item.guestName, country: item.countryName }));
 
     card.innerHTML = `
       <div class="reviews-3d-card-inner">
@@ -1465,7 +1500,7 @@ function initFloating3DReviews() {
               <span class="reviews-country-code">${item.countryCode}</span>
               <span>${item.countryName}</span>
             </div>
-            <div class="reviews-stars-row" aria-label="5 out of 5 stars">
+            <div class="reviews-stars-row" aria-label="${_appT('reviews3d.starsAria', '5 out of 5 stars')}">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1495,7 +1530,7 @@ function initFloating3DReviews() {
             <circle cx="12" cy="12" r="10"></circle>
             <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
           </svg>
-          <span>Itinerary: ${item.tourRoute}</span>
+          <span>${_appT('reviews3d.itineraryPrefix', 'Itinerary:')} ${item.tourRoute}</span>
         </div>
       </div>
     `;
@@ -1504,10 +1539,10 @@ function initFloating3DReviews() {
 
     // Pagination Dot
     const dot = document.createElement('button');
-    dot.className = `reviews-3d-dot ${index === 0 ? 'is-active' : ''}`;
+    dot.className = `reviews-3d-dot ${index === activeIndex ? 'is-active' : ''}`;
     dot.setAttribute('role', 'tab');
-    dot.setAttribute('aria-label', `Go to review from ${item.countryName}`);
-    dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+    dot.setAttribute('aria-label', _appT('reviews3d.goToReviewTemplate', 'Go to review from {country}', { country: item.countryName }));
+    dot.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
     dot.addEventListener('click', () => goTo(index));
     pagination.appendChild(dot);
   });
@@ -1587,6 +1622,7 @@ function initFloating3DReviews() {
 
   function goTo(index) {
     activeIndex = ((index % total) + total) % total;
+    _reviewsActiveIdx = activeIndex;
     updateTransforms();
     pauseAutoplayBriefly();
   }
@@ -1721,5 +1757,6 @@ function initFloating3DReviews() {
 }
 
 if (typeof window !== 'undefined') {
+  window.FLOATING_3D_REVIEWS = FLOATING_3D_REVIEWS;
   window.initFloating3DReviews = initFloating3DReviews;
 }

@@ -26,33 +26,88 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
   <link rel="stylesheet" href="assets/css/services.css">
+  <!-- Multilingual SEO hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/services.html?lang=en">
+  <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/services.html?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://slmangoexotictours.com/services.html?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://slmangoexotictours.com/services.html?lang=es">
+  <link rel="alternate" hreflang="it" href="https://slmangoexotictours.com/services.html?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://slmangoexotictours.com/services.html?lang=ru">
+  <link rel="alternate" hreflang="zh" href="https://slmangoexotictours.com/services.html?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://slmangoexotictours.com/services.html?lang=ja">
+  <link rel="alternate" hreflang="hi" href="https://slmangoexotictours.com/services.html?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://slmangoexotictours.com/services.html?lang=ar">
+  <link rel="alternate" hreflang="cs" href="https://slmangoexotictours.com/services.html?lang=cs">
+  <link rel="alternate" hreflang="pl" href="https://slmangoexotictours.com/services.html?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://slmangoexotictours.com/services.html">
+  <!-- I18N Early Language & RTL Direction Boot -->
+  <script>
+    (function(){
+      var s=['en','de','fr','es','it','ru','zh','ja','hi','ar','cs','pl'];
+      var l='en';
+      try {
+        var q=new URLSearchParams(window.location.search).get('lang');
+        var m=window.location.pathname.match(/^\/(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)(?:\/|$)/i);
+        var st=localStorage.getItem('slmango_lang');
+        if(q&&s.indexOf(q.toLowerCase())!==-1) l=q.toLowerCase();
+        else if(m&&s.indexOf(m[1].toLowerCase())!==-1) l=m[1].toLowerCase();
+        else if(st&&s.indexOf(st)!==-1) l=st;
+        else {
+          var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+          var p=nav.toLowerCase().split('-')[0];
+          if(s.indexOf(p)!==-1) l=p;
+        }
+      } catch(e){}
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+      if(l!=='en'){
+        document.documentElement.classList.add('i18n-loading');
+        setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},850);
+      }
+      window.__INITIAL_LANG__ = l;
+    })();
+  </script>
 </head>
 <body class="services-page">
 
   <!-- GLOBAL HEADER -->
   <header class="site-header" role="banner" id="site-header">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54">
+      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home" data-i18n-aria-label="attr_1_sl_mango_exotic_tours_home">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
         <div class="brand-text-block">
           <span class="brand-name">SL Mango Exotic Tours</span>
-          <span class="brand-tagline">Sri Lanka, Beyond the Ordinary</span>
+          <span class="brand-tagline" data-i18n="index_3_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary</span>
         </div>
       </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="tours.html" class="nav-link">Tours</a>
-        <a href="services.html" class="nav-link active">Services &amp; Transport</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;">Plan Your Trip</a>
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation" data-i18n-aria-label="attr_4_main_navigation">
+        <a href="index.html" class="nav-link" data-i18n="index_5_home">Home</a>
+        <a href="tours.html" class="nav-link" data-i18n="index_6_tours">Tours</a>
+        <a href="services.html" class="nav-link active" data-i18n="index_7_services_transport">Services &amp; Transport</a>
+        <a href="gallery.html" class="nav-link" data-i18n="index_8_gallery">Gallery</a>
+        <a href="about.html" class="nav-link" data-i18n="index_9_about">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="index_10_contact">Contact</a>
+        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+  <div class="mobile-lang-switcher" id="mobile-lang-switcher"></div>
       </nav>
 
-      <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn">Plan Your Trip</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <div class="header-actions"><!-- LANG_SWITCHER_START --><div class="lang-switcher" id="desktop-lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select website language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current-code">EN</span>
+            <svg class="lang-chevron-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Choose Language"></div>
+        </div><!-- LANG_SWITCHER_END -->
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" data-i18n-aria-label="attr_12_toggle_navigation_menu">
           <span></span>
           <span></span>
           <span></span>
@@ -63,20 +118,20 @@
 
   <main id="main-content">
     <!-- PAGE HERO -->
-    <section class="hero hero-inner-page" aria-label="Services Hero">
+    <section class="hero hero-inner-page" aria-label="Services Hero" data-i18n-aria-label="attr_325_services_hero">
       <div class="hero-bg-media">
-        <img src="assets/images/hero/hero-services.jpg" alt="Scenic highland drive in Sri Lanka" width="1600" height="900">
+        <img src="assets/images/hero/hero-services.jpg" alt="Scenic highland drive in Sri Lanka" width="1600" height="900" data-i18n-alt="attr_326_scenic_highland_drive_in_sri_lan">
       </div>
       <div class="hero-overlay"></div>
 
       <div class="container hero-content">
         <div class="hero-eyebrow">
-          <span>Travel Coordination &amp; Private Fleet</span>
+          <span data-i18n="services_327_travel_coordination_private_flee">Travel Coordination &amp; Private Fleet</span>
         </div>
-        <h1 class="hero-title" aria-label="Services &amp; Transport">
-          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Services &amp; Transport</span></span>
+        <h1 class="hero-title" aria-label="Services &amp; Transport" data-i18n-aria-label="index_7_services_transport">
+          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="index_7_services_transport">Services &amp; Transport</span></span>
         </h1>
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="services_328_discover_sri_lanka_with_private_">
           Discover Sri Lanka with private transportation, experienced professional chauffeurs, qualified national tour guides and personalised travel coordination. From your initial enquiry to the completion of your journey, we are committed to your comfort, safety and peace of mind.
         </p>
       </div>
@@ -86,10 +141,10 @@
     <section class="section section-bg-white" id="services-list">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Comprehensive Travel Care</span>
-          <h2 class="section-title">What We Coordinate for You</h2>
+          <span class="section-tag" data-i18n="services_329_comprehensive_travel_care">Comprehensive Travel Care</span>
+          <h2 class="section-title" data-i18n="services_330_what_we_coordinate_for_you">What We Coordinate for You</h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="services_331_from_your_initial_enquiry_to_the">
             From your initial enquiry to the completion of your journey, we coordinate every detail with local precision, personal dedication and professional care.
           </p>
         </div>
@@ -102,8 +157,8 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
-            <h3 class="service-title">Your Safety Matters</h3>
-            <p class="service-desc">
+            <h3 class="service-title" data-i18n="services_332_your_safety_matters">Your Safety Matters</h3>
+            <p class="service-desc" data-i18n="services_333_passenger_well_being_and_respons">
               Passenger well-being and responsible driving are central to our service. We provide clear information about applicable vehicle insurance and any additional insurance arrangements included in your booking.
             </p>
           </div>
@@ -116,8 +171,8 @@
                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
               </svg>
             </div>
-            <h3 class="service-title">Experienced Chauffeur Service</h3>
-            <p class="service-desc">
+            <h3 class="service-title" data-i18n="services_334_experienced_chauffeur_service">Experienced Chauffeur Service</h3>
+            <p class="service-desc" data-i18n="services_335_travel_with_professional_chauffe">
               Travel with professional chauffeurs who understand the importance of responsible driving, courteous service and comfortable journeys throughout Sri Lanka.
             </p>
           </div>
@@ -129,8 +184,8 @@
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
               </svg>
             </div>
-            <h3 class="service-title">Discover Sri Lanka with Knowledgeable Guides</h3>
-            <p class="service-desc">
+            <h3 class="service-title" data-i18n="services_336_discover_sri_lanka_with_knowledg">Discover Sri Lanka with Knowledgeable Guides</h3>
+            <p class="service-desc" data-i18n="services_337_where_requested_and_available_ar">
               Where requested and available, arrange qualified national tour guides who can introduce you to Sri Lanka's history, culture, traditions and remarkable destinations.
             </p>
           </div>
@@ -142,8 +197,8 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
             </div>
-            <h3 class="service-title">Communication in Your Preferred Language</h3>
-            <p class="service-desc">
+            <h3 class="service-title" data-i18n="services_338_communication_in_your_preferred_">Communication in Your Preferred Language</h3>
+            <p class="service-desc" data-i18n="services_339_we_consider_your_language_prefer">
               We consider your language preferences when arranging chauffeurs or tour guides and aim to provide professionals who can communicate fluently in the language required, subject to availability.
             </p>
           </div>
@@ -158,8 +213,8 @@
                 <circle cx="18.5" cy="18.5" r="2.5"></circle>
               </svg>
             </div>
-            <h3 class="service-title">Transportation for Every Journey</h3>
-            <p class="service-desc">
+            <h3 class="service-title" data-i18n="services_340_transportation_for_every_journey">Transportation for Every Journey</h3>
+            <p class="service-desc" data-i18n="services_341_choose_from_private_cars_family_">
               Choose from private cars, family vans, luxury vans and group transportation, subject to availability and the requirements of your itinerary.
             </p>
           </div>
@@ -171,8 +226,8 @@
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
               </svg>
             </div>
-            <h3 class="service-title">Support Throughout Your Journey</h3>
-            <p class="service-desc">
+            <h3 class="service-title" data-i18n="services_342_support_throughout_your_journey">Support Throughout Your Journey</h3>
+            <p class="service-desc" data-i18n="services_343_we_coordinate_your_agreed_transp">
               We coordinate your agreed transportation arrangements and travel itinerary, providing assistance from the planning stage through to the completion of your journey.
             </p>
           </div>
@@ -185,20 +240,20 @@
       <div class="container">
         <div class="safety-trust-layout">
           <div class="safety-trust-media">
-            <img src="assets/images/vehicles/private-car.jpg" alt="Comfortable private transport journey with SL Mango Exotic Tours in Sri Lanka" loading="lazy" width="640" height="480">
+            <img src="assets/images/vehicles/private-car.jpg" alt="Comfortable private transport journey with SL Mango Exotic Tours in Sri Lanka" loading="lazy" width="640" height="480" data-i18n-alt="attr_344_comfortable_private_transport_jo">
             <div class="safety-trust-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
-              <span>Transparent Arrangements &amp; Responsible Driving</span>
+              <span data-i18n="services_345_transparent_arrangements_respons">Transparent Arrangements &amp; Responsible Driving</span>
             </div>
           </div>
           <div class="safety-trust-content">
             <div class="section-header text-left" style="margin-bottom: 1.25rem;">
-              <span class="section-tag">Safety &amp; Transparency</span>
-              <h2 class="section-title">Travel with Confidence</h2>
+              <span class="section-tag" data-i18n="services_346_safety_transparency">Safety &amp; Transparency</span>
+              <h2 class="section-title" data-i18n="services_347_travel_with_confidence">Travel with Confidence</h2>
               <span class="accent-line"></span>
-              <p class="section-description">
+              <p class="section-description" data-i18n="services_348_we_understand_that_trust_is_esse">
                 We understand that trust is essential when travelling in another country. Our commitment is to provide transparent information about transportation arrangements, prioritise responsible driving and help you understand the insurance coverage applicable to your journey.
               </p>
             </div>
@@ -212,8 +267,8 @@
                   </svg>
                 </div>
                 <div class="safety-trust-item-content">
-                  <h4>1. Insurance Transparency</h4>
-                  <p>Clearly explain the applicable vehicle insurance and any additional coverage explicitly included in the agreed service.</p>
+                  <h4 data-i18n="services_349_1_insurance_transparency">1. Insurance Transparency</h4>
+                  <p data-i18n="services_350_clearly_explain_the_applicable_v">Clearly explain the applicable vehicle insurance and any additional coverage explicitly included in the agreed service.</p>
                 </div>
               </div>
 
@@ -224,8 +279,8 @@
                   </svg>
                 </div>
                 <div class="safety-trust-item-content">
-                  <h4>2. Responsible Driving</h4>
-                  <p>Prioritise responsible driving practices and passenger well-being on all island routes.</p>
+                  <h4 data-i18n="services_351_2_responsible_driving">2. Responsible Driving</h4>
+                  <p data-i18n="services_352_prioritise_responsible_driving_p">Prioritise responsible driving practices and passenger well-being on all island routes.</p>
                 </div>
               </div>
 
@@ -239,8 +294,8 @@
                   </svg>
                 </div>
                 <div class="safety-trust-item-content">
-                  <h4>3. Professional Transportation</h4>
-                  <p>Arrange suitable transportation and professional drivers according to the agreed itinerary.</p>
+                  <h4 data-i18n="services_353_3_professional_transportation">3. Professional Transportation</h4>
+                  <p data-i18n="services_354_arrange_suitable_transportation_">Arrange suitable transportation and professional drivers according to the agreed itinerary.</p>
                 </div>
               </div>
 
@@ -251,8 +306,8 @@
                   </svg>
                 </div>
                 <div class="safety-trust-item-content">
-                  <h4>4. Clear Communication</h4>
-                  <p>Explain relevant transportation arrangements and applicable coverage before the journey begins.</p>
+                  <h4 data-i18n="services_355_4_clear_communication">4. Clear Communication</h4>
+                  <p data-i18n="services_356_explain_relevant_transportation_">Explain relevant transportation arrangements and applicable coverage before the journey begins.</p>
                 </div>
               </div>
             </div>
@@ -267,22 +322,22 @@
         <div class="section-header text-center">
           <div style="display:flex; align-items:center; justify-content:center; gap:0.75rem; margin-bottom:0.75rem;">
             <img src="assets/images/logo.png" alt="SL Mango Exotic Tours" class="services-logo-badge" style="width:42px; height:auto; filter:drop-shadow(0 2px 6px rgba(200,164,106,0.35));" width="42" height="48">
-            <span class="section-tag" style="margin-bottom:0;">Dedicated Fleet</span>
+            <span class="section-tag" style="margin-bottom:0;" data-i18n="services_357_dedicated_fleet">Dedicated Fleet</span>
           </div>
-          <h2 class="section-title">Our Private Transport Fleet</h2>
+          <h2 class="section-title" data-i18n="services_358_our_private_transport_fleet">Our Private Transport Fleet</h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="services_359_all_vehicles_are_meticulously_ma">
             All vehicles are meticulously maintained, fully insured for international passengers, equipped with full climate-controlled A/C, and guided by a licensed National Tour Guide or Professional Chauffeur Guide with years of professional touring experience and fluent language speaking.
           </p>
         </div>
 
         <!-- Interactive Fleet Filter Bar -->
-        <div class="fleet-filter-bar" role="tablist" aria-label="Filter fleet by group capacity">
-          <button type="button" class="fleet-filter-btn is-active" data-fleet-filter="all" role="tab" aria-selected="true">All Vehicles (4)</button>
-          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-1-2" role="tab" aria-selected="false">1 – 2 Pax (Prius / Premio)</button>
-          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-4" role="tab" aria-selected="false">4 Pax (KDH Flat Roof)</button>
-          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-6-8" role="tab" aria-selected="false">6 – 8 Pax (High Roof KDH)</button>
-          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-10" role="tab" aria-selected="false">10+ Pax (Coaster Bus)</button>
+        <div class="fleet-filter-bar" role="tablist" aria-label="Filter fleet by group capacity" data-i18n-aria-label="attr_360_filter_fleet_by_group_capacity">
+          <button type="button" class="fleet-filter-btn is-active" data-fleet-filter="all" role="tab" aria-selected="true" data-i18n="services_361_all_vehicles_4">All Vehicles (4)</button>
+          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-1-2" role="tab" aria-selected="false" data-i18n="services_362_1_2_pax_prius_premio">1 – 2 Pax (Prius / Premio)</button>
+          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-4" role="tab" aria-selected="false" data-i18n="services_363_4_pax_kdh_flat_roof">4 Pax (KDH Flat Roof)</button>
+          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-6-8" role="tab" aria-selected="false" data-i18n="services_364_6_8_pax_high_roof_kdh">6 – 8 Pax (High Roof KDH)</button>
+          <button type="button" class="fleet-filter-btn" data-fleet-filter="pax-10" role="tab" aria-selected="false" data-i18n="services_365_10_pax_coaster_bus">10+ Pax (Coaster Bus)</button>
         </div>
 
         <div class="vehicles-grid">
@@ -290,47 +345,47 @@
           <article class="vehicle-card" id="fleet-prius-premio" data-fleet-category="pax-1-2">
             <div class="vehicle-card-media">
               <div class="fleet-capacity-badge">
-                <span class="fleet-capacity-label">1 – 2 PAX</span>
+                <span class="fleet-capacity-label" data-i18n="services_366_1_2_pax">1 – 2 PAX</span>
               </div>
-              <img src="assets/images/vehicles/prius-premio.jpg" alt="Toyota Prius Hybrid and Premio Sedan for executive touring in Sri Lanka" loading="lazy" width="600" height="375">
+              <img src="assets/images/vehicles/prius-premio.jpg" alt="Toyota Prius Hybrid and Premio Sedan for executive touring in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_367_toyota_prius_hybrid_and_premio_s">
             </div>
             <div class="vehicle-card-body">
-              <span class="vehicle-category">Couples &amp; Solo Explorers</span>
-              <h3 class="vehicle-title">Prius Car or Premio Car</h3>
+              <span class="vehicle-category" data-i18n="services_368_couples_solo_explorers">Couples &amp; Solo Explorers</span>
+              <h3 class="vehicle-title" data-i18n="services_369_prius_car_or_premio_car">Prius Car or Premio Car</h3>
               
               <div class="fleet-telemetry-matrix">
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CAPACITY</span>
-                  <span class="fleet-spec-data">1 – 2 Passengers</span>
+                  <span class="fleet-spec-tag" data-i18n="services_370_capacity">CAPACITY</span>
+                  <span class="fleet-spec-data" data-i18n="services_371_1_2_passengers">1 – 2 Passengers</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CLIMATE</span>
-                  <span class="fleet-spec-data">Full Dual-Zone A/C</span>
+                  <span class="fleet-spec-tag" data-i18n="services_372_climate">CLIMATE</span>
+                  <span class="fleet-spec-data" data-i18n="services_373_full_dual_zone_a_c">Full Dual-Zone A/C</span>
                 </div>
                 <div class="fleet-spec-row fleet-spec-highlight">
-                  <span class="fleet-spec-tag">GUIDE SERVICE</span>
-                  <span class="fleet-spec-data">Professional Chauffeur Guide</span>
+                  <span class="fleet-spec-tag" data-i18n="services_374_guide_service">GUIDE SERVICE</span>
+                  <span class="fleet-spec-data" data-i18n="services_375_professional_chauffeur_guide">Professional Chauffeur Guide</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">EXPERIENCE</span>
-                  <span class="fleet-spec-data">Multi-Year Veteran • Fluent Languages</span>
+                  <span class="fleet-spec-tag" data-i18n="services_376_experience">EXPERIENCE</span>
+                  <span class="fleet-spec-data" data-i18n="services_377_multi_year_veteran_fluent_langua">Multi-Year Veteran • Fluent Languages</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">LUGGAGE</span>
-                  <span class="fleet-spec-data">2 Large Bags + Hand Luggage</span>
+                  <span class="fleet-spec-tag" data-i18n="services_378_luggage">LUGGAGE</span>
+                  <span class="fleet-spec-data" data-i18n="services_379_2_large_bags_hand_luggage">2 Large Bags + Hand Luggage</span>
                 </div>
               </div>
 
               <div class="fleet-guide-tag">
-                <span>Driven by a <strong>Professional Chauffeur Guide</strong> with years of professional experience &amp; fluent multilingual speaking.</span>
+                <span><span data-i18n="services_380_driven_by_a">Driven by a</span> <strong><span data-i18n="services_375_professional_chauffeur_guide">Professional Chauffeur Guide</span></strong> <span data-i18n="services_381_with_years_of_professional_exper">with years of professional experience &amp; fluent multilingual speaking.</span></span>
               </div>
 
-              <p class="vehicle-desc">
+              <p class="vehicle-desc" data-i18n="services_382_whisper_quiet_hybrid_efficiency_">
                 Whisper-quiet hybrid efficiency and executive sedan comfort for private island explorations. Features full climate-controlled dual A/C, tinted UV-cut glass, ergonomic seating, and USB charging.
               </p>
 
               <div class="vehicle-card-footer">
-                <a href="contact.html?vehicle=prius-premio" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;">
+                <a href="contact.html?vehicle=prius-premio" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;" data-i18n="services_383_enquire_for_prius_premio">
                   Enquire for Prius / Premio
                 </a>
               </div>
@@ -341,47 +396,47 @@
           <article class="vehicle-card" id="fleet-kdh-flat-roof" data-fleet-category="pax-4">
             <div class="vehicle-card-media">
               <div class="fleet-capacity-badge">
-                <span class="fleet-capacity-label">4 PAX</span>
+                <span class="fleet-capacity-label" data-i18n="services_384_4_pax">4 PAX</span>
               </div>
-              <img src="assets/images/vehicles/kdh-flat-roof.jpg" alt="Toyota HiAce KDH Flat Roof Van for small families in Sri Lanka" loading="lazy" width="600" height="375">
+              <img src="assets/images/vehicles/kdh-flat-roof.jpg" alt="Toyota HiAce KDH Flat Roof Van for small families in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_385_toyota_hiace_kdh_flat_roof_van_f">
             </div>
             <div class="vehicle-card-body">
-              <span class="vehicle-category">Small Families &amp; Friends</span>
-              <h3 class="vehicle-title">KDH Flat Roof Van</h3>
+              <span class="vehicle-category" data-i18n="services_386_small_families_friends">Small Families &amp; Friends</span>
+              <h3 class="vehicle-title" data-i18n="index_176_kdh_flat_roof_van">KDH Flat Roof Van</h3>
               
               <div class="fleet-telemetry-matrix">
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CAPACITY</span>
-                  <span class="fleet-spec-data">Up to 4 Passengers</span>
+                  <span class="fleet-spec-tag" data-i18n="services_370_capacity">CAPACITY</span>
+                  <span class="fleet-spec-data" data-i18n="index_173_up_to_4_passengers">Up to 4 Passengers</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CLIMATE</span>
-                  <span class="fleet-spec-data">Full Front &amp; Rear Dual A/C</span>
+                  <span class="fleet-spec-tag" data-i18n="services_372_climate">CLIMATE</span>
+                  <span class="fleet-spec-data" data-i18n="services_387_full_front_rear_dual_a_c">Full Front &amp; Rear Dual A/C</span>
                 </div>
                 <div class="fleet-spec-row fleet-spec-highlight">
-                  <span class="fleet-spec-tag">GUIDE SERVICE</span>
-                  <span class="fleet-spec-data">Professional Chauffeur Guide</span>
+                  <span class="fleet-spec-tag" data-i18n="services_374_guide_service">GUIDE SERVICE</span>
+                  <span class="fleet-spec-data" data-i18n="services_375_professional_chauffeur_guide">Professional Chauffeur Guide</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">EXPERIENCE</span>
-                  <span class="fleet-spec-data">Multi-Year Veteran • Fluent Languages</span>
+                  <span class="fleet-spec-tag" data-i18n="services_376_experience">EXPERIENCE</span>
+                  <span class="fleet-spec-data" data-i18n="services_377_multi_year_veteran_fluent_langua">Multi-Year Veteran • Fluent Languages</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">LUGGAGE</span>
-                  <span class="fleet-spec-data">4 – 5 Large Suitcases + Bags</span>
+                  <span class="fleet-spec-tag" data-i18n="services_378_luggage">LUGGAGE</span>
+                  <span class="fleet-spec-data" data-i18n="services_388_4_5_large_suitcases_bags">4 – 5 Large Suitcases + Bags</span>
                 </div>
               </div>
 
               <div class="fleet-guide-tag">
-                <span>Guided by a <strong>Professional Chauffeur Guide</strong> with years of dedicated touring excellence &amp; fluent language speaking.</span>
+                <span><span data-i18n="services_389_guided_by_a">Guided by a</span> <strong><span data-i18n="services_375_professional_chauffeur_guide">Professional Chauffeur Guide</span></strong> <span data-i18n="services_390_with_years_of_dedicated_touring_">with years of dedicated touring excellence &amp; fluent language speaking.</span></span>
               </div>
 
-              <p class="vehicle-desc">
+              <p class="vehicle-desc" data-i18n="services_391_the_ideal_balance_of_cabin_spaci">
                 The ideal balance of cabin spaciousness and agile handling along scenic highland curves. Standard flat roof profile with front and independent rear passenger air conditioning, plush reclining seats, and substantial luggage space.
               </p>
 
               <div class="vehicle-card-footer">
-                <a href="contact.html?vehicle=kdh-flat-roof" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;">
+                <a href="contact.html?vehicle=kdh-flat-roof" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;" data-i18n="services_392_enquire_for_kdh_flat_roof">
                   Enquire for KDH Flat Roof
                 </a>
               </div>
@@ -392,47 +447,47 @@
           <article class="vehicle-card" id="fleet-kdh-high-roof" data-fleet-category="pax-6-8">
             <div class="vehicle-card-media">
               <div class="fleet-capacity-badge">
-                <span class="fleet-capacity-label">6 – 8 PAX</span>
+                <span class="fleet-capacity-label" data-i18n="services_393_6_8_pax">6 – 8 PAX</span>
               </div>
-              <img src="assets/images/vehicles/kdh-high-roof.jpg" alt="Toyota HiAce High Roof KDH Luxury Passenger Van in Sri Lanka" loading="lazy" width="600" height="375">
+              <img src="assets/images/vehicles/kdh-high-roof.jpg" alt="Toyota HiAce High Roof KDH Luxury Passenger Van in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_394_toyota_hiace_high_roof_kdh_luxur">
             </div>
             <div class="vehicle-card-body">
-              <span class="vehicle-category">Extended Families &amp; Travel Groups</span>
-              <h3 class="vehicle-title">High Roof KDH Luxury Van</h3>
+              <span class="vehicle-category" data-i18n="services_395_extended_families_travel_groups">Extended Families &amp; Travel Groups</span>
+              <h3 class="vehicle-title" data-i18n="index_185_high_roof_kdh_luxury_van">High Roof KDH Luxury Van</h3>
               
               <div class="fleet-telemetry-matrix">
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CAPACITY</span>
-                  <span class="fleet-spec-data">6 – 8 Passengers</span>
+                  <span class="fleet-spec-tag" data-i18n="services_370_capacity">CAPACITY</span>
+                  <span class="fleet-spec-data" data-i18n="services_396_6_8_passengers">6 – 8 Passengers</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CLIMATE</span>
-                  <span class="fleet-spec-data">Full Heavy-Duty Ducted A/C</span>
+                  <span class="fleet-spec-tag" data-i18n="services_372_climate">CLIMATE</span>
+                  <span class="fleet-spec-data" data-i18n="services_397_full_heavy_duty_ducted_a_c">Full Heavy-Duty Ducted A/C</span>
                 </div>
                 <div class="fleet-spec-row fleet-spec-highlight">
-                  <span class="fleet-spec-tag">GUIDE SERVICE</span>
-                  <span class="fleet-spec-data">National Tour Guide / Senior Chauffeur</span>
+                  <span class="fleet-spec-tag" data-i18n="services_374_guide_service">GUIDE SERVICE</span>
+                  <span class="fleet-spec-data" data-i18n="services_398_national_tour_guide_senior_chauf">National Tour Guide / Senior Chauffeur</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">EXPERIENCE</span>
-                  <span class="fleet-spec-data">Multi-Year Veteran • Fluent Languages</span>
+                  <span class="fleet-spec-tag" data-i18n="services_376_experience">EXPERIENCE</span>
+                  <span class="fleet-spec-data" data-i18n="services_377_multi_year_veteran_fluent_langua">Multi-Year Veteran • Fluent Languages</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">LUGGAGE</span>
-                  <span class="fleet-spec-data">6 – 8 Large Suitcases + Overhead</span>
+                  <span class="fleet-spec-tag" data-i18n="services_378_luggage">LUGGAGE</span>
+                  <span class="fleet-spec-data" data-i18n="services_399_6_8_large_suitcases_overhead">6 – 8 Large Suitcases + Overhead</span>
                 </div>
               </div>
 
               <div class="fleet-guide-tag">
-                <span>Accompanied by a <strong>National Tour Guide or Senior Chauffeur Guide</strong> with years of professional experience &amp; fluent language speaking.</span>
+                <span><span data-i18n="services_400_accompanied_by_a">Accompanied by a</span> <strong><span data-i18n="services_401_national_tour_guide_or_senior_ch">National Tour Guide or Senior Chauffeur Guide</span></strong> <span data-i18n="services_402_with_years_of_professional_exper">with years of professional experience &amp; fluent language speaking.</span></span>
               </div>
 
-              <p class="vehicle-desc">
+              <p class="vehicle-desc" data-i18n="services_403_superior_walk_in_cabin_headroom_">
                 Superior walk-in cabin headroom and panoramic views across Sri Lanka. Equipped with high-output ducted overhead air conditioning for all passenger rows, luxury reclining captain seats, and ample luggage capacity.
               </p>
 
               <div class="vehicle-card-footer">
-                <a href="contact.html?vehicle=kdh-high-roof" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;">
+                <a href="contact.html?vehicle=kdh-high-roof" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;" data-i18n="services_404_enquire_for_high_roof_kdh">
                   Enquire for High Roof KDH
                 </a>
               </div>
@@ -443,47 +498,47 @@
           <article class="vehicle-card" id="fleet-coaster-bus" data-fleet-category="pax-10">
             <div class="vehicle-card-media">
               <div class="fleet-capacity-badge">
-                <span class="fleet-capacity-label">10 – 20 PAX (IDEAL 10 PAX)</span>
+                <span class="fleet-capacity-label" data-i18n="services_405_10_20_pax_ideal_10_pax">10 – 20 PAX (IDEAL 10 PAX)</span>
               </div>
-              <img src="assets/images/vehicles/coaster-bus.jpg" alt="Toyota Coaster Executive Tourist Coach in Sri Lanka" loading="lazy" width="600" height="375">
+              <img src="assets/images/vehicles/coaster-bus.jpg" alt="Toyota Coaster Executive Tourist Coach in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_191_toyota_coaster_executive_tourist">
             </div>
             <div class="vehicle-card-body">
-              <span class="vehicle-category">Tour Delegations &amp; Groups</span>
-              <h3 class="vehicle-title">Toyota Coaster Bus</h3>
+              <span class="vehicle-category" data-i18n="services_406_tour_delegations_groups">Tour Delegations &amp; Groups</span>
+              <h3 class="vehicle-title" data-i18n="index_193_toyota_coaster_bus">Toyota Coaster Bus</h3>
               
               <div class="fleet-telemetry-matrix">
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CAPACITY</span>
-                  <span class="fleet-spec-data">10 – 20 Passengers (Ideal for 10 Pax)</span>
+                  <span class="fleet-spec-tag" data-i18n="services_370_capacity">CAPACITY</span>
+                  <span class="fleet-spec-data" data-i18n="services_407_10_20_passengers_ideal_for_10_pa">10 – 20 Passengers (Ideal for 10 Pax)</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">CLIMATE</span>
-                  <span class="fleet-spec-data">Full Ducted Roof A/C Throughout</span>
+                  <span class="fleet-spec-tag" data-i18n="services_372_climate">CLIMATE</span>
+                  <span class="fleet-spec-data" data-i18n="services_408_full_ducted_roof_a_c_throughout">Full Ducted Roof A/C Throughout</span>
                 </div>
                 <div class="fleet-spec-row fleet-spec-highlight">
-                  <span class="fleet-spec-tag">GUIDE SERVICE</span>
-                  <span class="fleet-spec-data">Licensed National Tour Guide &amp; Crew</span>
+                  <span class="fleet-spec-tag" data-i18n="services_374_guide_service">GUIDE SERVICE</span>
+                  <span class="fleet-spec-data" data-i18n="services_409_licensed_national_tour_guide_cre">Licensed National Tour Guide &amp; Crew</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">EXPERIENCE</span>
-                  <span class="fleet-spec-data">Decades of Mastery • Multilingual</span>
+                  <span class="fleet-spec-tag" data-i18n="services_376_experience">EXPERIENCE</span>
+                  <span class="fleet-spec-data" data-i18n="services_410_decades_of_mastery_multilingual">Decades of Mastery • Multilingual</span>
                 </div>
                 <div class="fleet-spec-row">
-                  <span class="fleet-spec-tag">LUGGAGE</span>
-                  <span class="fleet-spec-data">15 – 20 Bags (Underfloor Bays)</span>
+                  <span class="fleet-spec-tag" data-i18n="services_378_luggage">LUGGAGE</span>
+                  <span class="fleet-spec-data" data-i18n="services_411_15_20_bags_underfloor_bays">15 – 20 Bags (Underfloor Bays)</span>
                 </div>
               </div>
 
               <div class="fleet-guide-tag">
-                <span>Staffed by an SLTDA <strong>National Tour Guide &amp; Dedicated Driver</strong> with years of professional experience, fluent languages &amp; PA mic.</span>
+                <span><span data-i18n="services_412_staffed_by_an_sltda">Staffed by an SLTDA</span> <strong><span data-i18n="services_413_national_tour_guide_dedicated_dr">National Tour Guide &amp; Dedicated Driver</span></strong> <span data-i18n="services_414_with_years_of_professional_exper">with years of professional experience, fluent languages &amp; PA mic.</span></span>
               </div>
 
-              <p class="vehicle-desc">
+              <p class="vehicle-desc" data-i18n="services_415_executive_group_travel_engineere">
                 Executive group travel engineered for maximum spaciousness and long-haul comfort. High-capacity ducted roof air conditioning, individual overhead passenger vents and reading lights, exterior luggage bays, and PA audio system.
               </p>
 
               <div class="vehicle-card-footer">
-                <a href="contact.html?vehicle=coaster-bus" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;">
+                <a href="contact.html?vehicle=coaster-bus" class="btn btn-navy btn-sm" style="width: 100%; text-align: center;" data-i18n="services_416_enquire_for_coaster_bus">
                   Enquire for Coaster Bus
                 </a>
               </div>
@@ -497,10 +552,10 @@
     <section class="section section-bg-navy" id="guides-and-chauffeurs">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag" style="background: rgba(200,164,106,0.18); color: var(--color-ceylon-gold);">Dedicated Travel Professionals</span>
-          <h2 class="section-title">More Than Transportation. A Better Travel Experience.</h2>
+          <span class="section-tag" style="background: rgba(200,164,106,0.18); color: var(--color-ceylon-gold);" data-i18n="services_417_dedicated_travel_professionals">Dedicated Travel Professionals</span>
+          <h2 class="section-title" data-i18n="services_418_more_than_transportation_a_bette">More Than Transportation. A Better Travel Experience.</h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="services_419_the_people_accompanying_you_can_">
             The people accompanying you can make a meaningful difference to your journey. We aim to arrange experienced professional chauffeurs and qualified national tour guides according to your itinerary, language preferences and service requirements.
           </p>
         </div>
@@ -508,54 +563,54 @@
         <div class="services-grid guide-compare-grid">
           <!-- Block 1: Professional Chauffeur Service -->
           <div class="service-card guide-compare-card">
-            <span class="guide-compare-badge guide-compare-badge-chauffeur">Responsible Private Travel</span>
-            <h3 class="guide-compare-title">Professional Chauffeur Service</h3>
-            <p class="guide-compare-desc">
+            <span class="guide-compare-badge guide-compare-badge-chauffeur" data-i18n="services_420_responsible_private_travel">Responsible Private Travel</span>
+            <h3 class="guide-compare-title" data-i18n="services_421_professional_chauffeur_service">Professional Chauffeur Service</h3>
+            <p class="guide-compare-desc" data-i18n="services_422_ideal_for_independent_travellers">
               Ideal for independent travellers who value flexible routing, courteous driving standards, and discreet on-road assistance throughout the island.
             </p>
-            <ul class="guide-compare-features" aria-label="Chauffeur service features">
+            <ul class="guide-compare-features" aria-label="Chauffeur service features" data-i18n-aria-label="attr_423_chauffeur_service_features">
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Experienced professional drivers</span>
+                <span data-i18n="services_424_experienced_professional_drivers">Experienced professional drivers</span>
               </li>
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Responsible driving and courteous service</span>
+                <span data-i18n="services_425_responsible_driving_and_courteou">Responsible driving and courteous service</span>
               </li>
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Comfortable private transportation</span>
+                <span data-i18n="services_426_comfortable_private_transportati">Comfortable private transportation</span>
               </li>
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Knowledge of routes and destinations</span>
+                <span data-i18n="services_427_knowledge_of_routes_and_destinat">Knowledge of routes and destinations</span>
               </li>
             </ul>
           </div>
 
           <!-- Block 2: Qualified National Tour Guides -->
           <div class="service-card guide-compare-card">
-            <span class="guide-compare-badge guide-compare-badge-guide">In-Depth Destination Insight</span>
-            <h3 class="guide-compare-title">Qualified National Tour Guides</h3>
-            <p class="guide-compare-desc">
+            <span class="guide-compare-badge guide-compare-badge-guide" data-i18n="services_428_in_depth_destination_insight">In-Depth Destination Insight</span>
+            <h3 class="guide-compare-title" data-i18n="services_429_qualified_national_tour_guides">Qualified National Tour Guides</h3>
+            <p class="guide-compare-desc" data-i18n="services_430_recommended_for_travellers_seeki">
               Recommended for travellers seeking deep historical, archaeological, and cultural storytelling at UNESCO monuments and nature reserves.
             </p>
-            <ul class="guide-compare-features" aria-label="National tour guide features">
+            <ul class="guide-compare-features" aria-label="National tour guide features" data-i18n-aria-label="attr_431_national_tour_guide_features">
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Qualified national tour guides, where requested</span>
+                <span data-i18n="services_432_qualified_national_tour_guides_w">Qualified national tour guides, where requested</span>
               </li>
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Cultural and historical insights</span>
+                <span data-i18n="services_433_cultural_and_historical_insights">Cultural and historical insights</span>
               </li>
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Guided sightseeing arrangements</span>
+                <span data-i18n="services_434_guided_sightseeing_arrangements">Guided sightseeing arrangements</span>
               </li>
               <li class="guide-compare-feature-item">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Language preferences considered when arranging services</span>
+                <span data-i18n="services_435_language_preferences_considered_">Language preferences considered when arranging services</span>
               </li>
             </ul>
           </div>
@@ -567,10 +622,10 @@
     <section class="section section-bg-white" id="journey-process">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Seamless Planning</span>
-          <h2 class="section-title">With You from Start to Finish</h2>
+          <span class="section-tag" data-i18n="index_237_seamless_planning">Seamless Planning</span>
+          <h2 class="section-title" data-i18n="services_436_with_you_from_start_to_finish">With You from Start to Finish</h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="services_437_from_your_first_message_to_the_c">
             From your first message to the completion of your holiday, our transparent coordination ensures attentive support at every step.
           </p>
         </div>
@@ -579,8 +634,8 @@
           <!-- Step 1 -->
           <div class="step-card journey-process-step">
             <div class="journey-process-num" aria-hidden="true">1</div>
-            <h3 class="journey-process-step-title">Tell Us Your Plans</h3>
-            <p class="journey-process-step-desc">
+            <h3 class="journey-process-step-title" data-i18n="services_438_tell_us_your_plans">Tell Us Your Plans</h3>
+            <p class="journey-process-step-desc" data-i18n="services_439_share_your_travel_dates_destinat">
               Share your travel dates, destinations, group size and preferences.
             </p>
           </div>
@@ -588,8 +643,8 @@
           <!-- Step 2 -->
           <div class="step-card journey-process-step">
             <div class="journey-process-num" aria-hidden="true">2</div>
-            <h3 class="journey-process-step-title">Plan Your Journey</h3>
-            <p class="journey-process-step-desc">
+            <h3 class="journey-process-step-title" data-i18n="services_440_plan_your_journey">Plan Your Journey</h3>
+            <p class="journey-process-step-desc" data-i18n="services_441_we_coordinate_your_requested_tra">
               We coordinate your requested transportation and travel arrangements.
             </p>
           </div>
@@ -597,8 +652,8 @@
           <!-- Step 3 -->
           <div class="step-card journey-process-step">
             <div class="journey-process-num" aria-hidden="true">3</div>
-            <h3 class="journey-process-step-title">Explore Sri Lanka</h3>
-            <p class="journey-process-step-desc">
+            <h3 class="journey-process-step-title" data-i18n="services_442_explore_sri_lanka">Explore Sri Lanka</h3>
+            <p class="journey-process-step-desc" data-i18n="services_443_enjoy_your_agreed_itinerary_and_">
               Enjoy your agreed itinerary and the professional services arranged for your journey.
             </p>
           </div>
@@ -606,8 +661,8 @@
           <!-- Step 4 -->
           <div class="step-card journey-process-step">
             <div class="journey-process-num" aria-hidden="true">4</div>
-            <h3 class="journey-process-step-title">Complete Your Journey</h3>
-            <p class="journey-process-step-desc">
+            <h3 class="journey-process-step-title" data-i18n="services_444_complete_your_journey">Complete Your Journey</h3>
+            <p class="journey-process-step-desc" data-i18n="services_445_we_remain_committed_to_deliverin">
               We remain committed to delivering the agreed service through the end of your travel programme.
             </p>
           </div>
@@ -618,16 +673,16 @@
     <!-- FINAL CALL TO ACTION -->
     <section class="section section-bg-deep-navy" id="services-cta" style="text-align: center;">
       <div class="container container-narrow">
-        <span class="section-tag section-tag-gold">Start Your Journey</span>
-        <h2 class="h1 section-cta-title" style="color: #FFFFFF; margin-bottom: 1.25rem;">
+        <span class="section-tag section-tag-gold" data-i18n="services_446_start_your_journey">Start Your Journey</span>
+        <h2 class="h1 section-cta-title" style="color: #FFFFFF; margin-bottom: 1.25rem;" data-i18n="services_447_let_s_plan_your_sri_lankan_journ">
           Let's Plan Your Sri Lankan Journey
         </h2>
-        <p class="lead" style="color: var(--color-ice-blue); margin-bottom: 2.25rem; max-width: 720px; margin-left: auto; margin-right: auto;">
+        <p class="lead" style="color: var(--color-ice-blue); margin-bottom: 2.25rem; max-width: 720px; margin-left: auto; margin-right: auto;" data-i18n="services_448_tell_us_about_your_travel_plans_">
           Tell us about your travel plans, preferred vehicle and experiences. We will help you explore the available arrangements for a comfortable and memorable journey through Sri Lanka.
         </p>
         <div style="display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
-          <a href="contact.html" class="btn btn-primary btn-lg">Plan Your Trip</a>
-          <a href="tours.html" class="btn btn-outline-white btn-lg">Explore Our Tour Packages</a>
+          <a href="contact.html" class="btn btn-primary btn-lg" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+          <a href="tours.html" class="btn btn-outline-white btn-lg" data-i18n="index_128_explore_our_tour_packages">Explore Our Tour Packages</a>
         </div>
       </div>
     </section>
@@ -636,14 +691,14 @@
     <section class="section section-bg-cloud">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Visual Storytelling</span>
-          <h2 class="section-title">Scenes Along the Way</h2>
+          <span class="section-tag" data-i18n="index_246_visual_storytelling">Visual Storytelling</span>
+          <h2 class="section-title" data-i18n="services_449_scenes_along_the_way">Scenes Along the Way</h2>
           <span class="accent-line"></span>
         </div>
         <!-- Floating 3D Gallery Component Mount -->
         <div class="floating-3d-gallery-mount shared-gallery-preview-mount"></div>
         <div style="text-align: center; margin-top: 2.5rem;">
-          <a href="gallery.html" class="btn btn-secondary btn-sm">Explore Full Photo Gallery</a>
+          <a href="gallery.html" class="btn btn-secondary btn-sm" data-i18n="services_450_explore_full_photo_gallery">Explore Full Photo Gallery</a>
         </div>
       </div>
     </section>
@@ -655,19 +710,19 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58">
+            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
             <span class="brand-name">SL Mango Exotic Tours</span>
           </div>
-          <p class="footer-bio">
+          <p class="footer-bio" data-i18n="index_271_bespoke_private_tours_executive_">
             Bespoke private tours, executive chauffeur transport, and curated cultural expeditions across Sri Lanka. Direct local operator with dedicated on-ground care.
           </p>
           <div class="footer-social-links">
-            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="attr_272_chat_on_whatsapp">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
             </a>
-            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email">
+            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email" data-i18n-aria-label="attr_273_send_email">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -677,53 +732,53 @@
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Navigation</h4>
+          <h4 class="footer-col-title" data-i18n="index_274_navigation">Navigation</h4>
           <ul class="footer-nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="tours.html">All Tour Packages</a></li>
-            <li><a href="services.html">Services &amp; Transport</a></li>
-            <li><a href="gallery.html">Photo Gallery</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Plan Your Trip</a></li>
+            <li><a href="index.html" data-i18n="index_5_home">Home</a></li>
+            <li><a href="tours.html" data-i18n="index_275_all_tour_packages">All Tour Packages</a></li>
+            <li><a href="services.html" data-i18n="index_7_services_transport">Services &amp; Transport</a></li>
+            <li><a href="gallery.html" data-i18n="index_276_photo_gallery">Photo Gallery</a></li>
+            <li><a href="about.html" data-i18n="index_277_about_us">About Us</a></li>
+            <li><a href="contact.html" data-i18n="index_11_plan_your_trip">Plan Your Trip</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Popular Itineraries</h4>
+          <h4 class="footer-col-title" data-i18n="index_278_popular_itineraries">Popular Itineraries</h4>
           <ul class="footer-nav-list">
-            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka">The Golden Pearl of Sri Lanka (14D)</a></li>
-            <li><a href="tour-details.html?tour=silver-isle-explorer">Silver Isle Explorer (10D)</a></li>
-            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
-            <li><a href="tour-details.html?tour=ceylon-romance">Ceylon Romance — Honeymoon Special (7D)</a></li>
-            <li><a href="contact.html">Custom Bespoke Itinerary</a></li>
+            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka" data-i18n="index_279_the_golden_pearl_of_sri_lanka_14">The Golden Pearl of Sri Lanka (14D)</a></li>
+            <li><a href="tour-details.html?tour=silver-isle-explorer" data-i18n="index_280_silver_isle_explorer_10d">Silver Isle Explorer (10D)</a></li>
+            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape" data-i18n="index_281_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
+            <li><a href="tour-details.html?tour=ceylon-romance" data-i18n="index_282_ceylon_romance_honeymoon_special">Ceylon Romance — Honeymoon Special (7D)</a></li>
+            <li><a href="contact.html" data-i18n="index_283_custom_bespoke_itinerary">Custom Bespoke Itinerary</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Contact &amp; Support</h4>
+          <h4 class="footer-col-title" data-i18n="index_284_contact_support">Contact &amp; Support</h4>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span>Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
+            <span data-i18n="index_285_temple_road_colombo_kandy_sri_la">Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <span>WhatsApp / Phone: +94 77 982 4310</span>
+            <span data-i18n="index_286_whatsapp_phone_94_77_982_4310">WhatsApp / Phone: +94 77 982 4310</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
+            <span data-i18n="index_287_mon_sun_07_00_22_00_sl_time_utc_">Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <div>
+        <div data-i18n-html="index_288_span_id_current_year_2026_span_s">
           &copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.
         </div>
         <div class="footer-bottom-links">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <a href="sitemap.xml">Sitemap</a>
+          <a href="privacy-policy.html" data-i18n="index_289_privacy_policy">Privacy Policy</a>
+          <a href="terms.html" data-i18n="index_290_terms_conditions">Terms &amp; Conditions</a>
+          <a href="sitemap.xml" data-i18n="index_291_sitemap">Sitemap</a>
         </div>
       </div>
     </div>
@@ -736,6 +791,7 @@
   <script src="assets/js/destinations-data.js"></script>
   <script src="assets/js/gallery-data.js"></script>
   <script src="assets/js/tours-data.js"></script>
+<script src="js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/tours.js"></script>

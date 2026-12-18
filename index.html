@@ -52,6 +52,47 @@
     "priceRange": "$$"
   }
   </script>
+  <!-- Multilingual SEO hreflang alternates -->
+  <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/?lang=en">
+  <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://slmangoexotictours.com/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://slmangoexotictours.com/?lang=es">
+  <link rel="alternate" hreflang="it" href="https://slmangoexotictours.com/?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://slmangoexotictours.com/?lang=ru">
+  <link rel="alternate" hreflang="zh" href="https://slmangoexotictours.com/?lang=zh">
+  <link rel="alternate" hreflang="ja" href="https://slmangoexotictours.com/?lang=ja">
+  <link rel="alternate" hreflang="hi" href="https://slmangoexotictours.com/?lang=hi">
+  <link rel="alternate" hreflang="ar" href="https://slmangoexotictours.com/?lang=ar">
+  <link rel="alternate" hreflang="cs" href="https://slmangoexotictours.com/?lang=cs">
+  <link rel="alternate" hreflang="pl" href="https://slmangoexotictours.com/?lang=pl">
+  <link rel="alternate" hreflang="x-default" href="https://slmangoexotictours.com/">
+  <!-- I18N Early Language & RTL Direction Boot -->
+  <script>
+    (function(){
+      var s=['en','de','fr','es','it','ru','zh','ja','hi','ar','cs','pl'];
+      var l='en';
+      try {
+        var q=new URLSearchParams(window.location.search).get('lang');
+        var m=window.location.pathname.match(/^\/(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)(?:\/|$)/i);
+        var st=localStorage.getItem('slmango_lang');
+        if(q&&s.indexOf(q.toLowerCase())!==-1) l=q.toLowerCase();
+        else if(m&&s.indexOf(m[1].toLowerCase())!==-1) l=m[1].toLowerCase();
+        else if(st&&s.indexOf(st)!==-1) l=st;
+        else {
+          var nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+          var p=nav.toLowerCase().split('-')[0];
+          if(s.indexOf(p)!==-1) l=p;
+        }
+      } catch(e){}
+      document.documentElement.setAttribute('lang', l);
+      document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+      if(l!=='en'){
+        document.documentElement.classList.add('i18n-loading');
+        setTimeout(function(){document.documentElement.classList.remove('i18n-loading');},850);
+      }
+      window.__INITIAL_LANG__ = l;
+    })();
+  </script>
 </head>
 <body>
 
@@ -60,27 +101,41 @@
        ====================================================================== -->
   <header class="site-header" role="banner" id="site-header">
     <div class="container header-container">
-      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home">
-        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54">
+      <a href="index.html" class="brand-link" aria-label="SL Mango Exotic Tours Home" data-i18n-aria-label="attr_1_sl_mango_exotic_tours_home">
+        <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="brand-logo-img" width="54" height="54" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
         <div class="brand-text-block">
           <span class="brand-name">SL Mango Exotic Tours</span>
-          <span class="brand-tagline">Sri Lanka, Beyond the Ordinary</span>
+          <span class="brand-tagline" data-i18n="index_3_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary</span>
         </div>
       </a>
 
-      <nav class="nav-menu" role="navigation" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="tours.html" class="nav-link">Tours</a>
-        <a href="services.html" class="nav-link">Services &amp; Transport</a>
-        <a href="gallery.html" class="nav-link">Gallery</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;">Plan Your Trip</a>
+      <nav class="nav-menu" role="navigation" aria-label="Main Navigation" data-i18n-aria-label="attr_4_main_navigation">
+        <a href="index.html" class="nav-link active" data-i18n="index_5_home">Home</a>
+        <a href="tours.html" class="nav-link" data-i18n="index_6_tours">Tours</a>
+        <a href="services.html" class="nav-link" data-i18n="index_7_services_transport">Services &amp; Transport</a>
+        <a href="gallery.html" class="nav-link" data-i18n="index_8_gallery">Gallery</a>
+        <a href="about.html" class="nav-link" data-i18n="index_9_about">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="index_10_contact">Contact</a>
+        <a href="contact.html" class="btn btn-primary btn-sm mobile-drawer-cta" style="display:none;" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+  <div class="mobile-lang-switcher" id="mobile-lang-switcher"></div>
       </nav>
 
-      <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn">Plan Your Trip</a>
-        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <div class="header-actions"><!-- LANG_SWITCHER_START --><div class="lang-switcher" id="desktop-lang-switcher" data-lang-switcher>
+          <button type="button" class="lang-switcher-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select website language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span class="lang-current-code">EN</span>
+            <svg class="lang-chevron-icon" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="lang-dropdown" role="listbox" aria-label="Choose Language"></div>
+        </div><!-- LANG_SWITCHER_END -->
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta-btn" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
+        <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" data-i18n-aria-label="attr_12_toggle_navigation_menu">
           <span></span>
           <span></span>
           <span></span>
@@ -93,15 +148,9 @@
     <!-- ======================================================================
          10.1 CINEMATIC HERO SECTION
          ====================================================================== -->
-    <section class="hero" aria-label="Hero Introduction">
+    <section class="hero" aria-label="Hero Introduction" data-i18n-aria-label="attr_13_hero_introduction">
       <div class="hero-bg-media">
-        <img
-          src="assets/images/hero/hero-home-sigiriya.jpg"
-          alt="Cinematic aerial journey across Sri Lanka"
-          width="1920"
-          height="1080"
-          class="hero-bg-poster"
-        >
+        <img src="assets/images/hero/hero-home-sigiriya.jpg" alt="Cinematic aerial journey across Sri Lanka" width="1920" height="1080" class="hero-bg-poster" data-i18n-alt="attr_14_cinematic_aerial_journey_across_">
       
         <video
           id="heroVideo"
@@ -116,35 +165,35 @@
           preload="auto"
         >
           <source src="assets/images/hero.mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
+          <span data-i18n="index_15_your_browser_does_not_support_ht">Your browser does not support HTML5 video.</span>
         </video>
       </div>
       <div class="hero-overlay"></div>
 
       <div class="container hero-content">
-        <h1 class="hero-title" aria-label="Sri Lanka, Beyond the Ordinary.">
-          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Sri Lanka</span></span>
+        <h1 class="hero-title" aria-label="Sri Lanka, Beyond the Ordinary." data-i18n-aria-label="attr_16_sri_lanka_beyond_the_ordinary">
+          <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="index_17_sri_lanka">Sri Lanka</span></span>
           <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Mango Exotic Tours</span></span>
         </h1>
 
-        <p class="hero-lead">
+        <p class="hero-lead" data-i18n="index_18_thoughtfully_planned_private_iti">
           Thoughtfully planned private itineraries connecting ancient rock citadels, mist-cloaked tea estates, untamed leopard wilderness, and serene southern coastlines.
         </p>
 
         <div class="hero-actions">
           <a href="tours.html" class="btn btn-primary btn-lg btn-icon-arrow">
-            <span>Explore Our Tours</span>
+            <span data-i18n="index_19_explore_our_tours">Explore Our Tours</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
-          <a href="contact.html" class="btn btn-outline-white btn-lg">Plan Your Trip</a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg" data-i18n="index_11_plan_your_trip">Plan Your Trip</a>
         </div>
       </div>
 
       <!-- Ambient Hero Video Controls (WCAG 2.2.2 Accessible) -->
-      <div class="hero-video-controls" aria-label="Hero video controls">
-        <button class="hero-video-toggle hero-audio-toggle" id="heroAudioToggle" aria-label="Mute audio" title="Mute audio">
+      <div class="hero-video-controls" aria-label="Hero video controls" data-i18n-aria-label="attr_20_hero_video_controls">
+        <button class="hero-video-toggle hero-audio-toggle" id="heroAudioToggle" aria-label="Mute audio" title="Mute audio" data-i18n-title="attr_21_mute_audio" data-i18n-aria-label="attr_21_mute_audio">
           <svg class="icon-audio-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -157,7 +206,7 @@
           </svg>
         </button>
 
-        <button class="hero-video-toggle" id="heroVideoToggle" aria-label="Pause background video" title="Pause background video">
+        <button class="hero-video-toggle" id="heroVideoToggle" aria-label="Pause background video" title="Pause background video" data-i18n-title="attr_22_pause_background_video" data-i18n-aria-label="attr_22_pause_background_video">
           <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="6" y="4" width="3.5" height="16" rx="1"></rect>
             <rect x="14.5" y="4" width="3.5" height="16" rx="1"></rect>
@@ -176,17 +225,17 @@
       <div class="container">
         <!-- Opening Composition -->
         <div class="section-header text-center experiences-header">
-          <span class="section-tag">DISCOVER THE EXTRAORDINARY</span>
-          <h2 class="section-title" aria-label="Sri Lanka, Beyond the Ordinary.">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Sri Lanka, Beyond the Ordinary.</span></span>
+          <span class="section-tag" data-i18n="index_23_discover_the_extraordinary">DISCOVER THE EXTRAORDINARY</span>
+          <h2 class="section-title" aria-label="Sri Lanka, Beyond the Ordinary." data-i18n-aria-label="attr_16_sri_lanka_beyond_the_ordinary">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_16_sri_lanka_beyond_the_ordinary">Sri Lanka, Beyond the Ordinary.</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description experiences-lead">
+          <p class="section-description experiences-lead" data-i18n="index_24_from_feeding_gentle_giants_and_g">
             From feeding gentle giants and gliding through tranquil lagoons to hiking mist-covered mountains, enjoying authentic village traditions and unwinding beside hidden waterfalls, discover the experiences that make your journey truly unforgettable.
           </p>
           <div class="experiences-tagline">
             <span class="experiences-tagline-ornament" aria-hidden="true"></span>
-            <span class="experiences-tagline-text">Eight experiences are just the beginning. Your island story is waiting.</span>
+            <span class="experiences-tagline-text" data-i18n="index_25_eight_experiences_are_just_the_b">Eight experiences are just the beginning. Your island story is waiting.</span>
             <span class="experiences-tagline-ornament" aria-hidden="true"></span>
           </div>
         </div>
@@ -195,17 +244,17 @@
         <div class="experiences-editorial-grid" id="experiences-grid">
           <!-- 01: Village Life & Local Encounters (Standout Hero Feature) -->
           <article class="experience-card experience-card--standout" data-parallax="true">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Village Life &amp; Local Encounters in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Village Life &amp; Local Encounters in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Village Life &amp; Local Encounters in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_26_explore_village_life_local_encou">
+              <span class="experience-sr-only" data-i18n="attr_26_explore_village_life_local_encou">Explore Village Life &amp; Local Encounters in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/experiences/village-life.jpg" alt="Traditional cart ride through rural paths and emerald paddy fields in Hiriwadunna" class="experience-img" width="1200" height="800">
+              <img src="assets/images/experiences/village-life.jpg" alt="Traditional cart ride through rural paths and emerald paddy fields in Hiriwadunna" class="experience-img" width="1200" height="800" data-i18n-alt="attr_27_traditional_cart_ride_through_ru">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">01</span>
-                <span class="experience-badge">CULTURE · PEOPLE · AUTHENTIC SRI LANKA</span>
+                <span class="experience-badge" data-i18n="index_28_culture_people_authentic_sri_lan">CULTURE · PEOPLE · AUTHENTIC SRI LANKA</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -219,10 +268,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Hiriwadunna, near Habarana</span>
+                  <span data-i18n="index_29_hiriwadunna_near_habarana">Hiriwadunna, near Habarana</span>
                 </div>
-                <h3 class="experience-title">Village Life &amp; Local Encounters</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_30_village_life_local_encounters">Village Life &amp; Local Encounters</h3>
+                <p class="experience-desc" data-i18n="index_31_discover_rural_sri_lanka_through">
                   Discover rural Sri Lanka through traditional village life, local hospitality, scenic countryside and authentic cultural encounters that bring you closer to the island&#39;s everyday traditions.
                 </p>
               </div>
@@ -231,17 +280,17 @@
 
           <!-- 02: Traditional Sri Lankan Cooking -->
           <article class="experience-card experience-card--companion">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Traditional Sri Lankan Cooking in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Traditional Sri Lankan Cooking in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Traditional Sri Lankan Cooking in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_32_explore_traditional_sri_lankan_c">
+              <span class="experience-sr-only" data-i18n="attr_32_explore_traditional_sri_lankan_c">Explore Traditional Sri Lankan Cooking in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/experiences/sri-lankan-cooking.jpg" alt="Clay pots, fragrant fresh spices and authentic Sri Lankan curry preparation over wood fire" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/experiences/sri-lankan-cooking.jpg" alt="Clay pots, fragrant fresh spices and authentic Sri Lankan curry preparation over wood fire" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_33_clay_pots_fragrant_fresh_spices_">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">02</span>
-                <span class="experience-badge">FOOD · CULTURE · LOCAL FLAVOURS</span>
+                <span class="experience-badge" data-i18n="index_34_food_culture_local_flavours">FOOD · CULTURE · LOCAL FLAVOURS</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -255,10 +304,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Kandy &amp; Cultural Triangle</span>
+                  <span data-i18n="index_35_kandy_cultural_triangle">Kandy &amp; Cultural Triangle</span>
                 </div>
-                <h3 class="experience-title">Traditional Sri Lankan Cooking</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_36_traditional_sri_lankan_cooking">Traditional Sri Lankan Cooking</h3>
+                <p class="experience-desc" data-i18n="index_37_discover_the_secrets_of_sri_lank">
                   Discover the secrets of Sri Lankan cuisine through traditional ingredients, aromatic spices and hands-on cooking experiences inspired by generations of local culinary traditions.
                 </p>
               </div>
@@ -267,17 +316,17 @@
 
           <!-- 03: Elephant Encounters -->
           <article class="experience-card experience-card--companion">
-            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Elephant Encounters in Silver Isle Explorer Tour">
-              <span class="experience-sr-only">Explore Elephant Encounters in Silver Isle Explorer Tour</span>
+            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Elephant Encounters in Silver Isle Explorer Tour" data-i18n-aria-label="attr_38_explore_elephant_encounters_in_s">
+              <span class="experience-sr-only" data-i18n="attr_38_explore_elephant_encounters_in_s">Explore Elephant Encounters in Silver Isle Explorer Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/experiences/gentle-giants.jpg" alt="Wild Sri Lankan elephant herd roaming peacefully across lush grasslands in Udawalawe" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/experiences/gentle-giants.jpg" alt="Wild Sri Lankan elephant herd roaming peacefully across lush grasslands in Udawalawe" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_39_wild_sri_lankan_elephant_herd_ro">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">03</span>
-                <span class="experience-badge">WILDLIFE · NATURE · CONSERVATION</span>
+                <span class="experience-badge" data-i18n="index_40_wildlife_nature_conservation">WILDLIFE · NATURE · CONSERVATION</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -291,10 +340,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Udawalawe &amp; Minneriya</span>
+                  <span data-i18n="index_41_udawalawe_minneriya">Udawalawe &amp; Minneriya</span>
                 </div>
-                <h3 class="experience-title">Elephant Encounters</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_42_elephant_encounters">Elephant Encounters</h3>
+                <p class="experience-desc" data-i18n="index_43_discover_the_remarkable_world_of">
                   Discover the remarkable world of Sri Lankan elephants through responsible wildlife experiences and ethical, conservation-conscious encounters.
                 </p>
               </div>
@@ -303,17 +352,17 @@
 
           <!-- 04: Waterfalls & Hidden Escapes -->
           <article class="experience-card experience-card--triptych">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Waterfalls &amp; Hidden Escapes in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Waterfalls &amp; Hidden Escapes in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Waterfalls &amp; Hidden Escapes in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_44_explore_waterfalls_hidden_escape">
+              <span class="experience-sr-only" data-i18n="attr_44_explore_waterfalls_hidden_escape">Explore Waterfalls &amp; Hidden Escapes in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/experiences/diyaluma-falls.jpg" alt="Towering cascade and natural pools of Diyaluma Falls surrounded by dense mountain forest" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/experiences/diyaluma-falls.jpg" alt="Towering cascade and natural pools of Diyaluma Falls surrounded by dense mountain forest" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_45_towering_cascade_and_natural_poo">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">04</span>
-                <span class="experience-badge">NATURE · ADVENTURE · DISCOVERY</span>
+                <span class="experience-badge" data-i18n="index_46_nature_adventure_discovery">NATURE · ADVENTURE · DISCOVERY</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -327,10 +376,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Ella &amp; Central Highlands</span>
+                  <span data-i18n="index_47_ella_central_highlands">Ella &amp; Central Highlands</span>
                 </div>
-                <h3 class="experience-title">Waterfalls &amp; Hidden Escapes</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_48_waterfalls_hidden_escapes">Waterfalls &amp; Hidden Escapes</h3>
+                <p class="experience-desc" data-i18n="index_49_venture_into_sri_lanka_s_lush_la">
                   Venture into Sri Lanka&#39;s lush landscapes to discover spectacular waterfalls, peaceful natural surroundings and beautiful places away from the ordinary tourist trail.
                 </p>
               </div>
@@ -339,17 +388,17 @@
 
           <!-- 05: Traditional Boat Journeys -->
           <article class="experience-card experience-card--triptych">
-            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Traditional Boat Journeys in Silver Isle Explorer Tour">
-              <span class="experience-sr-only">Explore Traditional Boat Journeys in Silver Isle Explorer Tour</span>
+            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Traditional Boat Journeys in Silver Isle Explorer Tour" data-i18n-aria-label="attr_50_explore_traditional_boat_journey">
+              <span class="experience-sr-only" data-i18n="attr_50_explore_traditional_boat_journey">Explore Traditional Boat Journeys in Silver Isle Explorer Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/experiences/oru-boat-journey.jpg" alt="Traditional wooden outrigger boat gliding across serene lagoon waters bordered by mangroves" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/experiences/oru-boat-journey.jpg" alt="Traditional wooden outrigger boat gliding across serene lagoon waters bordered by mangroves" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_51_traditional_wooden_outrigger_boa">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">05</span>
-                <span class="experience-badge">WATERWAYS · CULTURE · SERENITY</span>
+                <span class="experience-badge" data-i18n="index_52_waterways_culture_serenity">WATERWAYS · CULTURE · SERENITY</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -363,10 +412,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Madu Ganga &amp; Koggala Lake</span>
+                  <span data-i18n="index_53_madu_ganga_koggala_lake">Madu Ganga &amp; Koggala Lake</span>
                 </div>
-                <h3 class="experience-title">Traditional Boat Journeys</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_54_traditional_boat_journeys">Traditional Boat Journeys</h3>
+                <p class="experience-desc" data-i18n="index_55_glide_across_peaceful_waterways_">
                   Glide across peaceful waterways, explore picturesque lagoons and discover the beauty of Sri Lanka&#39;s coastal and rural landscapes from the water.
                 </p>
               </div>
@@ -375,17 +424,17 @@
 
           <!-- 06: Tea Country & Plantation Walks -->
           <article class="experience-card experience-card--triptych">
-            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Tea Country &amp; Plantation Walks in The Serendib Heritage &amp; Highland Escape">
-              <span class="experience-sr-only">Explore Tea Country &amp; Plantation Walks in The Serendib Heritage &amp; Highland Escape</span>
+            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Tea Country &amp; Plantation Walks in The Serendib Heritage &amp; Highland Escape" data-i18n-aria-label="attr_56_explore_tea_country_plantation_w">
+              <span class="experience-sr-only" data-i18n="attr_56_explore_tea_country_plantation_w">Explore Tea Country &amp; Plantation Walks in The Serendib Heritage &amp; Highland Escape</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/tea-factory.jpg" alt="Lush green tea plantations and rolling terraced hillsides in Nuwara Eliya misty highlands" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/gallery/tea-factory.jpg" alt="Lush green tea plantations and rolling terraced hillsides in Nuwara Eliya misty highlands" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_57_lush_green_tea_plantations_and_r">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">06</span>
-                <span class="experience-badge">SCENIC TRAILS · TEA COUNTRY · HIGHLANDS</span>
+                <span class="experience-badge" data-i18n="index_58_scenic_trails_tea_country_highla">SCENIC TRAILS · TEA COUNTRY · HIGHLANDS</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -399,10 +448,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Nuwara Eliya &amp; Hatton</span>
+                  <span data-i18n="index_59_nuwara_eliya_hatton">Nuwara Eliya &amp; Hatton</span>
                 </div>
-                <h3 class="experience-title">Tea Country &amp; Plantation Walks</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_60_tea_country_plantation_walks">Tea Country &amp; Plantation Walks</h3>
+                <p class="experience-desc" data-i18n="index_61_wander_through_emerald_green_tea">
                   Wander through emerald-green tea plantations, meet the landscapes that shape Ceylon tea and enjoy the spectacular views of Sri Lanka&#39;s misty highlands.
                 </p>
               </div>
@@ -411,17 +460,17 @@
 
           <!-- 07: Wildlife & Boat Safaris -->
           <article class="experience-card experience-card--duo experience-card--expandable" data-parallax="true">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Wildlife &amp; Boat Safaris in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Wildlife &amp; Boat Safaris in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Wildlife &amp; Boat Safaris in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_62_explore_wildlife_boat_safaris_in">
+              <span class="experience-sr-only" data-i18n="attr_62_explore_wildlife_boat_safaris_in">Explore Wildlife &amp; Boat Safaris in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/madu-ganga-river.jpg" alt="Guided boat travelling through tranquil mangrove wetland passages of Madu River" class="experience-img" loading="lazy" width="1000" height="650">
+              <img src="assets/images/gallery/madu-ganga-river.jpg" alt="Guided boat travelling through tranquil mangrove wetland passages of Madu River" class="experience-img" loading="lazy" width="1000" height="650" data-i18n-alt="attr_63_guided_boat_travelling_through_t">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">07</span>
-                <span class="experience-badge">WILDLIFE · WETLANDS · EXPLORATION</span>
+                <span class="experience-badge" data-i18n="index_64_wildlife_wetlands_exploration">WILDLIFE · WETLANDS · EXPLORATION</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -435,10 +484,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Madu River &amp; Wetlands</span>
+                  <span data-i18n="index_65_madu_river_wetlands">Madu River &amp; Wetlands</span>
                 </div>
-                <h3 class="experience-title">Wildlife &amp; Boat Safaris</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_66_wildlife_boat_safaris">Wildlife &amp; Boat Safaris</h3>
+                <p class="experience-desc" data-i18n="index_67_discover_sri_lanka_s_extraordina">
                   Discover Sri Lanka&#39;s extraordinary wildlife and wetland ecosystems through suitable guided safari experiences, peaceful waterways and opportunities to observe birds and other wildlife in their natural habitats.
                 </p>
               </div>
@@ -447,17 +496,17 @@
 
           <!-- 08: Turtle Watching -->
           <article class="experience-card experience-card--duo experience-card--expandable">
-            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Turtle Watching in The Serendib Heritage &amp; Highland Escape">
-              <span class="experience-sr-only">Explore Turtle Watching in The Serendib Heritage &amp; Highland Escape</span>
+            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Turtle Watching in The Serendib Heritage &amp; Highland Escape" data-i18n-aria-label="attr_68_explore_turtle_watching_in_the_s">
+              <span class="experience-sr-only" data-i18n="attr_68_explore_turtle_watching_in_the_s">Explore Turtle Watching in The Serendib Heritage &amp; Highland Escape</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/turtle-conservation.jpg" alt="Sea turtle swimming gracefully in ocean shallows along Sri Lanka&#39;s southern coastline" class="experience-img" loading="lazy" width="1000" height="650">
+              <img src="assets/images/gallery/turtle-conservation.jpg" alt="Sea turtle swimming gracefully in ocean shallows along Sri Lanka&#39;s southern coastline" class="experience-img" loading="lazy" width="1000" height="650" data-i18n-alt="attr_69_sea_turtle_swimming_gracefully_i">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">08</span>
-                <span class="experience-badge">MARINE LIFE · COASTAL NATURE · CONSERVATION</span>
+                <span class="experience-badge" data-i18n="index_70_marine_life_coastal_nature_conse">MARINE LIFE · COASTAL NATURE · CONSERVATION</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -471,10 +520,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Kosgoda &amp; Rekawa Coast</span>
+                  <span data-i18n="index_71_kosgoda_rekawa_coast">Kosgoda &amp; Rekawa Coast</span>
                 </div>
-                <h3 class="experience-title">Turtle Watching</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_72_turtle_watching">Turtle Watching</h3>
+                <p class="experience-desc" data-i18n="index_73_discover_the_fascinating_world_o">
                   Discover the fascinating world of sea turtles through responsible, conservation-led experiences that encourage appreciation of Sri Lanka&#39;s marine life and coastal ecosystems.
                 </p>
               </div>
@@ -483,17 +532,17 @@
 
           <!-- 09: Scenic Hiking & Mountain Trails -->
           <article class="experience-card experience-card--triptych experience-card--expandable">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Scenic Hiking &amp; Mountain Trails in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Scenic Hiking &amp; Mountain Trails in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Scenic Hiking &amp; Mountain Trails in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_74_explore_scenic_hiking_mountain_t">
+              <span class="experience-sr-only" data-i18n="attr_74_explore_scenic_hiking_mountain_t">Explore Scenic Hiking &amp; Mountain Trails in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/little-adams-peak.jpg" alt="Panoramic mountain trail viewpoint looking over Little Adam&#39;s Peak and Ella valley ridge" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/gallery/little-adams-peak.jpg" alt="Panoramic mountain trail viewpoint looking over Little Adam&#39;s Peak and Ella valley ridge" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_75_panoramic_mountain_trail_viewpoi">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">09</span>
-                <span class="experience-badge">HIKING · MOUNTAINS · ADVENTURE</span>
+                <span class="experience-badge" data-i18n="index_76_hiking_mountains_adventure">HIKING · MOUNTAINS · ADVENTURE</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -507,10 +556,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Knuckles &amp; Ella Range</span>
+                  <span data-i18n="index_77_knuckles_ella_range">Knuckles &amp; Ella Range</span>
                 </div>
-                <h3 class="experience-title">Scenic Hiking &amp; Mountain Trails</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_78_scenic_hiking_mountain_trails">Scenic Hiking &amp; Mountain Trails</h3>
+                <p class="experience-desc" data-i18n="index_79_follow_scenic_trails_through_mis">
                   Follow scenic trails through misty mountains, lush forests and breathtaking viewpoints, discovering a different side of Sri Lanka with every step.
                 </p>
               </div>
@@ -519,17 +568,17 @@
 
           <!-- 10: Waterfall-Side Picnics -->
           <article class="experience-card experience-card--triptych experience-card--expandable">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Waterfall-Side Picnics in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Waterfall-Side Picnics in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Waterfall-Side Picnics in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_80_explore_waterfall_side_picnics_i">
+              <span class="experience-sr-only" data-i18n="attr_80_explore_waterfall_side_picnics_i">Explore Waterfall-Side Picnics in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/ravana-falls.jpg" alt="Scenic overlook and lush mountain viewing area near cascading Ravana Falls" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/gallery/ravana-falls.jpg" alt="Scenic overlook and lush mountain viewing area near cascading Ravana Falls" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_81_scenic_overlook_and_lush_mountai">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">10</span>
-                <span class="experience-badge">SLOW TRAVEL · NATURE · PRIVATE MOMENTS</span>
+                <span class="experience-badge" data-i18n="index_82_slow_travel_nature_private_momen">SLOW TRAVEL · NATURE · PRIVATE MOMENTS</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -543,10 +592,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Diyaluma &amp; Ravana Falls</span>
+                  <span data-i18n="index_83_diyaluma_ravana_falls">Diyaluma &amp; Ravana Falls</span>
                 </div>
-                <h3 class="experience-title">Waterfall-Side Picnics</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_84_waterfall_side_picnics">Waterfall-Side Picnics</h3>
+                <p class="experience-desc" data-i18n="index_85_enjoy_a_thoughtfully_arranged_pi">
                   Enjoy a thoughtfully arranged picnic surrounded by Sri Lanka&#39;s beautiful natural scenery, creating peaceful moments beside suitable scenic waterfall locations.
                 </p>
               </div>
@@ -555,17 +604,17 @@
 
           <!-- 11: Ayurvedic Wellness & Relaxation -->
           <article class="experience-card experience-card--triptych experience-card--expandable">
-            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Ayurvedic Wellness &amp; Relaxation in Silver Isle Explorer Tour">
-              <span class="experience-sr-only">Explore Ayurvedic Wellness &amp; Relaxation in Silver Isle Explorer Tour</span>
+            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Ayurvedic Wellness &amp; Relaxation in Silver Isle Explorer Tour" data-i18n-aria-label="attr_86_explore_ayurvedic_wellness_relax">
+              <span class="experience-sr-only" data-i18n="attr_86_explore_ayurvedic_wellness_relax">Explore Ayurvedic Wellness &amp; Relaxation in Silver Isle Explorer Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/peradeniya-gardens.jpg" alt="Tranquil botanical greenery and serene shaded pavilions ideal for holistic relaxation" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/gallery/peradeniya-gardens.jpg" alt="Tranquil botanical greenery and serene shaded pavilions ideal for holistic relaxation" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_87_tranquil_botanical_greenery_and_">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">11</span>
-                <span class="experience-badge">WELLNESS · TRADITION · RELAXATION</span>
+                <span class="experience-badge" data-i18n="index_88_wellness_tradition_relaxation">WELLNESS · TRADITION · RELAXATION</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -579,10 +628,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Kandy &amp; Kalutara</span>
+                  <span data-i18n="index_89_kandy_kalutara">Kandy &amp; Kalutara</span>
                 </div>
-                <h3 class="experience-title">Ayurvedic Wellness &amp; Relaxation</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_90_ayurvedic_wellness_relaxation">Ayurvedic Wellness &amp; Relaxation</h3>
+                <p class="experience-desc" data-i18n="index_91_slow_down_and_discover_sri_lanka">
                   Slow down and discover Sri Lanka&#39;s traditional Ayurvedic wellness experiences, from relaxing treatments to peaceful wellness settings inspired by the island&#39;s heritage.
                 </p>
               </div>
@@ -591,17 +640,17 @@
 
           <!-- 12: Scenic Train Journeys -->
           <article class="experience-card experience-card--duo experience-card--expandable" data-parallax="true">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Scenic Train Journeys in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Scenic Train Journeys in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Scenic Train Journeys in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_92_explore_scenic_train_journeys_in">
+              <span class="experience-sr-only" data-i18n="attr_92_explore_scenic_train_journeys_in">Explore Scenic Train Journeys in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/destinations/scenic-train.jpg" alt="Historic blue train travelling across the iconic Nine Arch Bridge surrounded by lush tea hills" class="experience-img" loading="lazy" width="1000" height="650">
+              <img src="assets/images/destinations/scenic-train.jpg" alt="Historic blue train travelling across the iconic Nine Arch Bridge surrounded by lush tea hills" class="experience-img" loading="lazy" width="1000" height="650" data-i18n-alt="attr_93_historic_blue_train_travelling_a">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">12</span>
-                <span class="experience-badge">RAIL JOURNEYS · HIGHLANDS · SCENIC VIEWS</span>
+                <span class="experience-badge" data-i18n="index_94_rail_journeys_highlands_scenic_v">RAIL JOURNEYS · HIGHLANDS · SCENIC VIEWS</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -615,10 +664,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Kandy to Ella Highland Line</span>
+                  <span data-i18n="index_95_kandy_to_ella_highland_line">Kandy to Ella Highland Line</span>
                 </div>
-                <h3 class="experience-title">Scenic Train Journeys</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_96_scenic_train_journeys">Scenic Train Journeys</h3>
+                <p class="experience-desc" data-i18n="index_97_travel_through_rolling_tea_plant">
                   Travel through rolling tea plantations, misty mountains and picturesque villages on one of Sri Lanka&#39;s unforgettable scenic railway journeys.
                 </p>
               </div>
@@ -627,17 +676,17 @@
 
           <!-- 13: Coastal Escapes & Ocean Moments -->
           <article class="experience-card experience-card--duo experience-card--expandable">
-            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Coastal Escapes &amp; Ocean Moments in The Serendib Heritage &amp; Highland Escape">
-              <span class="experience-sr-only">Explore Coastal Escapes &amp; Ocean Moments in The Serendib Heritage &amp; Highland Escape</span>
+            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Coastal Escapes &amp; Ocean Moments in The Serendib Heritage &amp; Highland Escape" data-i18n-aria-label="attr_98_explore_coastal_escapes_ocean_mo">
+              <span class="experience-sr-only" data-i18n="attr_98_explore_coastal_escapes_ocean_mo">Explore Coastal Escapes &amp; Ocean Moments in The Serendib Heritage &amp; Highland Escape</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/mirissa-sunset.jpg" alt="Golden sunset casting warm light over tropical palm trees and turquoise ocean at Mirissa beach" class="experience-img" loading="lazy" width="1000" height="650">
+              <img src="assets/images/gallery/mirissa-sunset.jpg" alt="Golden sunset casting warm light over tropical palm trees and turquoise ocean at Mirissa beach" class="experience-img" loading="lazy" width="1000" height="650" data-i18n-alt="attr_99_golden_sunset_casting_warm_light">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">13</span>
-                <span class="experience-badge">COASTLINES · OCEAN · RELAXATION</span>
+                <span class="experience-badge" data-i18n="index_100_coastlines_ocean_relaxation">COASTLINES · OCEAN · RELAXATION</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -651,10 +700,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Mirissa &amp; Southern Coastline</span>
+                  <span data-i18n="index_101_mirissa_southern_coastline">Mirissa &amp; Southern Coastline</span>
                 </div>
-                <h3 class="experience-title">Coastal Escapes &amp; Ocean Moments</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_102_coastal_escapes_ocean_moments">Coastal Escapes &amp; Ocean Moments</h3>
+                <p class="experience-desc" data-i18n="index_103_discover_beautiful_beaches_tropi">
                   Discover beautiful beaches, tropical coastal scenery and peaceful seaside moments along Sri Lanka&#39;s remarkable coastline.
                 </p>
               </div>
@@ -663,17 +712,17 @@
 
           <!-- 14: Local Markets & Authentic Flavours -->
           <article class="experience-card experience-card--triptych experience-card--expandable">
-            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Local Markets &amp; Authentic Flavours in Silver Isle Explorer Tour">
-              <span class="experience-sr-only">Explore Local Markets &amp; Authentic Flavours in Silver Isle Explorer Tour</span>
+            <a href="tour-details.html?tour=silver-isle-explorer" class="experience-card-link" aria-label="Explore Local Markets &amp; Authentic Flavours in Silver Isle Explorer Tour" data-i18n-aria-label="attr_104_explore_local_markets_authentic_">
+              <span class="experience-sr-only" data-i18n="attr_104_explore_local_markets_authentic_">Explore Local Markets &amp; Authentic Flavours in Silver Isle Explorer Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/galle-street.jpg" alt="Historic colonial streetscape with vibrant artisan stalls and local spice merchants in Galle Fort" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/gallery/galle-street.jpg" alt="Historic colonial streetscape with vibrant artisan stalls and local spice merchants in Galle Fort" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_105_historic_colonial_streetscape_wi">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">14</span>
-                <span class="experience-badge">LOCAL LIFE · FOOD · DISCOVERY</span>
+                <span class="experience-badge" data-i18n="index_106_local_life_food_discovery">LOCAL LIFE · FOOD · DISCOVERY</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -687,10 +736,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Galle Fort &amp; Pettah Markets</span>
+                  <span data-i18n="index_107_galle_fort_pettah_markets">Galle Fort &amp; Pettah Markets</span>
                 </div>
-                <h3 class="experience-title">Local Markets &amp; Authentic Flavours</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_108_local_markets_authentic_flavours">Local Markets &amp; Authentic Flavours</h3>
+                <p class="experience-desc" data-i18n="index_109_explore_colourful_local_markets_">
                   Explore colourful local markets, discover tropical fruits and regional ingredients, and experience the everyday flavours and traditions of Sri Lanka.
                 </p>
               </div>
@@ -699,17 +748,17 @@
 
           <!-- 15: Traditional Fishing & Coastal Life -->
           <article class="experience-card experience-card--triptych experience-card--expandable">
-            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Traditional Fishing &amp; Coastal Life in The Golden Pearl of Sri Lanka Tour">
-              <span class="experience-sr-only">Explore Traditional Fishing &amp; Coastal Life in The Golden Pearl of Sri Lanka Tour</span>
+            <a href="tour-details.html?tour=golden-pearl-of-sri-lanka" class="experience-card-link" aria-label="Explore Traditional Fishing &amp; Coastal Life in The Golden Pearl of Sri Lanka Tour" data-i18n-aria-label="attr_110_explore_traditional_fishing_coas">
+              <span class="experience-sr-only" data-i18n="attr_110_explore_traditional_fishing_coas">Explore Traditional Fishing &amp; Coastal Life in The Golden Pearl of Sri Lanka Tour</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/gallery/negombo-lagoon.jpg" alt="Traditional fishing boats anchored along the tranquil shores of Negombo lagoon at sunrise" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/gallery/negombo-lagoon.jpg" alt="Traditional fishing boats anchored along the tranquil shores of Negombo lagoon at sunrise" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_111_traditional_fishing_boats_anchor">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">15</span>
-                <span class="experience-badge">LOCAL TRADITIONS · COASTAL CULTURE</span>
+                <span class="experience-badge" data-i18n="index_112_local_traditions_coastal_culture">LOCAL TRADITIONS · COASTAL CULTURE</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -723,10 +772,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Negombo &amp; Weligama Coast</span>
+                  <span data-i18n="index_113_negombo_weligama_coast">Negombo &amp; Weligama Coast</span>
                 </div>
-                <h3 class="experience-title">Traditional Fishing &amp; Coastal Life</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_114_traditional_fishing_coastal_life">Traditional Fishing &amp; Coastal Life</h3>
+                <p class="experience-desc" data-i18n="index_115_learn_about_the_traditions_livel">
                   Learn about the traditions, livelihoods and everyday rhythms of Sri Lanka&#39;s fishing communities through respectful local encounters and coastal exploration.
                 </p>
               </div>
@@ -735,17 +784,17 @@
 
           <!-- 16: Cultural Heritage & Ancient Wonders (Tablet Bookend) -->
           <article class="experience-card experience-card--triptych experience-card--bookend experience-card--expandable">
-            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Cultural Heritage &amp; Ancient Wonders in The Serendib Heritage &amp; Highland Escape">
-              <span class="experience-sr-only">Explore Cultural Heritage &amp; Ancient Wonders in The Serendib Heritage &amp; Highland Escape</span>
+            <a href="tour-details.html?tour=the-serendib-heritage-highland-escape" class="experience-card-link" aria-label="Explore Cultural Heritage &amp; Ancient Wonders in The Serendib Heritage &amp; Highland Escape" data-i18n-aria-label="attr_116_explore_cultural_heritage_ancien">
+              <span class="experience-sr-only" data-i18n="attr_116_explore_cultural_heritage_ancien">Explore Cultural Heritage &amp; Ancient Wonders in The Serendib Heritage &amp; Highland Escape</span>
             </a>
             <div class="experience-media">
-              <img src="assets/images/destinations/sigiriya.jpg" alt="Ancient rock fortress of Sigiriya rising majestically above the emerald jungle canopy" class="experience-img" loading="lazy" width="800" height="600">
+              <img src="assets/images/destinations/sigiriya.jpg" alt="Ancient rock fortress of Sigiriya rising majestically above the emerald jungle canopy" class="experience-img" loading="lazy" width="800" height="600" data-i18n-alt="attr_117_ancient_rock_fortress_of_sigiriy">
               <div class="experience-gradient-overlay"></div>
             </div>
             <div class="experience-content">
               <div class="experience-top-meta">
                 <span class="experience-number">16</span>
-                <span class="experience-badge">HISTORY · CULTURE · HERITAGE</span>
+                <span class="experience-badge" data-i18n="index_118_history_culture_heritage">HISTORY · CULTURE · HERITAGE</span>
                 <span class="experience-arrow" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -759,10 +808,10 @@
                     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                     <circle cx="12" cy="10" r="3"></circle>
                   </svg>
-                  <span>Sigiriya &amp; Polonnaruwa</span>
+                  <span data-i18n="index_119_sigiriya_polonnaruwa">Sigiriya &amp; Polonnaruwa</span>
                 </div>
-                <h3 class="experience-title">Cultural Heritage &amp; Ancient Wonders</h3>
-                <p class="experience-desc">
+                <h3 class="experience-title" data-i18n="index_120_cultural_heritage_ancient_wonder">Cultural Heritage &amp; Ancient Wonders</h3>
+                <p class="experience-desc" data-i18n="index_121_step_into_sri_lanka_s_remarkable">
                   Step into Sri Lanka&#39;s remarkable past through ancient cities, historic landmarks, sacred architecture and cultural sites that reveal the island&#39;s extraordinary heritage.
                 </p>
               </div>
@@ -773,14 +822,14 @@
         <!-- Discover All Experiences Expandable Gallery Toggle -->
         <div class="experiences-toggle-wrapper text-center" id="experiences-toggle-wrapper">
           <button type="button" class="experiences-toggle-btn" id="experiences-toggle-btn" aria-expanded="false" aria-controls="experiences-grid" aria-describedby="experiences-toggle-caption">
-            <span class="experiences-toggle-btn-text">Discover All Experiences</span>
+            <span class="experiences-toggle-btn-text" data-i18n="index_122_discover_all_experiences">Discover All Experiences</span>
             <span class="experiences-toggle-icon" aria-hidden="true">
               <svg class="experiences-toggle-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </span>
           </button>
-          <p class="experiences-toggle-caption" id="experiences-toggle-caption">
+          <p class="experiences-toggle-caption" id="experiences-toggle-caption" data-i18n="index_123_explore_all_16_experiences_acros">
             Explore all 16 experiences across Sri Lanka
           </p>
         </div>
@@ -788,26 +837,26 @@
         <!-- 5. CLOSING INSPIRATIONAL PHOTOGRAPHIC MOMENT -->
         <div class="experience-closing-moment" data-parallax="true">
           <div class="experience-closing-media">
-            <img src="assets/images/experiences/ceylon-landscape-closing.jpg" alt="Sweeping golden hour panorama of Sri Lanka&#39;s tea highlands and misty mountain peaks" class="experience-closing-img" loading="lazy" width="1600" height="900">
+            <img src="assets/images/experiences/ceylon-landscape-closing.jpg" alt="Sweeping golden hour panorama of Sri Lanka&#39;s tea highlands and misty mountain peaks" class="experience-closing-img" loading="lazy" width="1600" height="900" data-i18n-alt="attr_124_sweeping_golden_hour_panorama_of">
             <div class="experience-closing-gradient"></div>
           </div>
           <div class="experience-closing-content text-center">
-            <span class="experience-closing-eyebrow">ONE ISLAND. A THOUSAND WAYS TO FEEL ALIVE.</span>
-            <h3 class="experience-closing-title">Your Sri Lankan Story Starts Here.</h3>
+            <span class="experience-closing-eyebrow" data-i18n="index_125_one_island_a_thousand_ways_to_fe">ONE ISLAND. A THOUSAND WAYS TO FEEL ALIVE.</span>
+            <h3 class="experience-closing-title" data-i18n="index_126_your_sri_lankan_story_starts_her">Your Sri Lankan Story Starts Here.</h3>
             <span class="accent-line" style="margin-left: auto; margin-right: auto; background-color: var(--color-ceylon-gold);"></span>
-            <p class="experience-closing-desc">
+            <p class="experience-closing-desc" data-i18n="index_127_from_quiet_village_mornings_and_">
               From quiet village mornings and wildlife encounters to mountain adventures, wellness escapes and unforgettable local experiences, discover the side of Sri Lanka that speaks to you.
             </p>
             <div class="experience-closing-actions">
               <a href="tours.html" class="btn btn-primary experience-closing-btn">
-                <span>Explore Our Tour Packages</span>
+                <span data-i18n="index_128_explore_our_tour_packages">Explore Our Tour Packages</span>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
               <a href="contact.html" class="experience-closing-secondary-link">
-                <span>Plan Your Experience &rarr;</span>
+                <span data-i18n="index_129_plan_your_experience">Plan Your Experience &rarr;</span>
               </a>
             </div>
           </div>
@@ -821,12 +870,12 @@
     <section class="section section-bg-white" id="featured-tours">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Curated Itineraries</span>
-          <h2 class="section-title" aria-label="Signature Sri Lankan Journeys">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Signature Sri Lankan Journeys</span></span>
+          <span class="section-tag" data-i18n="index_130_curated_itineraries">Curated Itineraries</span>
+          <h2 class="section-title" aria-label="Signature Sri Lankan Journeys" data-i18n-aria-label="attr_131_signature_sri_lankan_journeys">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_131_signature_sri_lankan_journeys">Signature Sri Lankan Journeys</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="index_132_thoughtfully_structured_travel_r">
             Thoughtfully structured travel routes with sensible pacing, dedicated private chauffeur-guides, and verified authentic experiences.
           </p>
         </div>
@@ -836,7 +885,7 @@
 
         <div style="text-align: center; margin-top: 3.5rem;">
           <a href="tours.html" class="btn btn-navy btn-lg btn-icon-arrow">
-            <span>Explore All Tour Packages</span>
+            <span data-i18n="index_133_explore_all_tour_packages">Explore All Tour Packages</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -851,25 +900,25 @@
          <section class="section section-bg-cloud wonders-section" id="destinations">
           <div class="container">
             <div class="section-header text-center">
-              <span class="section-tag">DISCOVER THE EXTRAORDINARY</span>
-              <h2 class="section-title" aria-label="The Wonders of Ceylon">
-                <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">The Wonders of Ceylon</span></span>
+              <span class="section-tag" data-i18n="index_23_discover_the_extraordinary">DISCOVER THE EXTRAORDINARY</span>
+              <h2 class="section-title" aria-label="The Wonders of Ceylon" data-i18n-aria-label="attr_134_the_wonders_of_ceylon">
+                <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_134_the_wonders_of_ceylon">The Wonders of Ceylon</span></span>
               </h2>
               <span class="accent-line"></span>
-              <p class="section-description">
+              <p class="section-description" data-i18n="index_135_journey_through_ancient_kingdoms">
                 Journey through ancient kingdoms, sacred landmarks, mist-covered mountains, and the breathtaking natural wonders of Sri Lanka.
               </p>
             </div>
     
             <!-- Category Filter Buttons -->
-            <div class="wonders-category-filters" role="toolbar" aria-label="Filter attractions by category">
-              <button type="button" class="wonders-cat-btn is-active" data-category="all" aria-pressed="true">All Places</button>
-              <button type="button" class="wonders-cat-btn" data-category="heritage" aria-pressed="false">Heritage</button>
-              <button type="button" class="wonders-cat-btn" data-category="temples" aria-pressed="false">Temples</button>
-              <button type="button" class="wonders-cat-btn" data-category="mountains" aria-pressed="false">Mountains</button>
-              <button type="button" class="wonders-cat-btn" data-category="wildlife" aria-pressed="false">Wildlife</button>
-              <button type="button" class="wonders-cat-btn" data-category="beaches" aria-pressed="false">Beaches</button>
-              <button type="button" class="wonders-cat-btn" data-category="waterfalls" aria-pressed="false">Waterfalls</button>
+            <div class="wonders-category-filters" role="toolbar" aria-label="Filter attractions by category" data-i18n-aria-label="attr_136_filter_attractions_by_category">
+              <button type="button" class="wonders-cat-btn is-active" data-category="all" aria-pressed="true" data-i18n="index_137_all_places">All Places</button>
+              <button type="button" class="wonders-cat-btn" data-category="heritage" aria-pressed="false" data-i18n="index_138_heritage">Heritage</button>
+              <button type="button" class="wonders-cat-btn" data-category="temples" aria-pressed="false" data-i18n="index_139_temples">Temples</button>
+              <button type="button" class="wonders-cat-btn" data-category="mountains" aria-pressed="false" data-i18n="index_140_mountains">Mountains</button>
+              <button type="button" class="wonders-cat-btn" data-category="wildlife" aria-pressed="false" data-i18n="index_141_wildlife">Wildlife</button>
+              <button type="button" class="wonders-cat-btn" data-category="beaches" aria-pressed="false" data-i18n="index_142_beaches">Beaches</button>
+              <button type="button" class="wonders-cat-btn" data-category="waterfalls" aria-pressed="false" data-i18n="index_143_waterfalls">Waterfalls</button>
             </div>
     
             <!-- 3-Column Editorial Travel Journal Layout -->
@@ -877,12 +926,12 @@
               <!-- COLUMN 1: Large Cinematic Featured Photo -->
               <div class="wonders-col wonders-col-photo">
                 <div class="wonders-hero-frame">
-                  <img src="assets/images/destinations/sigiriya.jpg" alt="Sigiriya Lion Rock Citadel rising above emerald forests" class="wonders-hero-img" id="wonders-hero-img" width="600" height="700">
+                  <img src="assets/images/destinations/sigiriya.jpg" alt="Sigiriya Lion Rock Citadel rising above emerald forests" class="wonders-hero-img" id="wonders-hero-img" width="600" height="700" data-i18n-alt="attr_144_sigiriya_lion_rock_citadel_risin">
                   <div class="wonders-hero-gradient"></div>
     
                   <!-- Top Metadata Overlay -->
                   <div class="wonders-hero-meta-top">
-                    <span class="wonders-hero-cat-pill" id="wonders-hero-cat">Heritage</span>
+                    <span class="wonders-hero-cat-pill" id="wonders-hero-cat" data-i18n="index_138_heritage">Heritage</span>
                     <span class="wonders-hero-counter" id="wonders-hero-num">01 / 12</span>
                   </div>
     
@@ -893,9 +942,9 @@
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                       </svg>
-                      <span id="wonders-hero-loc-text">Central Province (Matale District)</span>
+                      <span id="wonders-hero-loc-text" data-i18n="index_145_central_province_matale_district">Central Province (Matale District)</span>
                     </div>
-                    <h3 class="wonders-hero-overlay-title" id="wonders-hero-overlay-title">Sigiriya Rock Fortress</h3>
+                    <h3 class="wonders-hero-overlay-title" id="wonders-hero-overlay-title" data-i18n="index_146_sigiriya_rock_fortress">Sigiriya Rock Fortress</h3>
                   </div>
                 </div>
               </div>
@@ -903,8 +952,8 @@
               <!-- COLUMN 2: Attraction Story & Verified Facts -->
               <div class="wonders-col wonders-col-story">
                 <article class="wonders-story-card" aria-live="polite">
-                  <span class="wonders-story-eyebrow" id="wonders-story-eyebrow">5th-Century Ancient Sky Citadel</span>
-                  <h3 class="wonders-story-title" id="wonders-story-title">Sigiriya Rock Fortress</h3>
+                  <span class="wonders-story-eyebrow" id="wonders-story-eyebrow" data-i18n="index_147_5th_century_ancient_sky_citadel">5th-Century Ancient Sky Citadel</span>
+                  <h3 class="wonders-story-title" id="wonders-story-title" data-i18n="index_146_sigiriya_rock_fortress">Sigiriya Rock Fortress</h3>
                   <span class="wonders-story-accent" aria-hidden="true"></span>
     
                   <div class="wonders-story-location-row">
@@ -912,33 +961,33 @@
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                       <circle cx="12" cy="10" r="3"></circle>
                     </svg>
-                    <span class="wonders-story-location" id="wonders-story-location">Central Province (Matale District)</span>
+                    <span class="wonders-story-location" id="wonders-story-location" data-i18n="index_145_central_province_matale_district">Central Province (Matale District)</span>
                   </div>
     
-                  <p class="wonders-story-desc" id="wonders-story-desc">
+                  <p class="wonders-story-desc" id="wonders-story-desc" data-i18n="index_148_an_astonishing_200_metre_sheer_g">
                     An astonishing 200-metre sheer granite column transformed by King Kashyapa in the 5th century into an audacious royal citadel, featuring ancient frescoes, polished mirror walls, and landscaped pleasure water gardens.
                   </p>
     
                   <!-- 3 Verified Facts Grid -->
                   <div class="wonders-story-facts" id="wonders-story-facts">
                     <div class="wonders-fact-item">
-                      <span class="wonders-fact-val">200 Metres</span>
-                      <span class="wonders-fact-lbl">CITADEL HEIGHT</span>
+                      <span class="wonders-fact-val" data-i18n="index_149_200_metres">200 Metres</span>
+                      <span class="wonders-fact-lbl" data-i18n="index_150_citadel_height">CITADEL HEIGHT</span>
                     </div>
                     <div class="wonders-fact-item">
-                      <span class="wonders-fact-val">477–495 CE</span>
-                      <span class="wonders-fact-lbl">ERA FOUNDED</span>
+                      <span class="wonders-fact-val" data-i18n="index_151_477_495_ce">477–495 CE</span>
+                      <span class="wonders-fact-lbl" data-i18n="index_152_era_founded">ERA FOUNDED</span>
                     </div>
                     <div class="wonders-fact-item">
-                      <span class="wonders-fact-val">UNESCO</span>
-                      <span class="wonders-fact-lbl">WORLD HERITAGE</span>
+                      <span class="wonders-fact-val" data-i18n="index_153_unesco">UNESCO</span>
+                      <span class="wonders-fact-lbl" data-i18n="index_154_world_heritage">WORLD HERITAGE</span>
                     </div>
                   </div>
     
                   <!-- CTA Button -->
                   <div class="wonders-story-actions">
                     <a href="tours.html?destination=sigiriya" class="btn btn-gold wonders-explore-btn" id="wonders-explore-btn">
-                      <span>Explore This Place</span>
+                      <span data-i18n="index_155_explore_this_place">Explore This Place</span>
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12 5 19 12 12 19"></polyline>
@@ -951,10 +1000,10 @@
               <!-- COLUMN 3: Famous Places Selector List -->
               <div class="wonders-col wonders-col-selector">
                 <div class="wonders-selector-header">
-                  <span class="wonders-selector-title">Attraction Index</span>
-                  <span class="wonders-selector-hint">Select a landmark</span>
+                  <span class="wonders-selector-title" data-i18n="index_156_attraction_index">Attraction Index</span>
+                  <span class="wonders-selector-hint" data-i18n="index_157_select_a_landmark">Select a landmark</span>
                 </div>
-                <div class="wonders-selector-scroll" id="wonders-selector-list" role="tablist" aria-label="Famous places list">
+                <div class="wonders-selector-scroll" id="wonders-selector-list" role="tablist" aria-label="Famous places list" data-i18n-aria-label="attr_158_famous_places_list">
                   <!-- Dynamically populated and filtered by initWondersOfCeylon() -->
                 </div>
               </div>
@@ -968,12 +1017,12 @@
     <section class="section section-bg-cloud" id="transport-preview">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Executive Fleet</span>
-          <h2 class="section-title" aria-label="Travel in Private Comfort">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Travel in Private Comfort</span></span>
+          <span class="section-tag" data-i18n="index_159_executive_fleet">Executive Fleet</span>
+          <h2 class="section-title" aria-label="Travel in Private Comfort" data-i18n-aria-label="attr_160_travel_in_private_comfort">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_160_travel_in_private_comfort">Travel in Private Comfort</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="index_161_discover_comfortable_private_tra">
             Discover comfortable private transportation, experienced travel professionals and personalised journeys designed around your Sri Lankan adventure.
           </p>
         </div>
@@ -982,36 +1031,36 @@
           <!-- Vehicle 1: Private Car (Prius or Premio) -->
           <article class="vehicle-card fleet-showcase-card">
             <div class="fleet-showcase-media">
-              <span class="fleet-showcase-badge">1–2 Passengers</span>
-              <img src="assets/images/vehicles/prius-premio.jpg" alt="Toyota Prius Hybrid and Premio Sedan for executive private touring in Sri Lanka" loading="lazy" width="600" height="375">
+              <span class="fleet-showcase-badge" data-i18n="index_162_1_2_passengers">1–2 Passengers</span>
+              <img src="assets/images/vehicles/prius-premio.jpg" alt="Toyota Prius Hybrid and Premio Sedan for executive private touring in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_163_toyota_prius_hybrid_and_premio_s">
             </div>
             <div class="fleet-showcase-body">
-              <span class="fleet-showcase-category">Solo Travellers &amp; Couples</span>
-              <h3 class="fleet-showcase-title">Prius or Premio</h3>
+              <span class="fleet-showcase-category" data-i18n="index_164_solo_travellers_couples">Solo Travellers &amp; Couples</span>
+              <h3 class="fleet-showcase-title" data-i18n="index_165_prius_or_premio">Prius or Premio</h3>
               <div class="fleet-showcase-capacity">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <span>Capacity: 1–2 Passengers</span>
+                <span data-i18n="index_166_capacity_1_2_passengers">Capacity: 1–2 Passengers</span>
               </div>
-              <p class="fleet-showcase-desc">
+              <p class="fleet-showcase-desc" data-i18n="index_167_enjoy_comfortable_private_transp">
                 Enjoy comfortable private transportation for airport transfers, city exploration and scenic journeys across Sri Lanka.
               </p>
-              <ul class="fleet-showcase-highlights" aria-label="Key highlights">
+              <ul class="fleet-showcase-highlights" aria-label="Key highlights" data-i18n-aria-label="attr_168_key_highlights">
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Private chauffeur service</span>
+                  <span data-i18n="index_169_private_chauffeur_service">Private chauffeur service</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Air-conditioned comfort</span>
+                  <span data-i18n="index_170_air_conditioned_comfort">Air-conditioned comfort</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Flexible sightseeing arrangements</span>
+                  <span data-i18n="index_171_flexible_sightseeing_arrangement">Flexible sightseeing arrangements</span>
                 </li>
               </ul>
               <div class="fleet-showcase-action">
                 <a href="services.html#fleet-prius-premio" class="fleet-showcase-btn">
-                  <span>Explore Vehicle</span>
+                  <span data-i18n="index_172_explore_vehicle">Explore Vehicle</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
@@ -1021,36 +1070,36 @@
           <!-- Vehicle 2: Family Van (KDH Flat Roof Van) -->
           <article class="vehicle-card fleet-showcase-card">
             <div class="fleet-showcase-media">
-              <span class="fleet-showcase-badge">Up to 4 Passengers</span>
-              <img src="assets/images/vehicles/kdh-flat-roof.jpg" alt="Toyota HiAce KDH Flat Roof Van for family journeys in Sri Lanka" loading="lazy" width="600" height="375">
+              <span class="fleet-showcase-badge" data-i18n="index_173_up_to_4_passengers">Up to 4 Passengers</span>
+              <img src="assets/images/vehicles/kdh-flat-roof.jpg" alt="Toyota HiAce KDH Flat Roof Van for family journeys in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_174_toyota_hiace_kdh_flat_roof_van_f">
             </div>
             <div class="fleet-showcase-body">
-              <span class="fleet-showcase-category">Small Families &amp; Private Groups</span>
-              <h3 class="fleet-showcase-title">KDH Flat Roof Van</h3>
+              <span class="fleet-showcase-category" data-i18n="index_175_small_families_private_groups">Small Families &amp; Private Groups</span>
+              <h3 class="fleet-showcase-title" data-i18n="index_176_kdh_flat_roof_van">KDH Flat Roof Van</h3>
               <div class="fleet-showcase-capacity">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <span>Capacity: Up to 4 Passengers</span>
+                <span data-i18n="index_177_capacity_up_to_4_passengers">Capacity: Up to 4 Passengers</span>
               </div>
-              <p class="fleet-showcase-desc">
+              <p class="fleet-showcase-desc" data-i18n="index_178_travel_together_in_a_comfortable">
                 Travel together in a comfortable private van suited to family holidays, cultural exploration and scenic journeys.
               </p>
-              <ul class="fleet-showcase-highlights" aria-label="Key highlights">
+              <ul class="fleet-showcase-highlights" aria-label="Key highlights" data-i18n-aria-label="attr_168_key_highlights">
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Professional chauffeur</span>
+                  <span data-i18n="index_179_professional_chauffeur">Professional chauffeur</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Air-conditioned travel</span>
+                  <span data-i18n="index_180_air_conditioned_travel">Air-conditioned travel</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Practical luggage accommodation</span>
+                  <span data-i18n="index_181_practical_luggage_accommodation">Practical luggage accommodation</span>
                 </li>
               </ul>
               <div class="fleet-showcase-action">
                 <a href="services.html#fleet-kdh-flat-roof" class="fleet-showcase-btn">
-                  <span>Explore Vehicle</span>
+                  <span data-i18n="index_172_explore_vehicle">Explore Vehicle</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
@@ -1060,36 +1109,36 @@
           <!-- Vehicle 3: Luxury Group Van (High Roof KDH Luxury Van) -->
           <article class="vehicle-card fleet-showcase-card">
             <div class="fleet-showcase-media">
-              <span class="fleet-showcase-badge">6–8 Passengers</span>
-              <img src="assets/images/vehicles/kdh-high-roof.jpg" alt="Toyota HiAce High Roof KDH Luxury Van for extended groups in Sri Lanka" loading="lazy" width="600" height="375">
+              <span class="fleet-showcase-badge" data-i18n="index_182_6_8_passengers">6–8 Passengers</span>
+              <img src="assets/images/vehicles/kdh-high-roof.jpg" alt="Toyota HiAce High Roof KDH Luxury Van for extended groups in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_183_toyota_hiace_high_roof_kdh_luxur">
             </div>
             <div class="fleet-showcase-body">
-              <span class="fleet-showcase-category">Families &amp; Larger Groups</span>
-              <h3 class="fleet-showcase-title">High Roof KDH Luxury Van</h3>
+              <span class="fleet-showcase-category" data-i18n="index_184_families_larger_groups">Families &amp; Larger Groups</span>
+              <h3 class="fleet-showcase-title" data-i18n="index_185_high_roof_kdh_luxury_van">High Roof KDH Luxury Van</h3>
               <div class="fleet-showcase-capacity">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <span>Capacity: 6–8 Passengers</span>
+                <span data-i18n="index_186_capacity_6_8_passengers">Capacity: 6–8 Passengers</span>
               </div>
-              <p class="fleet-showcase-desc">
+              <p class="fleet-showcase-desc" data-i18n="index_187_enjoy_additional_cabin_space_and">
                 Enjoy additional cabin space and comfortable transportation for extended holidays and private island tours.
               </p>
-              <ul class="fleet-showcase-highlights" aria-label="Key highlights">
+              <ul class="fleet-showcase-highlights" aria-label="Key highlights" data-i18n-aria-label="attr_168_key_highlights">
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Spacious interior</span>
+                  <span data-i18n="index_188_spacious_interior">Spacious interior</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Air-conditioned comfort</span>
+                  <span data-i18n="index_170_air_conditioned_comfort">Air-conditioned comfort</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Chauffeur or guide arrangements, subject to availability</span>
+                  <span data-i18n="index_189_chauffeur_or_guide_arrangements_">Chauffeur or guide arrangements, subject to availability</span>
                 </li>
               </ul>
               <div class="fleet-showcase-action">
                 <a href="services.html#fleet-kdh-high-roof" class="fleet-showcase-btn">
-                  <span>Explore Vehicle</span>
+                  <span data-i18n="index_172_explore_vehicle">Explore Vehicle</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
@@ -1099,36 +1148,36 @@
           <!-- Vehicle 4: Group Transportation (Toyota Coaster Bus) -->
           <article class="vehicle-card fleet-showcase-card">
             <div class="fleet-showcase-media">
-              <span class="fleet-showcase-badge">10–20 Passengers</span>
-              <img src="assets/images/vehicles/coaster-bus.jpg" alt="Toyota Coaster Executive Tourist Coach in Sri Lanka" loading="lazy" width="600" height="375">
+              <span class="fleet-showcase-badge" data-i18n="index_190_10_20_passengers">10–20 Passengers</span>
+              <img src="assets/images/vehicles/coaster-bus.jpg" alt="Toyota Coaster Executive Tourist Coach in Sri Lanka" loading="lazy" width="600" height="375" data-i18n-alt="attr_191_toyota_coaster_executive_tourist">
             </div>
             <div class="fleet-showcase-body">
-              <span class="fleet-showcase-category">Larger Families &amp; Groups</span>
-              <h3 class="fleet-showcase-title">Toyota Coaster Bus</h3>
+              <span class="fleet-showcase-category" data-i18n="index_192_larger_families_groups">Larger Families &amp; Groups</span>
+              <h3 class="fleet-showcase-title" data-i18n="index_193_toyota_coaster_bus">Toyota Coaster Bus</h3>
               <div class="fleet-showcase-capacity">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                <span>Capacity: 10–20 Passengers, Subject to Configuration</span>
+                <span data-i18n="index_194_capacity_10_20_passengers_subjec">Capacity: 10–20 Passengers, Subject to Configuration</span>
               </div>
-              <p class="fleet-showcase-desc">
+              <p class="fleet-showcase-desc" data-i18n="index_195_travel_together_with_convenient_">
                 Travel together with convenient group transportation for sightseeing, cultural excursions and multi-day journeys.
               </p>
-              <ul class="fleet-showcase-highlights" aria-label="Key highlights">
+              <ul class="fleet-showcase-highlights" aria-label="Key highlights" data-i18n-aria-label="attr_168_key_highlights">
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Group transportation</span>
+                  <span data-i18n="index_196_group_transportation">Group transportation</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Air-conditioned comfort, where equipped</span>
+                  <span data-i18n="index_197_air_conditioned_comfort_where_eq">Air-conditioned comfort, where equipped</span>
                 </li>
                 <li class="fleet-showcase-highlight-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Professional driver arrangements</span>
+                  <span data-i18n="index_198_professional_driver_arrangements">Professional driver arrangements</span>
                 </li>
               </ul>
               <div class="fleet-showcase-action">
                 <a href="services.html#fleet-coaster-bus" class="fleet-showcase-btn">
-                  <span>Explore Vehicle</span>
+                  <span data-i18n="index_172_explore_vehicle">Explore Vehicle</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
@@ -1138,7 +1187,7 @@
 
         <div style="text-align: center; margin-top: 2.75rem;">
           <a href="services.html#vehicle-fleet" class="destination-link" style="font-size: 0.95rem;">
-            <span>Explore Our Complete Services &amp; Transportation</span>
+            <span data-i18n="index_199_explore_our_complete_services_tr">Explore Our Complete Services &amp; Transportation</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -1167,8 +1216,8 @@
                         <path d="M12 8v8"></path>
                         <path d="M8 12l4-4 4 4"></path>
                       </svg>
-                      <span class="ceo-experience-shield-title">SL MANGO EXOTIC TOURS</span>
-                      <span class="ceo-experience-shield-subtitle">Executive Leadership &amp; Field Guidance</span>
+                      <span class="ceo-experience-shield-title" data-i18n="index_200_sl_mango_exotic_tours">SL MANGO EXOTIC TOURS</span>
+                      <span class="ceo-experience-shield-subtitle" data-i18n="index_201_executive_leadership_field_guida">Executive Leadership &amp; Field Guidance</span>
                     </div>
                   </div>
                   <div class="ceo-experience-portrait-badge">
@@ -1176,7 +1225,7 @@
                       <circle cx="12" cy="8" r="4"></circle>
                       <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
                     </svg>
-                    <span>Registered National Tour Guide</span>
+                    <span data-i18n="index_202_registered_national_tour_guide">Registered National Tour Guide</span>
                   </div>
                 </div>
               </div>
@@ -1184,20 +1233,20 @@
               <!-- Main Statistic Block -->
               <div class="ceo-experience-stat-block">
                 <div class="ceo-experience-stat-header">
-                  <span class="ceo-experience-stat-prefix">SINCE</span>
+                  <span class="ceo-experience-stat-prefix" data-i18n="index_203_since">SINCE</span>
                   <span class="ceo-experience-stat-year" id="ceo-stat-year" data-target="2003">2003</span>
                 </div>
                 <div class="ceo-experience-stat-label">
-                  Professional Tourism Experience
+                  <span data-i18n="index_204_professional_tourism_experience">Professional Tourism Experience</span>
                 </div>
                 <div class="ceo-experience-timeline">
                   <div class="ceo-experience-timeline-track">
                     <div class="ceo-experience-timeline-line"></div>
                   </div>
                   <div class="ceo-experience-timeline-points">
-                    <span class="ceo-experience-point">Registered 2003</span>
-                    <span class="ceo-experience-point">20+ Years Experience</span>
-                    <span class="ceo-experience-point">Present Day</span>
+                    <span class="ceo-experience-point" data-i18n="index_205_registered_2003">Registered 2003</span>
+                    <span class="ceo-experience-point" data-i18n="index_206_20_years_experience">20+ Years Experience</span>
+                    <span class="ceo-experience-point" data-i18n="index_207_present_day">Present Day</span>
                   </div>
                 </div>
               </div>
@@ -1206,14 +1255,14 @@
 
           <!-- Right Column: Narrative Storytelling & Trust Indicators -->
           <div class="ceo-experience-content-col">
-            <span class="section-tag ceo-experience-eyebrow">PROFESSIONAL EXPERIENCE · LOCAL EXPERTISE</span>
-            <h2 class="section-title ceo-experience-title" aria-label="Experience You Can Trust. Sri Lanka You'll Never Forget.">
-              <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Experience You Can Trust.</span></span>
-              <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Sri Lanka You&#39;ll Never Forget.</span></span>
+            <span class="section-tag ceo-experience-eyebrow" data-i18n="index_208_professional_experience_local_ex">PROFESSIONAL EXPERIENCE · LOCAL EXPERTISE</span>
+            <h2 class="section-title ceo-experience-title" aria-label="Experience You Can Trust. Sri Lanka You'll Never Forget." data-i18n-aria-label="attr_209_experience_you_can_trust_sri_lan">
+              <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="index_210_experience_you_can_trust">Experience You Can Trust.</span></span>
+              <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="index_211_sri_lanka_you_ll_never_forget">Sri Lanka You&#39;ll Never Forget.</span></span>
             </h2>
             <span class="accent-line"></span>
             
-            <p class="ceo-experience-description">
+            <p class="ceo-experience-description" data-i18n="index_212_discover_sri_lanka_with_the_know">
               Discover Sri Lanka with the knowledge of an experienced tourism professional. Our CEO has served as a registered National Tour Guide since 2003, bringing years of professional experience and a deep understanding of Sri Lanka&#39;s culture, heritage and destinations.
             </p>
 
@@ -1227,8 +1276,8 @@
                   </svg>
                 </div>
                 <div class="ceo-experience-indicator-text">
-                  <span class="ceo-experience-indicator-title">Registered National Tour Guide</span>
-                  <span class="ceo-experience-indicator-subtitle">Officially certified and credentialed</span>
+                  <span class="ceo-experience-indicator-title" data-i18n="index_202_registered_national_tour_guide">Registered National Tour Guide</span>
+                  <span class="ceo-experience-indicator-subtitle" data-i18n="index_213_officially_certified_and_credent">Officially certified and credentialed</span>
                 </div>
               </div>
 
@@ -1241,8 +1290,8 @@
                   </svg>
                 </div>
                 <div class="ceo-experience-indicator-text">
-                  <span class="ceo-experience-indicator-title">Sri Lankan Cultural &amp; Heritage Knowledge</span>
-                  <span class="ceo-experience-indicator-subtitle">Decades of authentic island insight</span>
+                  <span class="ceo-experience-indicator-title" data-i18n="index_214_sri_lankan_cultural_heritage_kno">Sri Lankan Cultural &amp; Heritage Knowledge</span>
+                  <span class="ceo-experience-indicator-subtitle" data-i18n="index_215_decades_of_authentic_island_insi">Decades of authentic island insight</span>
                 </div>
               </div>
 
@@ -1257,8 +1306,8 @@
                   </svg>
                 </div>
                 <div class="ceo-experience-indicator-text">
-                  <span class="ceo-experience-indicator-title">Personalised Travel Experiences</span>
-                  <span class="ceo-experience-indicator-subtitle">Bespoke itineraries crafted for you</span>
+                  <span class="ceo-experience-indicator-title" data-i18n="index_216_personalised_travel_experiences">Personalised Travel Experiences</span>
+                  <span class="ceo-experience-indicator-subtitle" data-i18n="index_217_bespoke_itineraries_crafted_for_">Bespoke itineraries crafted for you</span>
                 </div>
               </div>
 
@@ -1270,8 +1319,8 @@
                   </svg>
                 </div>
                 <div class="ceo-experience-indicator-text">
-                  <span class="ceo-experience-indicator-title">Commitment from Start to Finish</span>
-                  <span class="ceo-experience-indicator-subtitle">Direct oversight every mile of the way</span>
+                  <span class="ceo-experience-indicator-title" data-i18n="index_218_commitment_from_start_to_finish">Commitment from Start to Finish</span>
+                  <span class="ceo-experience-indicator-subtitle" data-i18n="index_219_direct_oversight_every_mile_of_t">Direct oversight every mile of the way</span>
                 </div>
               </div>
             </div>
@@ -1281,7 +1330,7 @@
               <svg class="ceo-experience-quote-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
                 <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
               </svg>
-              <p class="ceo-experience-statement-text">
+              <p class="ceo-experience-statement-text" data-i18n="index_220_at_sl_mango_exotic_tours_we_beli">
                 At SL Mango Exotic Tours, we believe every journey deserves thoughtful planning, professional service and genuine care—from your first enquiry to the completion of your trip.
               </p>
             </div>
@@ -1289,14 +1338,14 @@
             <!-- Actions -->
             <div class="ceo-experience-actions">
               <a href="contact.html" class="btn btn-primary ceo-experience-btn">
-                <span>Plan Your Journey with Our Experts</span>
+                <span data-i18n="index_221_plan_your_journey_with_our_exper">Plan Your Journey with Our Experts</span>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12"></line>
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </a>
               <a href="about.html" class="ceo-experience-secondary-link">
-                <span>Learn More About Our Team &rarr;</span>
+                <span data-i18n="index_222_learn_more_about_our_team">Learn More About Our Team &rarr;</span>
               </a>
             </div>
           </div>
@@ -1310,13 +1359,13 @@
     <section class="section section-bg-navy" id="why-us">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag" style="background: rgba(200,164,106,0.18); color: var(--color-ceylon-gold);">Your Journey, Our Commitment</span>
-          <h2 class="section-title" aria-label="Travel with Confidence. Explore with Peace of Mind.">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Travel with Confidence.</span></span>
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Explore with Peace of Mind.</span></span>
+          <span class="section-tag" style="background: rgba(200,164,106,0.18); color: var(--color-ceylon-gold);" data-i18n="index_223_your_journey_our_commitment">Your Journey, Our Commitment</span>
+          <h2 class="section-title" aria-label="Travel with Confidence. Explore with Peace of Mind." data-i18n-aria-label="attr_224_travel_with_confidence_explore_w">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="index_225_travel_with_confidence">Travel with Confidence.</span></span>
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="index_226_explore_with_peace_of_mind">Explore with Peace of Mind.</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="index_227_from_your_first_enquiry_to_the_c">
             From your first enquiry to the completion of your journey, we are committed to providing thoughtful service, comfortable transportation and professional travel assistance throughout Sri Lanka.
           </p>
         </div>
@@ -1329,8 +1378,8 @@
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
-            <h3 class="trust-services-title">Safety Comes First</h3>
-            <p class="trust-services-desc">
+            <h3 class="trust-services-title" data-i18n="index_228_safety_comes_first">Safety Comes First</h3>
+            <p class="trust-services-desc" data-i18n="index_229_we_prioritise_responsible_drivin">
               We prioritise responsible driving, passenger well-being and clear information about the insurance coverage applicable to your transportation arrangements.
             </p>
           </div>
@@ -1343,8 +1392,8 @@
                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
               </svg>
             </div>
-            <h3 class="trust-services-title">Experienced Travel Professionals</h3>
-            <p class="trust-services-desc">
+            <h3 class="trust-services-title" data-i18n="index_230_experienced_travel_professionals">Experienced Travel Professionals</h3>
+            <p class="trust-services-desc" data-i18n="index_231_travel_with_experienced_professi">
               Travel with experienced professional chauffeurs or qualified national tour guides, arranged according to your itinerary and service requirements.
             </p>
           </div>
@@ -1356,8 +1405,8 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
             </div>
-            <h3 class="trust-services-title">Communication You Can Trust</h3>
-            <p class="trust-services-desc">
+            <h3 class="trust-services-title" data-i18n="index_232_communication_you_can_trust">Communication You Can Trust</h3>
+            <p class="trust-services-desc" data-i18n="index_233_we_aim_to_arrange_travel_profess">
               We aim to arrange travel professionals who can communicate fluently in your preferred language, subject to availability.
             </p>
           </div>
@@ -1370,8 +1419,8 @@
                 <path d="M12 6v6l4 2"></path>
               </svg>
             </div>
-            <h3 class="trust-services-title">Support from Start to Finish</h3>
-            <p class="trust-services-desc">
+            <h3 class="trust-services-title" data-i18n="index_234_support_from_start_to_finish">Support from Start to Finish</h3>
+            <p class="trust-services-desc" data-i18n="index_235_from_itinerary_coordination_and_">
               From itinerary coordination and transportation arrangements to the completion of your agreed journey, we remain committed to delivering attentive service.
             </p>
           </div>
@@ -1379,7 +1428,7 @@
 
         <div style="text-align: center; margin-top: 2.75rem;">
           <a href="services.html" class="btn btn-primary btn-icon-arrow">
-            <span>Discover Our Services</span>
+            <span data-i18n="index_236_discover_our_services">Discover Our Services</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -1392,12 +1441,12 @@
     <section class="section section-bg-cloud" id="how-it-works">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Seamless Planning</span>
-          <h2 class="section-title" aria-label="How Your Journey Takes Shape">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">How Your Journey Takes Shape</span></span>
+          <span class="section-tag" data-i18n="index_237_seamless_planning">Seamless Planning</span>
+          <h2 class="section-title" aria-label="How Your Journey Takes Shape" data-i18n-aria-label="attr_238_how_your_journey_takes_shape">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_238_how_your_journey_takes_shape">How Your Journey Takes Shape</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="index_239_planning_an_international_holida">
             Planning an international holiday should feel inspiring and clear. Here is how we craft and confirm your Sri Lankan journey together.
           </p>
         </div>
@@ -1405,24 +1454,24 @@
         <div class="steps-grid">
           <div class="step-card">
             <div class="step-number-node">01</div>
-            <h3 class="step-title">Share Your Preferences</h3>
-            <p class="step-desc">
+            <h3 class="step-title" data-i18n="index_240_share_your_preferences">Share Your Preferences</h3>
+            <p class="step-desc" data-i18n="index_241_tell_us_your_approximate_travel_">
               Tell us your approximate travel dates, preferred pace, number of travellers, and interests — whether it is wildlife, heritage, hiking, or ocean relaxation.
             </p>
           </div>
 
           <div class="step-card">
             <div class="step-number-node">02</div>
-            <h3 class="step-title">Discuss Your Custom Route</h3>
-            <p class="step-desc">
+            <h3 class="step-title" data-i18n="index_242_discuss_your_custom_route">Discuss Your Custom Route</h3>
+            <p class="step-desc" data-i18n="index_243_we_prepare_a_detailed_day_by_day">
               We prepare a detailed day-by-day itinerary proposal with transparent inclusions, recommended overnight locations, and vehicle arrangements for your review.
             </p>
           </div>
 
           <div class="step-card">
             <div class="step-number-node">03</div>
-            <h3 class="step-title">Confirm &amp; Explore Effortlessly</h3>
-            <p class="step-desc">
+            <h3 class="step-title" data-i18n="index_244_confirm_explore_effortlessly">Confirm &amp; Explore Effortlessly</h3>
+            <p class="step-desc" data-i18n="index_245_finalise_arrangements_directly_w">
               Finalise arrangements directly with our team. We assign your dedicated chauffeur, coordinate your scenic train tickets, and greet you upon arrival.
             </p>
           </div>
@@ -1436,12 +1485,12 @@
     <section class="section section-bg-white" id="gallery-preview">
       <div class="container">
         <div class="section-header text-center">
-          <span class="section-tag">Visual Storytelling</span>
-          <h2 class="section-title" aria-label="Authentic Sri Lankan Moments">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Authentic Sri Lankan Moments</span></span>
+          <span class="section-tag" data-i18n="index_246_visual_storytelling">Visual Storytelling</span>
+          <h2 class="section-title" aria-label="Authentic Sri Lankan Moments" data-i18n-aria-label="attr_247_authentic_sri_lankan_moments">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_247_authentic_sri_lankan_moments">Authentic Sri Lankan Moments</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="index_248_experience_our_floating_3d_galle">
             Experience our floating 3D gallery featuring the rock citadels, misty tea highlands, wild leopard reserves, and coastal ramparts of Sri Lanka.
           </p>
         </div>
@@ -1451,7 +1500,7 @@
 
         <div style="text-align: center; margin-top: 2.75rem;">
           <a href="gallery.html" class="btn btn-secondary btn-icon-arrow">
-            <span>Explore the Full Photo Gallery</span>
+            <span data-i18n="index_249_explore_the_full_photo_gallery">Explore the Full Photo Gallery</span>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -1467,58 +1516,58 @@
       <div class="container">
         <!-- Section Header -->
         <div class="section-header text-center">
-          <span class="section-tag">International Perspectives</span>
-          <h2 class="section-title" aria-label="Experiences from Around the World">
-            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner">Experiences from Around the World</span></span>
+          <span class="section-tag" data-i18n="index_250_international_perspectives">International Perspectives</span>
+          <h2 class="section-title" aria-label="Experiences from Around the World" data-i18n-aria-label="attr_251_experiences_from_around_the_worl">
+            <span class="mask-line" aria-hidden="true"><span class="mask-line-inner" data-i18n="attr_251_experiences_from_around_the_worl">Experiences from Around the World</span></span>
           </h2>
           <span class="accent-line"></span>
-          <p class="section-description">
+          <p class="section-description" data-i18n="index_252_discover_how_travellers_from_acr">
             Discover how travellers from across the globe experience Sri Lanka with us — from misty tea highlands and ancient UNESCO fortresses to comfortable private chauffeur journeys and warm local hospitality.
           </p>
 
           <!-- Subtle Compliance & Transparency Notice -->
-          <div class="reviews-disclaimer-pill" role="note" aria-label="Demonstration Notice">
+          <div class="reviews-disclaimer-pill" role="note" aria-label="Demonstration Notice" data-i18n-aria-label="attr_253_demonstration_notice">
             <svg class="reviews-disclaimer-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
-            <span>Illustrative sample reviews – not verified customer testimonials.</span>
+            <span data-i18n="index_254_illustrative_sample_reviews_not_">Illustrative sample reviews – not verified customer testimonials.</span>
           </div>
         </div>
 
         <!-- Interactive Country / Market Filter Toolbar with Crisp Country Flags -->
-        <div class="reviews-filter-bar" role="tablist" aria-label="Filter reviews by country of origin">
+        <div class="reviews-filter-bar" role="tablist" aria-label="Filter reviews by country of origin" data-i18n-aria-label="attr_255_filter_reviews_by_country_of_ori">
           <button type="button" class="reviews-filter-btn is-active" data-country-filter="all" role="tab" aria-selected="true">
-            <span>All Countries (7)</span>
+            <span data-i18n="index_256_all_countries_7">All Countries (7)</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="uk" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 60 30" width="20" height="13" aria-hidden="true"><clipPath id="uk-filter-flag"><path d="M0 0v30h60V0z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#uk-filter-flag)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>
-            <span>United Kingdom</span>
+            <span data-i18n="index_257_united_kingdom">United Kingdom</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="de" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 5 3" width="20" height="13" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000000"/><rect width="5" height="1" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>
-            <span>Germany</span>
+            <span data-i18n="index_258_germany">Germany</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="in" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 225 150" width="20" height="13" aria-hidden="true"><rect width="225" height="50" fill="#FF9933"/><rect width="225" height="50" y="50" fill="#FFFFFF"/><rect width="225" height="50" y="100" fill="#128807"/><circle cx="112.5" cy="75" r="20" fill="none" stroke="#000080" stroke-width="3.5"/><circle cx="112.5" cy="75" r="4" fill="#000080"/></svg>
-            <span>India</span>
+            <span data-i18n="index_259_india">India</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="au" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 60 30" width="20" height="13" aria-hidden="true"><rect width="60" height="30" fill="#00008B"/><path d="M0 0v15h30V0z" fill="#012169"/><path d="M0 0l30 15m0-15L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l30 15m0-15L0 15" stroke="#C8102E" stroke-width="2"/><path d="M15 0v15M0 7.5h30" stroke="#fff" stroke-width="5"/><path d="M15 0v15M0 7.5h30" stroke="#C8102E" stroke-width="3"/><circle cx="45" cy="7" r="1.8" fill="#fff"/><circle cx="50" cy="12" r="1.8" fill="#fff"/><circle cx="45" cy="21" r="1.8" fill="#fff"/><circle cx="40" cy="14" r="1.8" fill="#fff"/><circle cx="15" cy="22" r="3" fill="#fff"/></svg>
-            <span>Australia</span>
+            <span data-i18n="index_260_australia">Australia</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="fr" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 3 2" width="20" height="13" aria-hidden="true"><rect width="1" height="2" x="0" fill="#002654"/><rect width="1" height="2" x="1" fill="#FFFFFF"/><rect width="1" height="2" x="2" fill="#CE1126"/></svg>
-            <span>France</span>
+            <span data-i18n="index_261_france">France</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="ca" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 20 10" width="20" height="13" aria-hidden="true"><rect width="5" height="10" fill="#FF0000"/><rect width="10" height="10" x="5" fill="#FFFFFF"/><rect width="5" height="10" x="15" fill="#FF0000"/><path d="M10 2l.8 1.8 1.8-.4-.8 1.4 1.4.8-1.7.5.3 1.9-1.3-.8-.5 1.8-.5-1.8-1.3.8.3-1.9-1.7-.5 1.4-.8-.8-1.4 1.8.4z" fill="#FF0000"/></svg>
-            <span>Canada</span>
+            <span data-i18n="index_262_canada">Canada</span>
           </button>
           <button type="button" class="reviews-filter-btn" data-country-filter="nl" role="tab" aria-selected="false">
             <svg class="country-flag-svg" viewBox="0 0 9 6" width="20" height="13" aria-hidden="true"><rect width="9" height="2" y="0" fill="#AE1C28"/><rect width="9" height="2" y="2" fill="#FFFFFF"/><rect width="9" height="2" y="4" fill="#21468B"/></svg>
-            <span>Netherlands</span>
+            <span data-i18n="index_263_netherlands">Netherlands</span>
           </button>
         </div>
 
@@ -1530,25 +1579,25 @@
           <div class="trust-portal-badges">
             <span class="trust-portal-pill">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Verified Local Tour Operator</span>
+              <span data-i18n="index_264_verified_local_tour_operator">Verified Local Tour Operator</span>
             </span>
             <span class="trust-portal-pill">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>TripAdvisor Integration Ready</span>
+              <span data-i18n="index_265_tripadvisor_integration_ready">TripAdvisor Integration Ready</span>
             </span>
             <span class="trust-portal-pill">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Google Reviews Portal Ready</span>
+              <span data-i18n="index_266_google_reviews_portal_ready">Google Reviews Portal Ready</span>
             </span>
           </div>
           <div class="trust-portal-body">
-            <h3 class="trust-portal-title">Genuine Service &amp; Transparent Standards</h3>
-            <p class="trust-portal-text">
+            <h3 class="trust-portal-title" data-i18n="index_267_genuine_service_transparent_stan">Genuine Service &amp; Transparent Standards</h3>
+            <p class="trust-portal-text" data-i18n="index_268_we_believe_that_real_traveller_t">
               We believe that real traveller trust is earned through transparent human care rather than artificial marketing hype. While our official verified Google and TripAdvisor profiles are prepared for incoming season travellers, we warmly invite you to speak directly with our tour director and lead chauffeur-guides to review your travel plans in complete transparency.
             </p>
             <div class="trust-portal-actions">
-              <a href="contact.html" class="btn btn-primary btn-sm">Speak With Our Tour Director</a>
-              <a href="tours.html" class="btn btn-navy btn-sm">Explore Tour Packages</a>
+              <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="index_269_speak_with_our_tour_director">Speak With Our Tour Director</a>
+              <a href="tours.html" class="btn btn-navy btn-sm" data-i18n="index_270_explore_tour_packages">Explore Tour Packages</a>
             </div>
           </div>
         </div>
@@ -1614,19 +1663,19 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58">
+            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
             <span class="brand-name">SL Mango Exotic Tours</span>
           </div>
-          <p class="footer-bio">
+          <p class="footer-bio" data-i18n="index_271_bespoke_private_tours_executive_">
             Bespoke private tours, executive chauffeur transport, and curated cultural expeditions across Sri Lanka. Direct local operator with dedicated on-ground care.
           </p>
           <div class="footer-social-links">
-            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+            <a href="https://wa.me/94779824310" class="footer-social-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer" data-i18n-aria-label="attr_272_chat_on_whatsapp">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
               </svg>
             </a>
-            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email">
+            <a href="mailto:explore@slmangoexotictours.com" class="footer-social-btn" aria-label="Send Email" data-i18n-aria-label="attr_273_send_email">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
@@ -1636,53 +1685,53 @@
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Navigation</h4>
+          <h4 class="footer-col-title" data-i18n="index_274_navigation">Navigation</h4>
           <ul class="footer-nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="tours.html">All Tour Packages</a></li>
-            <li><a href="services.html">Services &amp; Transport</a></li>
-            <li><a href="gallery.html">Photo Gallery</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Plan Your Trip</a></li>
+            <li><a href="index.html" data-i18n="index_5_home">Home</a></li>
+            <li><a href="tours.html" data-i18n="index_275_all_tour_packages">All Tour Packages</a></li>
+            <li><a href="services.html" data-i18n="index_7_services_transport">Services &amp; Transport</a></li>
+            <li><a href="gallery.html" data-i18n="index_276_photo_gallery">Photo Gallery</a></li>
+            <li><a href="about.html" data-i18n="index_277_about_us">About Us</a></li>
+            <li><a href="contact.html" data-i18n="index_11_plan_your_trip">Plan Your Trip</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Popular Itineraries</h4>
+          <h4 class="footer-col-title" data-i18n="index_278_popular_itineraries">Popular Itineraries</h4>
           <ul class="footer-nav-list">
-            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka">The Golden Pearl of Sri Lanka (14D)</a></li>
-            <li><a href="tour-details.html?tour=silver-isle-explorer">Silver Isle Explorer (10D)</a></li>
-            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
-            <li><a href="tour-details.html?tour=ceylon-romance">Ceylon Romance — Honeymoon Special (7D)</a></li>
-            <li><a href="contact.html">Custom Bespoke Itinerary</a></li>
+            <li><a href="tour-details.html?tour=golden-pearl-of-sri-lanka" data-i18n="index_279_the_golden_pearl_of_sri_lanka_14">The Golden Pearl of Sri Lanka (14D)</a></li>
+            <li><a href="tour-details.html?tour=silver-isle-explorer" data-i18n="index_280_silver_isle_explorer_10d">Silver Isle Explorer (10D)</a></li>
+            <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape" data-i18n="index_281_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
+            <li><a href="tour-details.html?tour=ceylon-romance" data-i18n="index_282_ceylon_romance_honeymoon_special">Ceylon Romance — Honeymoon Special (7D)</a></li>
+            <li><a href="contact.html" data-i18n="index_283_custom_bespoke_itinerary">Custom Bespoke Itinerary</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4 class="footer-col-title">Contact &amp; Support</h4>
+          <h4 class="footer-col-title" data-i18n="index_284_contact_support">Contact &amp; Support</h4>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span>Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
+            <span data-i18n="index_285_temple_road_colombo_kandy_sri_la">Temple Road, Colombo &amp; Kandy, Sri Lanka</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <span>WhatsApp / Phone: +94 77 982 4310</span>
+            <span data-i18n="index_286_whatsapp_phone_94_77_982_4310">WhatsApp / Phone: +94 77 982 4310</span>
           </div>
           <div class="footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
+            <span data-i18n="index_287_mon_sun_07_00_22_00_sl_time_utc_">Mon – Sun: 07:00 – 22:00 (SL Time UTC+5:30)</span>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom-bar">
-        <div>
+        <div data-i18n-html="index_288_span_id_current_year_2026_span_s">
           &copy; <span id="current-year">2026</span> SL Mango Exotic Tours. All rights reserved.
         </div>
         <div class="footer-bottom-links">
-          <a href="privacy-policy.html">Privacy Policy</a>
-          <a href="terms.html">Terms &amp; Conditions</a>
-          <a href="sitemap.xml">Sitemap</a>
+          <a href="privacy-policy.html" data-i18n="index_289_privacy_policy">Privacy Policy</a>
+          <a href="terms.html" data-i18n="index_290_terms_conditions">Terms &amp; Conditions</a>
+          <a href="sitemap.xml" data-i18n="index_291_sitemap">Sitemap</a>
         </div>
       </div>
     </div>
@@ -1697,10 +1746,11 @@
   <script src="assets/js/destinations-data.js"></script>
   <script src="assets/js/gallery-data.js"></script>
   <script src="assets/js/tours-data.js"></script>
+<script src="js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
   <script src="assets/js/animations.js"></script>
   <script src="assets/js/tours.js"></script>
   <script src="assets/js/gallery.js"></script>
   <script src="assets/js/forms.js"></script>
-</body>
+</main></body>
 </html>

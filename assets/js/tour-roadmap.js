@@ -537,16 +537,17 @@
     const { fullPathPoints, arrows } = buildRouteWithArrows(waypoints, { returnToAirport: returnsToAirport });
     const polylinePoints = fullPathPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 
+    const rT = (path, fallback) => (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t(path, fallback) : fallback;
     const totalDays = tour.days ? tour.days.length : waypoints.length;
     const tourSubtitle = tour.shortDescription || `Discover the heart and soul of Sri Lanka on this unforgettable ${totalDays}-day cultural and scenic journey.`;
 
     // Render 2-column layout matching reference image
     containerEl.innerHTML = `
-      <section class="tour-route-feature-card" id="tour-roadmap-section" aria-label="Tour Route Map">
+      <section class="tour-route-feature-card" id="tour-roadmap-section" aria-label="${escapeHtml(rT('roadmapUI.mapAriaLabel', 'Tour Route Map'))}">
         <!-- Left Column: Tour Introduction & Heading -->
         <div class="tour-route-lead-col">
-          <div class="tour-route-eyebrow">Here is your</div>
-          <h2 class="tour-route-main-title">${escapeHtml(tour.title)} Route</h2>
+          <div class="tour-route-eyebrow">${escapeHtml(rT('roadmapUI.hereIsYour', 'Here is your'))}</div>
+          <h2 class="tour-route-main-title">${escapeHtml(tour.title)} ${escapeHtml(rT('roadmapUI.routeSuffix', 'Route'))}</h2>
           <p class="tour-route-lead-desc">${escapeHtml(tourSubtitle)}</p>
 
           <div class="tour-route-meta-strip">
@@ -555,14 +556,14 @@
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
-              <span>${tour.duration || `${totalDays} Days`}</span>
+              <span>${escapeHtml(tour.duration || `${totalDays} ${rT('roadmapUI.daysShort', 'Days')}`)}</span>
             </div>
             <div class="route-pill-badge">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#C6A36A" stroke-width="2.2" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <span>${waypoints.length} Key Stops Included</span>
+              <span>${waypoints.length} ${escapeHtml(rT('roadmapUI.keyStopsIncluded', 'Key Stops Included'))}</span>
             </div>
           </div>
         </div>
@@ -613,9 +614,11 @@
               <!-- Gold Destination Pins & Labels (No Photo Popup) -->
               ${waypoints.map((wp, idx) => {
                 const lines = wp.label.split('\n');
+                const dayWord = rT('roadmapUI.dayShort', 'Day');
+                const daysWord = rT('roadmapUI.daysShort', 'Days');
                 const daysLabel = wp.days.length === 1 
-                  ? `Day ${String(wp.days[0]).padStart(2, '0')}` 
-                  : `Days ${wp.days.map(n => String(n).padStart(2, '0')).join(', ')}`;
+                  ? `${dayWord} ${String(wp.days[0]).padStart(2, '0')}` 
+                  : `${daysWord} ${wp.days.map(n => String(n).padStart(2, '0')).join(', ')}`;
                 const firstDay = wp.days[0];
                 return `
                   <g class="map-route-marker" 
