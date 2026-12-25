@@ -27,7 +27,7 @@
       id: "negombo",
       x: 60, y: 545, 
       label: "Negombo", 
-      anchor: "end", lx: 49, ly: 548,
+      anchor: "end", lx: 49, ly: 542,
       region: "Western Province"
     },
     colombo: { 
@@ -53,9 +53,9 @@
     },
     habarana: { 
       id: "habarana",
-      x: 235, y: 380, 
+      x: 242, y: 372, 
       label: "Habarana", 
-      anchor: "start", lx: 246, ly: 384,
+      anchor: "start", lx: 253, ly: 374,
       region: "North Central"
     },
     minneriya: { 
@@ -67,9 +67,9 @@
     },
     sigiriya: { 
       id: "sigiriya",
-      x: 235, y: 395, 
+      x: 235, y: 396, 
       label: "Sigiriya", 
-      anchor: "start", lx: 246, ly: 399,
+      anchor: "start", lx: 246, ly: 403,
       region: "Central Province"
     },
     pidurangala: { 
@@ -146,7 +146,7 @@
       id: "nuwaraeliya",
       x: 240, y: 605, 
       label: "Nuwara Eliya", 
-      anchor: "start", lx: 252, ly: 608,
+      anchor: "start", lx: 252, ly: 602,
       region: "Highlands"
     },
     nanuoya: { 
@@ -165,9 +165,9 @@
     },
     ella: { 
       id: "ella",
-      x: 290, y: 620, 
+      x: 290, y: 625, 
       label: "Ella", 
-      anchor: "start", lx: 302, ly: 624,
+      anchor: "start", lx: 302, ly: 632,
       region: "Uva Province"
     },
     koslanda: { 
@@ -304,7 +304,15 @@
     'mirissa-galle': [{ x: 170, y: 762 }],
     'galle-airport': [{ x: 120, y: 725 }, { x: 95, y: 685 }, { x: 75, y: 645 }, { x: 68, y: 585 }],
     'mirissa-airport': [{ x: 170, y: 762 }, { x: 145, y: 748 }, { x: 120, y: 725 }, { x: 95, y: 685 }, { x: 75, y: 645 }, { x: 68, y: 585 }],
-    'negombo-airport': [{ x: 62, y: 555 }]
+    'negombo-airport': [{ x: 62, y: 555 }],
+    'negombo-pinnawala': [{ x: 95, y: 538 }, { x: 125, y: 533 }],
+    'pinnawala-matale': [{ x: 178, y: 515 }, { x: 198, y: 505 }],
+    'matale-dambulla': [{ x: 215, y: 455 }],
+    'dambulla-sigiriya': [{ x: 225, y: 404 }],
+    'sigiriya-habarana': [{ x: 238, y: 384 }],
+    'habarana-kandy': [{ x: 226, y: 432 }, { x: 216, y: 488 }],
+    'galle-maduriver': [{ x: 122, y: 726 }],
+    'maduriver-colombo': [{ x: 85, y: 650 }]
   };
 
   // Matcher rules to detect destinations from itinerary text
@@ -369,6 +377,20 @@
   }
 
   function buildTourWaypoints(tour) {
+    if (Array.isArray(tour.roadmapStops) && tour.roadmapStops.length > 0) {
+      return tour.roadmapStops.map((stop, idx) => {
+        const info = MAP_COORDS[stop.key] || { x: 210, y: 535, label: stop.key, anchor: 'start', lx: 221, ly: 539, region: 'Sri Lanka' };
+        return {
+          order: idx + 1,
+          key: stop.key,
+          ...info,
+          label: stop.label || info.label,
+          days: Array.isArray(stop.days) ? stop.days : [1],
+          type: idx === 0 ? 'start' : (idx === tour.roadmapStops.length - 1 ? 'finish' : 'stop')
+        };
+      });
+    }
+
     const days = tour.days || [];
     let currentKey = 'airport';
     const waypoints = [];

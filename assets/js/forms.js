@@ -20,6 +20,18 @@ function initContactForm() {
 
   prefillFromQueryParams(form);
 
+  const interestSelect = form.querySelector('#form-interest');
+  const accFieldsWrap = document.getElementById('contact-acc-fields');
+  const syncAccVisibility = () => {
+    if (!accFieldsWrap || !interestSelect) return;
+    const isAcc = interestSelect.value === 'accessible-assisted-sri-lanka';
+    accFieldsWrap.hidden = !isAcc;
+  };
+  if (interestSelect && accFieldsWrap) {
+    interestSelect.addEventListener('change', syncAccVisibility);
+    syncAccVisibility();
+  }
+
   form.addEventListener('submit', handleFormSubmit);
 
   // Clear error states on input
@@ -96,6 +108,9 @@ function handleFormSubmit(e) {
   const travellersInput = form.querySelector('#form-travellers');
   const datesInput = form.querySelector('#form-dates');
   const interestSelect = form.querySelector('#form-interest');
+  const mobilityInput = form.querySelector('#form-mobility');
+  const equipmentInput = form.querySelector('#form-equipment');
+  const assistanceSelect = form.querySelector('#form-assistance');
   const messageInput = form.querySelector('#form-message');
 
   // Name check
@@ -132,8 +147,16 @@ function handleFormSubmit(e) {
     travellers: travellersInput ? travellersInput.value : '2 Adults',
     dates: datesInput ? datesInput.value.trim() : 'Flexible',
     interest: interestSelect ? interestSelect.options[interestSelect.selectedIndex].text : 'General Inquiry',
+    mobility: (mobilityInput && interestSelect && interestSelect.value === 'accessible-assisted-sri-lanka') ? mobilityInput.value.trim() : '',
+    equipment: (equipmentInput && interestSelect && interestSelect.value === 'accessible-assisted-sri-lanka') ? equipmentInput.value.trim() : '',
+    assistance: (assistanceSelect && interestSelect && interestSelect.value === 'accessible-assisted-sri-lanka') ? assistanceSelect.value : '',
     message: messageInput.value.trim()
   };
+
+  const accNoteBlock = (payload.mobility || payload.equipment || payload.assistance) ? `
+*Mobility Requirements:* ${payload.mobility || 'To be discussed'}
+*Mobility Equipment:* ${payload.equipment || 'Not specified'}
+*Personal Assistance:* ${payload.assistance || 'To be discussed'}` : '';
 
   const formattedMessage = 
 `*NEW TRIP ENQUIRY — SL MANGO EXOTIC TOURS*
@@ -143,7 +166,7 @@ function handleFormSubmit(e) {
 *Phone / WhatsApp:* ${payload.phone || 'Not provided'}
 *Number of Travellers:* ${payload.travellers}
 *Proposed Dates:* ${payload.dates}
-*Interested Package / Service:* ${payload.interest}
+*Interested Package / Service:* ${payload.interest}${accNoteBlock}
 
 *Message:*
 ${payload.message}

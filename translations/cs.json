@@ -18,7 +18,7 @@
     },
     "tours": {
       "title": "Nabídka zájezdů — Na míru připravené cesty po Srí Lance | SL Mango Exotic Tours",
-      "description": "Prozkoumejte naše exkluzivní soukromé itineráře po Srí Lance včetně okruhů Zlatá perla Srí Lanky (14 dní), Stříbrný ostrovní objevitel (10 dní), Dědictví Serendibu a únik do vysočiny (7 dní) a Cejlonská romance — Svatební cesta (7 dní / 6 nocí).",
+      "description": "Prozkoumejte naše exkluzivní soukromé itineráře po Srí Lance včetně okruhů Zlatá perla Srí Lanky (14 dní), Stříbrný ostrovní objevitel (10 dní), Dědictví Serendibu a únik do vysočiny (7 dní), Cejlonská romance — Svatební cesta (7 dní / 6 nocí) a Přístupná a asistovaná Srí Lanka (12 dní / 11 nocí).",
       "ogTitle": "Na míru připravené zájezdy na Srí Lanku — SL Mango Exotic Tours",
       "ogDescription": "Objevte promyšleně naplánované soukromé itineráře po Srí Lance s osobním řidičem-průvodcem."
     },
@@ -63,6 +63,10 @@
       "description": "Obchodní podmínky pro rezervaci soukromých zájezdů, služeb řidičů a koordinaci cest se společností SL Mango Exotic Tours na Srí Lance.",
       "ogTitle": "Obchodní podmínky | SL Mango Exotic Tours",
       "ogDescription": "Obchodní podmínky pro rezervaci soukromých zájezdů a dopravních služeb SL Mango Exotic Tours."
+    },
+    "experiences": {
+      "title": "Zážitky na Srí Lance — Za hranicí všednosti | SL Mango Exotic Tours",
+      "description": "Objevte všech 16 vybraných zážitků na Srí Lance: od venkovského života v Hiriwadunně přes odpovědná safari za slony až po lekce vaření, vodopády a památky UNESCO."
     }
   },
   "html": {
@@ -363,7 +367,7 @@
     "attr_295_our_tour_packages": "Naše balíčky zájezdů",
     "tours_296_curated_private_journeys_tailore": "Soukromé cesty sestavené přesně podle Vašeho rytmu, včetně naší vlajkové 14denní výpravy Zlatá perla. Každý balíček obsahuje podrobný denní itinerář, ověřená místa, osobního řidiče-průvodce a transparentní přehled služeb.",
     "attr_297_filter_tours_by_category": "Filtrovat zájezdy podle kategorie",
-    "tours_298_all_packages_4": "Všechny balíčky (4)",
+    "tours_298_all_packages_4": "Všechny balíčky (5)",
     "tours_299_honeymoon_special_7d": "Svatební cesta (7 dní)",
     "tours_300_gold_package_14d": "Zlatý balíček (14 dní)",
     "tours_301_silver_package_10d": "Stříbrný balíček (10 dní)",
@@ -578,7 +582,7 @@
     "contact_510_share_your_travel_ideas_preferre": "Podělte se s naším místním týmem o své cestovní nápady, preferovaný termín či požadavky na dopravu. Připravíme Vám kompletní návrh trasy na míru s rychlou a upřímnou komunikací.",
     "contact_511_direct_communication": "Přímá komunikace",
     "contact_512_we_are_ready_to_help": "Jsme připraveni Vám pomoci",
-    "contact_513_whether_you_have_already_chosen_": "Ať už jste si vybrali některý z našich čtyř exkluzivních zájezdů, nebo si přejete zcela individuální itinerář od základů, naši ředitelé zájezdů jsou Vám k dispozici sedm dní v týdnu.",
+    "contact_513_whether_you_have_already_chosen_": "Ať už jste si vybrali některý z našich pěti exkluzivních zájezdů, nebo si přejete zcela individuální itinerář od základů, naši ředitelé zájezdů jsou Vám k dispozici sedm dní v týdnu.",
     "contact_514_whatsapp_telephone": "WhatsApp a telefon",
     "contact_515_94_77_982_4310_instant_whatsapp": "+94 77 982 4310 (okamžitý WhatsApp)",
     "contact_516_direct_operator_chat_quick_respo": "Přímý chat s operátorem • Rychlé odpovědi",
@@ -651,7 +655,58 @@
     "404_583_a_road_less_travelled": "Méně prošlapaná cesta",
     "404_584_the_page_you_are_looking_for_mig": "Stránka, kterou hledáte, mohla být přesunuta nebo neexistuje. Dovolte nám nasměrovat Vás zpět na hlavní trasu napříč nevšední Srí Lankou.",
     "404_585_return_to_home": "Zpět na domovskou stránku",
-    "404_586_browse_our_tours": "Prohlédnout naše zájezdy"
+    "404_586_browse_our_tours": "Prohlédnout naše zájezdy",
+    "exp_showcase_title_prefix": "Srí Lanka,",
+    "exp_showcase_title_accent": "Za hranicí všednosti.",
+    "exp_showcase_lead": "Objevte výjimečné zážitky, autentické tradice a nezapomenutelné okamžiky po celém našem ostrově.",
+    "exp_cat_culture_people": "KULTURA A LIDÉ",
+    "exp_desc_village_short": "Zažijte autentický vesnický život, vřelou pohostinnost a bohaté tradice ostrova.",
+    "exp_cat_wildlife_nature": "DIVOKÁ PŘÍRODA",
+    "exp_title_wildlife_adventures": "Dobrodružství v divočině",
+    "exp_desc_wildlife_short": "Objevte pozoruhodnou přírodu ostrova prostřednictvím odpovědného safari.",
+    "exp_cat_food_culture": "GASTRONOMIE A KULTURA",
+    "exp_title_authentic_food": "Autentická kuchyně a kultura",
+    "exp_desc_food_short": "Poznejte Srí Lanku skrze její chutě, kulinářské tradice a místní dědictví.",
+    "exp_cat_nature_mountain": "PŘÍRODA A HORY",
+    "exp_title_nature_mountain": "Příroda a horské scenérie",
+    "exp_desc_nature_short": "Prozkoumejte úchvatné vodopády, čajové plantáže a malebné horské stezky.",
+    "exp_stat_1_num": "16+",
+    "exp_stat_1_label": "Jedinečných zážitků",
+    "exp_stat_2_title": "Po celé Srí Lance",
+    "exp_stat_2_label": "Zážitky po celém ostrově",
+    "exp_stat_3_title": "Autentické a místní",
+    "exp_stat_3_label": "Pravé srílanské zážitky",
+    "exp_cta_explore_all": "Prozkoumat všechny zážitky",
+    "sj_eyebrow": "SIGNATURNÍ CESTY",
+    "sj_heading": "Pečlivě Vybrané Zájezdy na Srí Lance",
+    "sj_subtitle": "Vybrané vícedenní cesty za kulturou, přírodou a pobřežní krásou ostrova.",
+    "sj_prev_label": "Předchozí balíček",
+    "sj_next_label": "Další balíček",
+    "fleet_showcase_subtitle": "Správné vozidlo pro každou cestu po Srí Lance. Pohodlné, bezpečné a řízené zkušenými profesionály.",
+    "fleet_cta_explore_our_fleet": "Prozkoumat náš vozový park",
+    "ceo_guiding_since_2003": "Průvodcem po Srí Lance od roku 2003",
+    "ceo_cred_1_desc": "Oficiální profesní osvědčení.",
+    "ceo_cred_2_desc": "Autentická znalost ostrova.",
+    "ceo_cred_3_desc": "Pečlivě naplánované itineráře.",
+    "ceo_cred_4_desc": "Osobní péče po celou dobu cesty.",
+    "index_282b_accessible_assisted_sri_lanka_12d": "Přístupná a asistovaná Srí Lanka (12 dní)",
+    "tours_302b_accessible_assisted_12d": "Přístupná a asistovaná (12 dní)",
+    "attr_297b_search_tours_placeholder": "Vyhledat zájezdy podle destinace, stylu cestování nebo klíčového slova (např. přístupná, doprovod, Kandy)...",
+    "attr_297c_search_tour_packages": "Vyhledat balíčky zájezdů",
+    "attr_297d_clear_tour_search": "Vymazat vyhledávání zájezdů",
+    "contact_547b_accessible_assisted_sri_lanka_12d": "Přístupná a asistovaná Srí Lanka (12 dní / 11 nocí — Asistované cestování)",
+    "contact_552b_acc_details_title": "Podrobnosti o mobilitě, vybavení a osobní asistenci",
+    "contact_552c_mobility_req": "Požadavky na mobilitu či přístupnost",
+    "attr_552d_mobility_placeholder": "např. pokoj v přízemí bez schodů, omezená výdrž při chůzi",
+    "contact_552e_equipment_req": "Invalidní vozík nebo kompenzační pomůcky (pokud jsou relevantní)",
+    "attr_552f_equipment_placeholder": "např. skládací mechanický vozík + rozměry, chodítko",
+    "contact_552g_assistance_req": "Požadavky na osobní asistenci",
+    "contact_552h_assistance_full": "Vyhrazený osobní cestovní doprovod (neklinická cestovní asistence)",
+    "contact_552i_assistance_selected": "Asistence pro vybrané dny prohlídek a transferů",
+    "contact_552j_assistance_discuss": "Projednat individuální možnosti asistence před potvrzením",
+    "wonders_whole_island": "Celý ostrov",
+    "attr_illustrated_open": "Otevřít zvětšenou ilustrovanou mapu Srí Lanky",
+    "attr_illustrated_map_alt": "Barevná ilustrovaná turistická mapa Srí Lanky se stúpami, Sigiriyí, Kandy, mostem Nine Arch Bridge, vodopády, přírodou, pevností Galle a plážemi"
   },
   "dynamic": {
     "langSwitcher": {
@@ -675,8 +730,9 @@
       "silverBadgeLabel": "STŘÍBRNÝ BALÍČEK · OBJEVITEL OSTROVA",
       "heritageBadgeLabel": "DĚDICTVÍ A PŘÍRODA",
       "honeymoonBadgeLabel": "SVATEBNÍ CESTA",
-      "noToursFound": "Této kategorii neodpovídají žádné balíčky zájezdů.",
-      "privateTourSuffix": "Soukromý zájezd na míru"
+      "noToursFound": "Vašemu vyhledávání ani filtru kategorií neodpovídají žádné balíčky zájezdů.",
+      "privateTourSuffix": "Soukromý zájezd na míru",
+      "accessibleBadgeLabel": "PŘÍSTUPNÁ A ASISTOVANÁ"
     },
     "tourDetail": {
       "goldCollectionBadge": "Zlatý balíček • Velké objevování",
@@ -825,7 +881,30 @@
       "formRequestsPlaceholder": "Napište nám svá konkrétní přání: např. rezervace letu horkovzdušným balónem, stravovací omezení, dny navíc u moře, typy pokojů nebo návštěva místní školy...",
       "submitTourEnquiryBtn": "Odeslat poptávku zájezdu",
       "chatWhatsappDirectBtn": "Napsat přímo na WhatsApp",
-      "guaranteeStrip": "Přímý srílanský touroperátor • Plně přizpůsobitelné itineráře • Transparentní nabídky • Žádné skryté rezervační poplatky"
+      "guaranteeStrip": "Přímý srílanský touroperátor • Plně přizpůsobitelné itineráře • Transparentní nabídky • Žádné skryté rezervační poplatky",
+      "companionEyebrow": "Vyhrazená osobní cestovní asistence",
+      "companionDisclaimerTitle": "Důležité upřesnění rozsahu služby",
+      "accessibilityEyebrow": "Otevřené a poctivé plánování přístupnosti",
+      "transportTag": "Soukromé vozidlo a prostor pro pomůcky",
+      "transportDefaultTitle": "Plánování dopravy a kompenzačních pomůcek",
+      "faqEyebrow": "Užitečné odpovědi před zasláním poptávky",
+      "faqSectionTitle": "Často kladené otázky",
+      "sidebarCustomMeals": "Stravovací plán potvrzený v závěrečné nabídce",
+      "sidebarHotel3StarPlus": "3hvězdičkové standardní+ hotely (možnost 4* a 5*)",
+      "sidebarCompanionOption": "Možnost vyhrazeného osobního cestovního doprovodu",
+      "catCoast": "Pobřeží a vodní cesty",
+      "accessibleEnquiryTag": "Konzultace asistovaného cestování a posouzení potřeb",
+      "selectedTourPackageLabel": "Vybraný balíček zájezdu",
+      "accNeedsFieldsetTitle": "Podrobnosti o mobilitě, vybavení a osobní asistenci",
+      "formMobility": "Požadavky na mobilitu či přístupnost",
+      "formMobilityPlaceholder": "např. preference pokoje v přízemí bez schodů, omezená výdrž při chůzi, pomoc do schodů",
+      "formEquipment": "Invalidní vozík nebo kompenzační pomůcky (pokud jsou relevantní)",
+      "formEquipmentPlaceholder": "např. skládací mechanický vozík + rozměry po složení, chodítko, žádné",
+      "formAssistance": "Požadavky na osobní asistenci",
+      "assistanceFull": "Vyhrazený osobní cestovní doprovod (neklinická cestovní asistence)",
+      "assistanceSelected": "Asistence pro vybrané dny prohlídek a transferů",
+      "assistanceFamily": "Rodinná asistence (pouze koordinace hotelu a vozidla)",
+      "assistanceDiscuss": "Projednat individuální možnosti asistence před potvrzením"
     },
     "gallery3d": {
       "regionAria": "Plovoucí 3D galerie destinací Srí Lanky",
@@ -852,7 +931,12 @@
     },
     "wondersUI": {
       "noAttractions": "V této kategorii nebyly nalezeny žádné památky.",
-      "selectTemplate": "Vybrat {name}, {category}"
+      "selectTemplate": "Vybrat {name}, {category}",
+      "wholeIsland": "Celý ostrov",
+      "exploreTours": "Prozkoumat zájezdy",
+      "close": "Zavřít",
+      "viewIn3d": "Zobrazit ve 3D",
+      "creatorCredit": "Autor 3D modelu:"
     },
     "forms": {
       "errorName": "Uveďte prosím své celé jméno.",
@@ -875,7 +959,11 @@
       "mapAriaLabel": "Mapa trasy zájezdu",
       "dayShort": "den",
       "daysShort": "dní"
-    }
+    },
+    "sj_view_journey": "Zobrazit cestu",
+    "sj_explore_route": "PROZKOUMEJTE TRASU",
+    "sj_more_destinations": "+ {count} další destinace",
+    "sj_select_tour": "Zobrazit náhled"
   },
   "roadmapStops": {
     "airport": {
@@ -5034,6 +5122,897 @@
           "travelNotes": "Mirissa na mezinárodní letiště Bandaranaike (CMB): cca 175 km (2,5 hodiny hladce po Jižní dálnici a Letištní dálnici).",
           "optionalActivities": "Krátká zastávka v kavárně nebo butiku v Kolombu cestou, pokud odlétáte až pozdě večer.",
           "practicalNotes": "Standardní pokyny leteckých společností doporučují příjezd na mezinárodní letiště Bandaranaike 3 hodiny před mezinárodním odletem."
+        }
+      ]
+    },
+    "accessible-assisted-sri-lanka": {
+      "slug": "accessible-assisted-sri-lanka",
+      "title": "Přístupná a asistovaná Srí Lanka",
+      "subtitle": "12denní komfortní cesta po ostrově",
+      "collection": "Přístupné cestování",
+      "packageLevel": "3hvězdičkový standard a vyšší (možnost navýšení na 4* a 5*)",
+      "duration": "12 dní / 11 nocí",
+      "durationNights": "11 nocí",
+      "category": "Přístupné cestování · Rodinné dovolené · Soukromé zájezdy",
+      "badge": "Asistované cestování",
+      "seoTitle": "Přístupná a asistovaná Srí Lanka | 12 dní | SL Mango Exotic Tours",
+      "seoDescription": "Objevte Srí Lanku během 12denní soukromé asistované cesty s možností vyhrazeného osobního cestovního doprovodu, kulturními památkami, divokou přírodou, malebnou vysočinou a jižním pobřežím.",
+      "heroQuote": "Kultura • Divoká příroda • Čajová krajina • Malebné scenérie • Jižní pobřeží • Osobní cestovní asistence",
+      "destinationsSummary": "Negombo · Pinnawala · Matale · Dambulla · Sigiriya · Habarana · Kandy · Nuwara Eliya · Ella · Mirissa / Weligama · Galle · Balapitiya · Kolombo",
+      "activityBadges": [
+        "Asistované cestování",
+        "Osobní cestovní doprovod",
+        "Soukromé flexibilní tempo",
+        "Kultura a dědictví",
+        "Safari a pobřežní odpočinek"
+      ],
+      "pace": "Klidné, soukromé a flexibilní",
+      "suitableFor": "Rodiny, vícegenerační skupiny, senioři a hosté vyžadující dodatečnou podporu mobility či asistenci při cestování",
+      "shortDescription": "Poznejte Srí Lanku v pohodlí, s jistotou a individuální asistencí. Tato pečlivě naplánovaná 12denní cesta propojuje kulturní památky, malebnou krajinu, setkání s divokou přírodou a krásné pobřežní lokality, s možností zajištění vyhrazeného osobního cestovního doprovodu pro hosta, který potřebuje dodatečnou podporu.",
+      "overview": "Poznejte Srí Lanku v příjemném, promyšleně sestaveném tempu navrženém s ohledem na každého člena Vaší cestovatelské skupiny. Tato 12denní soukromá asistovaná cesta spojuje ikonické kulturní památky, šetrná setkání s divokou přírodou, výhledy na čajové plantáže a odpočinek na jižních plážích, přičemž praktické otázky mobility zohledňuje už od úplně prvního rozhovoru. Rodiny i doprovázející osoby si tak mohou společné poznávání vychutnat s důvěrou a klidem — s oporou předem ověřených tras, plánovaných přestávek na odpočinek a možností vyhrazeného osobního cestovního doprovodu věnovaného hostovi, který potřebuje zvýšenou podporu.",
+      "highlights": [
+        "Sloní sirotčinec Pinnawala z vyhrazených vyhlídkových prostor pro návštěvníky a návštěva zahrady koření v Matale",
+        "Jeskynní chrám Dambulla s plánováním prohlídky v úrovni terénu a exteriérové výhledy na skalní pevnost Sigiriya bez výstupu",
+        "Safari za divokou přírodou v oblasti Habarany (Minneriya, Kaudulla nebo Hurulu Eco Park) přizpůsobené pohybu zvěře a podmínkám",
+        "Kulturní program v Kandy zahrnující chrám Sri Dalada Maligawa, dřevořezbářské dílny, muzeum drahokamů a tradiční taneční představení",
+        "Návštěva továrny na cejlonský čaj cestou malebnou čajovou krajinou do Nuwara Eliya a k jezeru Gregory",
+        "Vyhlídky v Elle včetně vodopádu Ravana a Devítiobloukového mostu prostřednictvím bezpečných a schůdných přístupových variant",
+        "Pozorování velryb v Mirisse, historická pevnost Galle a lodní safari na řece Madu v Balapitiya s výhradou bezpečného nalodění",
+        "Možnost služby vyhrazeného osobního cestovního doprovodu pro individuální neklinickou cestovní asistenci"
+      ],
+      "routeOverview": "Negombo → Pinnawala → Matale → Dambulla → Sigiriya → Habarana → Kandy → Nuwara Eliya → Ella → Mirissa / Weligama → Galle → Balapitiya → Kolombo",
+      "roadmapStops": [
+        {
+          "key": "airport",
+          "label": "Mezinárodní letiště\nColombo Bandaranaike"
+        },
+        {
+          "key": "negombo",
+          "label": "Negombo"
+        },
+        {
+          "key": "pinnawala",
+          "label": "Pinnawala"
+        },
+        {
+          "key": "matale",
+          "label": "Matale"
+        },
+        {
+          "key": "dambulla",
+          "label": "Dambulla"
+        },
+        {
+          "key": "sigiriya",
+          "label": "Sigiriya (exteriér)"
+        },
+        {
+          "key": "habarana",
+          "label": "Safari Habarana"
+        },
+        {
+          "key": "kandy",
+          "label": "Kandy"
+        },
+        {
+          "key": "nuwaraeliya",
+          "label": "Nuwara Eliya"
+        },
+        {
+          "key": "ella",
+          "label": "Ella"
+        },
+        {
+          "key": "mirissa",
+          "label": "Mirissa / Weligama"
+        },
+        {
+          "key": "galle",
+          "label": "Galle"
+        },
+        {
+          "key": "maduriver",
+          "label": "Balapitiya"
+        },
+        {
+          "key": "colombo",
+          "label": "Kolombo"
+        }
+      ],
+      "personalCompanion": {
+        "eyebrow": "Vyhrazený osobní cestovní doprovod",
+        "title": "Vaše cesta s osobní péčí na každém kroku",
+        "imageAlt": "Vyhrazený osobní cestovní doprovod SL Mango Exotic Tours kráčející po boku rodiny a hosta s vycházkovou holí v historické pevnosti Galle",
+        "imageCaption": "Promyšlený individuální cestovní doprovod, aby si každý člen rodiny mohl užít Srí Lanku společně.",
+        "paragraphs": [
+          "V SL Mango Exotic Tours chápeme, že cestování s členem rodiny, který má specifické potřeby v oblasti mobility či asistence, vyžaduje mimořádnou péči a pečlivé plánování.",
+          "Proto tento balíček nabízí možnost zajištění vyhrazeného osobního cestovního doprovodu přímo pro hosta, který potřebuje dodatečnou asistenci.",
+          "Zatímco si zbytek rodiny vychutnává prohlídky a zážitky, může vyhrazený doprovod poskytovat hostovi individuální cestovní asistenci a podporu v průběhu celého dohodnutého itineráře.",
+          "Naším cílem je učinit cestu pohodlnější, inkluzivnější a příjemnější pro každého."
+        ],
+        "points": [
+          "Vyhrazený osobní cestovní doprovod pro hosta vyžadujícího asistenci.",
+          "Individuální pozornost během dohodnutých prohlídek a aktivit.",
+          "Pomoc při běžných cestovních přesunech a každodenní koordinaci.",
+          "Podpora během transferů a plánovaných zážitků podle vhodnosti podmínek.",
+          "Hladká součinnost s rodinou i realizačním týmem zájezdu.",
+          "Komfortnější a inkluzivnější rodinný cestovatelský zážitek."
+        ],
+        "disclaimerTitle": "Důležité upřesnění rozsahu služby",
+        "disclaimerText": "Nezaměňujte prosím tuto službu za zdravotní péči: náš osobní cestovní doprovod poskytuje výhradně obecnou cestovní asistenci a doprovod, NIKOLI ošetřovatelskou, lékařskou, fyzioterapeutickou či klinickou péči, a není zdravotní sestrou, lékařem, fyzioterapeutem ani jiným zdravotnickým pracovníkem. Odborné ošetřovatelství, podávání léků, lékařský dohled ani klinická péče nejsou součástí služby a v případě potřeby je nutné zajistit je samostatně prostřednictvím kvalifikovaných zdravotnických odborníků. Konečný rozsah asistence, pracovní doba, ubytování a stravování pro doprovod, konkrétní povinnosti i veškeré případné dodatečné náklady musí být potvrzeny na základě individuálního posouzení potřeb hosta ještě před rezervací."
+      },
+      "accessibilityNotes": {
+        "eyebrow": "Otevřené a transparentní informace o přístupnosti",
+        "title": "Přístupnost a praktická cestovní doporučení",
+        "intro": "Jedná se o asistovaný cestovní itinerář v soukromém tempu, nikoli o záruku, že každá památka, vozidlo, hotel, loď či aktivita na Srí Lance jsou všude plně přístupné pro invalidní vozík. Níže uvádíme reálné podmínky na jednotlivých místech, podle kterých s Vámi trasu společně plánujeme:",
+        "items": [
+          {
+            "title": "Jeskynní chrám Dambulla",
+            "text": "K jeskynním svatyním vedou strmé kamenné schody. Kde je to dostupné, plánujeme prohlídku dolního areálu v úrovni terénu či bez schodů, a neslibujeme přístup s invalidním vozíkem do horních jeskyní."
+          },
+          {
+            "title": "Sigiriya",
+            "text": "Itinerář zahrnuje pouze exteriérové prohlížení a fotografování skalní pevnosti Sigiriya z vhodných rovných vyhlídek a okolních zahrad. Výstup na skálu není součástí programu."
+          },
+          {
+            "title": "Sri Dalada Maligawa",
+            "text": "Některé části Chrámu posvátného Buddhova zubu mají schody, vyvýšené prahy a bývají silně zaplněné. Vhodná trasa závisí na individuálních možnostech hosta a podmínkách v areálu v daný den."
+          },
+          {
+            "title": "Safari za divokou přírodou",
+            "text": "Standardní safari džípy 4x4 mají vysokou světlou výšku a nemusí být přístupné pro invalidní vozík. Bezpečný přesun do vozu, pomoc při nástupu, stabilita sezení a podpora asistenta musí být potvrzeny předem."
+          },
+          {
+            "title": "Devítiobloukový most",
+            "text": "Některé přístupové stezky do údolí a ke kolejím jsou nerovné či svažité. Podle mobility hosta vybíráme vhodnou, dobře schůdnou vyhlídku nebo alternativní fotostanku."
+          },
+          {
+            "title": "Vodopád Ravana",
+            "text": "Pozorování zajišťujeme z bezpečného místa u silnice nebo vyhrazené rovné vyhlídkové plochy, abychom se vyhnuli kluzkým kamenům a nerovným schodům."
+          },
+          {
+            "title": "Pozorování velryb",
+            "text": "Před potvrzením účasti ověřujeme nástupní schůdky na loď, zábradlí, sezení, dostupnost palubní toalety (kde je relevantní) a klidné mořské podmínky; pokud by nalodění nebylo vhodné, je připravena pobřežní alternativa."
+          },
+          {
+            "title": "Lodní safari na řece Madu",
+            "text": "Předem ověřujeme bezpečný přístup na molo, způsob nalodění a vhodné polstrované sezení."
+          },
+          {
+            "title": "Hotely",
+            "text": "Před potvrzením jakéhokoli ubytování ověřujeme bezbariérové vstupy bez schodů, výtahy, uspořádání koupelny, manipulační prostor či přístup do sprchy, šířku dveří a blízkost pokojů."
+          }
+        ],
+        "consultationNote": "Konkrétní možnosti přístupnosti s Vámi individuálně projednáme ještě před rezervací, abychom porozuměli mobilitě hosta, používaným pomůckám i požadavkům na osobní asistenci a připravili vhodné řešení."
+      },
+      "specialFeatures": [
+        {
+          "title": "Vyhrazený osobní doprovod",
+          "description": "Zajištění individuálního neklinického osobního cestovního doprovodu pro hosta vyžadujícího dodatečnou cestovní asistenci, který pomáhá při pohybu a denní koordinaci, zatímco si rodina společně užívá prohlídky."
+        },
+        {
+          "title": "Ověřená místa a hotely",
+          "description": "Vstupy bez schodů, výtahy, uspořádání koupelen, nástupní schůdky na lodě i vhodné sezení individuálně posuzujeme ještě před potvrzením hotelu či výletu."
+        },
+        {
+          "title": "Soukromé flexibilní tempo",
+          "description": "Klidná 12denní trasa s vícedenními pobyty na vysočině a u pobřeží, kratšími pohodlnými přejezdy a plánovanými přestávkami na odpočinek."
+        },
+        {
+          "title": "Transparentní plánování přístupu",
+          "description": "Jasná a otevřená konzultace před rezervací ohledně chrámových schodů, rovných exteriérových vyhlídek a terénních podmínek bez jakýchkoli nereálných slibů."
+        }
+      ],
+      "accommodationInfo": {
+        "title": "Standard ubytování a ověření před rezervací",
+        "description": "Minimálně 3hvězdičkový standard hotelů a vyšší napříč celou 11nocovou trasou, v závislosti na dostupnosti a konečném potvrzení. Na vyžádání je možné navýšení na 4hvězdičkové a 5hvězdičkové ubytování. Před individuálním posouzením neuvádíme nepotvrzené ani smyšlené názvy hotelů — u každého vybraného objektu před potvrzením ověřujeme vstup, dostupnost výtahu, uspořádání koupelny i blízkost pokojů.",
+        "staysLabel": "Plánované rozložení 11 nocí na trase",
+        "stays": [
+          {
+            "location": "Oblast Negombo / letiště",
+            "nights": "1 noc",
+            "experience": "Poklidná první noc v blízkosti letiště pro odpočinek po letu a přípravu pomůcek."
+          },
+          {
+            "location": "Oblast Dambulla / Habarana",
+            "nights": "2 noci",
+            "experience": "Základna v centrálním Kulturním trojúhelníku pro Pinnawalu, Matale, prohlídku Dambully v úrovni terénu, exteriérové výhledy na Sigiriyu a safari v Habaraně."
+          },
+          {
+            "location": "Kandy",
+            "nights": "2 noci",
+            "experience": "Královské horské město umožňující pohodlné tempo pro návštěvu Dalada Maligawa, muzea drahokamů a kulturního vystoupení."
+          },
+          {
+            "location": "Nuwara Eliya",
+            "nights": "2 noci",
+            "experience": "Elegantní horská základna poblíž jezera Gregory s dostatkem času na odpočinek ve svěžím horském vzduchu."
+          },
+          {
+            "location": "Ella",
+            "nights": "1 noc",
+            "experience": "Přenocování v malebném údolí poblíž vodopádu Ravana a schůdných vyhlídek na Devítiobloukový most."
+          },
+          {
+            "location": "Oblast Mirissa / Weligama",
+            "nights": "2 noci",
+            "experience": "Pobyt na jižním pobřeží pro klidnou relaxaci u oceánu a sezónní pozorování velryb."
+          },
+          {
+            "location": "Kolombo",
+            "nights": "1 noc",
+            "experience": "Pohodlné závěrečné přenocování před odletem z mezinárodního letiště Bandaranaike."
+          }
+        ],
+        "tiers": [
+          {
+            "tag": "Minimální standard",
+            "name": "3hvězdičkový standard a vyšší (zahrnuto v základní nabídce)",
+            "description": "Pečlivě vybrané hotely minimálně 3hvězdičkového standardu, v závislosti na dostupnosti, závěrečné písemné nabídce a individuálním potvrzení přístupnosti."
+          },
+          {
+            "tag": "Volitelné navýšení",
+            "name": "4hvězdičkové a 5hvězdičkové resorty (na vyžádání)",
+            "description": "Vyšší resortový komfort, pokoje v křídlech s výtahem a prostorná apartmá na vyžádání; jakákoli cenová úprava je před rezervací přehledně rozpisem vyčíslena."
+          }
+        ]
+      },
+      "transportInfo": {
+        "title": "Plánování dopravy a kompenzačních pomůcek",
+        "items": [
+          "Soukromé klimatizované turistické vozidlo určené výhradně pro Vaši skupinu dle dohodnutého itineráře.",
+          "Soukromé vyzvednutí na letišti při příletu 1. den a odletový transfer 12. den.",
+          "Výška nástupního schůdku, šířka vstupního otvoru, opora sedadel i kapacita zavazadlového prostoru pro invalidní vozík, chodítko či skládací skútr se před potvrzením posuzují individuálně podle přesných rozměrů pomůcek hosta.",
+          "Standardní soukromé sedany, SUV a dodávky s vysokou střechou nejsou z výroby vybaveny hydraulickou plošinou pro invalidní vozíky, pokud není po předchozí nabídce a dle místní dostupnosti sjednáno speciální řešení."
+        ]
+      },
+      "guideOptions": "Po celou dobu zájezdu Vás doprovází zkušený národní turistický průvodce (dle potvrzení v závěrečné nabídce), který úzce spolupracuje s Vaším řidičem a sjednaným osobním cestovním doprovodem, aby každý den probíhal klidně, flexibilně a v příjemném tempu.",
+      "inclusions": [
+        "Ubytování v hotelech minimálně 3hvězdičkového standardu a vyššího (možnost navýšení na 4* a 5* na vyžádání), dle dostupnosti a závěrečného potvrzení.",
+        "Soukromá turistická doprava dle dohodnutého itineráře s předem ověřenou vhodností vozidla a prostorem pro kompenzační pomůcky.",
+        "Soukromé letištní vyzvednutí při příletu a odletový transfer 12. den.",
+        "Služby národního turistického průvodce po celou dobu zájezdu dle potvrzení v závěrečné nabídce.",
+        "Vyhrazený osobní cestovní doprovod / obecná cestovní asistence pro hosta vyžadujícího podporu, dle sjednané pracovní doby a rozsahu.",
+        "Prohlídky a zážitky výslovně uvedené jako zahrnuté ve Vaší závěrečné písemné nabídce.",
+        "Pomoc s koordinací itineráře, ověřováním přístupnosti navštívených míst, flexibilním tempem a plánovanými přestávkami na odpočinek."
+      ],
+      "exclusions": [
+        "Mezinárodní letenky a letištní taxy.",
+        "Stravování a nápoje, které nejsou výslovně uvedeny jako zahrnuté v závěrečné nabídce.",
+        "Vstupenky do památek a vstupní poplatky, pokud nejsou výslovně uvedeny jako zahrnuté.",
+        "Vstupné do národních parků a pronájem safari džípu 4x4, pokud nejsou výslovně uvedeny jako zahrnuté.",
+        "Vstupenky na pozorování velryb v Mirisse, pokud nejsou výslovně uvedeny jako zahrnuté.",
+        "Poplatky za lodní safari na řece Madu, pokud nejsou výslovně uvedeny jako zahrnuté.",
+        "Vstupenky na kulturní taneční představení v Kandy, pokud nejsou výslovně uvedeny jako zahrnuté.",
+        "Osobní výdaje, praní prádla, nákupy a telefonní poplatky.",
+        "Spropitné pro řidiče, průvodce, osobní doprovod, hotelový personál a obsluhu při aktivitách.",
+        "Cestovní pojištění, léčebné výlohy, léky a pohotovostní lékařská péče.",
+        "Invalidní vozíky, specializované kompenzační pomůcky a jejich zapůjčení, pokud není písemně dohodnuto jinak.",
+        "Odborná ošetřovatelská, fyzioterapeutická, lékařská či klinická péče a zdravotní dohled.",
+        "Dodatečné náklady vyplývající ze speciálních úprav přístupnosti, prodloužené pracovní doby asistenta, počasí, stavu moře či uzavření parků.",
+        "Navýšení kategorie hotelu, prémiové kategorie pokojů a jakékoli služby, které nejsou výslovně uvedeny jako zahrnuté."
+      ],
+      "exclusionsNote": "Každá individuální písemná nabídka před rezervací přehledně a položkově uvede všechny potvrzené kategorie hotelů, stravovací plány, vstupné, lodní a safari lístky i sjednané podmínky osobního cestovního doprovodu.",
+      "importantTravelNotes": [
+        "Před potvrzením rezervace nám prosím sdělte podrobné informace o výdrži hosta při chůzi, rozměrech invalidního vozíku či chodítka, schopnosti přesunu do vozidla, požadavcích na koupelnu a potřebě asistence.",
+        "Vzhledem k tomu, že historické chrámy, vyhlídky v horské krajině, safari džípy a pobřežní lodě mají různorodý terén i konstrukci, není každé místo bez schodů; realistické možnosti přístupu vždy otevřeně potvrzujeme v každé fázi příprav.",
+        "Potvrzené hotely, přesný rozsah zahrnutých vstupenek, pracovní doba a podmínky noclehu asistenta i specifikace vozidla jsou transparentně uvedeny ve Vaší závěrečné nabídce.",
+        "Výlety jako safari za divokou přírodou v oblasti Habarany, pozorování velryb v Mirisse a lodní safari na řece Madu vždy závisí na pohybu zvířat, sezónním počasí, stavu moře či vodní hladiny a potvrzení bezpečného nalodění.",
+        "Denní harmonogram zůstává flexibilní a lze jej citlivě upravit podle potřeby odpočinku, počasí, přestávek či pohody hosta."
+      ],
+      "faqs": [
+        {
+          "question": "S čím přesně pomáhá vyhrazený osobní cestovní doprovod?",
+          "answer": "Osobní cestovní doprovod poskytuje praktickou neklinickou individuální asistenci při cestování pro hosta, který potřebuje dodatečnou podporu — například oporu při chůzi, tlačení invalidního vozíku tam, kde to terén dovoluje, pomoc při běžných přesunech, koordinaci transferů a příjemnou společnost v případě, že ostatní členové rodiny navštíví úseky se schody. Jedná se výhradně o obecnou cestovní asistenci a doprovod, NIKOLI o ošetřovatelskou, lékařskou, fyzioterapeutickou či klinickou péči ani podávání léků."
+        },
+        {
+          "question": "Jsou všechny památky, hotely a vozidla na této trase přístupné pro invalidní vozík?",
+          "answer": "Nikoli — naprostá otevřenost předem je základem našeho plánování tohoto zájezdu. Jde o asistovaný cestovní itinerář, nikoli o záruku bezbariérovosti bez schodů na úplně každém místě: historické památky jako horní jeskynní svatyně v Dambulle mají strmé schody (prohlídku proto plánujeme v úrovni terénu), Sigiriya se obdivuje výhradně z rovných exteriérových zahrad a nástupní výška u lodí či safari džípů 4x4 se liší. Před rezervací proto podle Vašich konkrétních potřeb mobility posoudíme vstup každého hotelu, výtah, uspořádání koupelny, nástup do vozidla i způsob nalodění na výlety."
+        },
+        {
+          "question": "Zahrnuje tento itinerář výstup na skalní pevnost Sigiriya?",
+          "answer": "Ne. Výstup na skalní pevnost Sigiriya není součástí tohoto itineráře. Místo toho si vychutnáte působivé exteriérové pohledy a pořídíte fotografie z rovných vyhlídek a okolních zahrad. Safari za divokou přírodou 3. den probíhá v oblasti Habarany (Minneriya, Kaudulla nebo Hurulu Eco Park) podle pohybu zvěře a podmínek v parcích."
+        },
+        {
+          "question": "Který národní park je využíván pro safari 3. den?",
+          "answer": "Vaše odpolední safari v oblasti Habarany směřuje do národního parku Minneriya, národního parku Kaudulla nebo do parku Hurulu Eco Park v závislosti na sezónním pohybu slonů, provozních podmínkách parků a potvrzení bezpečného nástupu i sezení ve vozidle pro hosta."
+        },
+        {
+          "question": "Co se stane, pokud stav moře neumožní pozorování velryb nebo bezpečné nalodění?",
+          "answer": "Pozorování velryb v Mirisse i lodní safari na řece Madu v Balapitiya vždy závisí na počasí, stavu vodní hladiny a předem ověřeném bezpečném nalodění (schůdky, zábradlí a sezení). Pokud by v daný den nalodění nebylo vhodné nebo bylo moře neklidné, náš tým pro Vaši rodinu bez jakýchkoli starostí zajistí klidnou pobřežní alternativu."
+        },
+        {
+          "question": "Můžeme hotely navýšit na 4hvězdičkové nebo 5hvězdičkové, případně si vyžádat individuální nabídku?",
+          "answer": "Ano. Zájezd je připraven s pečlivě vybranými hotely minimálně 3hvězdičkového standardu, přičemž navýšení na 4hvězdičkové a 5hvězdičkové resorty je možné na vyžádání. Jakmile nám sdělíte své požadavky na mobilitu, termín a preference, připravíme pro Vás transparentní písemnou nabídku s uvedením všech potvrzených hotelů, zahrnutých služeb i podmínek doprovodu."
+        }
+      ],
+      "communityGiving": {
+        "badge": "Smysluplný luxus",
+        "title": "Dobročinnost a podpora místních komunit",
+        "text": "V SL Mango Exotic Tours směřuje významná část výnosu z každé soukromé cesty přímo na podporu znevýhodněných srílanských rodin, venkovských školáků a místních komunitních programů pomoci.",
+        "points": [
+          "Podpora školních pomůcek a vzdělávacích potřeb pro děti na venkově",
+          "Zajištění základních potravinových balíčků a každodenní pomoci nízkopříjmovým rodinám",
+          "Příspěvky na místní zdravotní a komunitní asistenční iniciativy"
+        ]
+      },
+      "enquiryConfig": {
+        "heading": "Naplánujme společně Vaši pohodlnou cestu po Srí Lance",
+        "description": "Každý cestovatel má jiné potřeby. Kontaktujte náš tým a prodiskutujte preferovanou podobu cesty, požadavky na přístupnost i možnosti osobní asistence. Společně připravíme vhodný a komfortní cestovní plán."
+      },
+      "days": [
+        {
+          "day": 1,
+          "title": "Přílet na Srí Lanku — Negombo",
+          "subtitle": "Přílet na letiště, klidný transfer a uvítání s ověřením potřeb",
+          "destination": "Negombo",
+          "overnight": "Oblast Negombo / letiště",
+          "introduction": "Po příletu na mezinárodní letiště Bandaranaike se setkáte s vyhrazeným zástupcem SL Mango Exotic Tours a vychutnáte si poklidný soukromý transfer do nedaleké oblasti Negomba či blízkosti letiště. První den je záměrně bez spěchu a bez náročného programu — všichni tak mají dostatek času na odpočinek, vybalení, kontrolu kompenzačních pomůcek i pohodlí sezení ve voze a na potvrzení organizace osobní cestovní asistence.",
+          "activities": [
+            {
+              "title": "Přílet na letiště a osobní přivítání",
+              "description": "Vřelé přivítání před příletovou halou mezinárodního letiště Bandaranaike s klidnou manipulací se zavazadly a asistencí k Vašemu soukromému klimatizovanému vozidlu."
+            },
+            {
+              "title": "Krátký soukromý transfer do oblasti Negomba / letiště",
+              "description": "Minimální doba jízdy po letu, aby se cestující mohli rychle a pohodlně zabydlet v předem ověřeném hotelovém pokoji."
+            },
+            {
+              "title": "Ubytování v hotelu, odpočinek a kontrola vybavení",
+              "description": "Čas na odpočinek po cestě letadlem spojený s ověřením uložení pomůcek ve voze, preferovaného usazení a koordinace osobního cestovního doprovodu pro následující dny."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Klidný bazén pobřežního resortu a palmové zahrady v Negombu pro odpočinek první noc",
+              "caption": "Oblast Negombo / letiště — Poklidné ubytování první noc a regenerace po letu."
+            },
+            {
+              "alt": "Soukromé klimatizované vozidlo SL Mango Exotic Tours připravené na letištní transfer",
+              "caption": "Soukromý klimatizovaný transfer ověřený z hlediska sezení a prostoru pro pomůcky."
+            }
+          ],
+          "travelNotes": [
+            "Přenocování v oblasti Negomba / letiště v těsné blízkosti mezinárodního letiště Bandaranaike.",
+            "Na den příletu nejsou naplánovány žádné náročné výlety, aby si hosté mohli v klidu odpočinout."
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Pinnawala, zahrada koření v Matale a Dambulla",
+          "subtitle": "Pohodlný kulturní přesun do Kulturního trojúhelníku",
+          "destination": "Pinnawala · Matale · Dambulla",
+          "overnight": "Oblast Dambulla / Habarana",
+          "introduction": "Po klidné snídani se vydáte do vnitrozemí s předem naplánovanými zastávkami pro pohodlí během cesty. Ve sloním sirotčinci Pinnawala budete z vyhrazených vyhlídkových prostor pro návštěvníky pozorovat mírumilovné asijské slony, projdete se voňavou zahradou koření v Matale a následně se ubytujete ve svém poklidném hotelu v oblasti Dambulla / Habarana.",
+          "activities": [
+            {
+              "title": "Sloní sirotčinec Pinnawala",
+              "description": "Pozorování zachráněných stád slonů z vyhrazených prostor pro návštěvníky v příjemném tempu, podle přístupnosti areálu a aktuálního denního režimu."
+            },
+            {
+              "title": "Návštěva zahrady koření v Matale",
+              "description": "Voňavá procházka mezi skořicovníky, kardamomem, hřebíčkem a tropickými léčivými rostlinami v Matale, v závislosti na otevírací době a přístupnosti rovných cestiček."
+            },
+            {
+              "title": "Ubytování v oblasti Dambulla / Habarana a večerní odpočinek",
+              "description": "Příjezd do klidné oblasti Kulturního trojúhelníku s plánovanými zastávkami na odpočinek a volným večerem v hotelu."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Asijští sloni odpočívající ve stínu areálu sloního sirotčince Pinnawala",
+              "caption": "Sloní sirotčinec Pinnawala — Pozorování slonů z vyhrazených návštěvnických zón."
+            },
+            {
+              "alt": "Stinná cesta zahradou koření obklopená tropickými rostlinami v Matale",
+              "caption": "Zahrada koření v Matale — Poznávání voňavých cejlonských bylin a koření v klidném tempu."
+            }
+          ],
+          "travelNotes": [
+            "Během cesty do vnitrozemí jsou zařazeny plánované přestávky pro Vaše pohodlí.",
+            "Navštěvovaná místa jsou předem ověřena z hlediska možnosti prohlídky po rovině a míst k sezení."
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Dambulla, vyhlídka na Sigiriyu a safari za divokou přírodou",
+          "subtitle": "Památky v úrovni terénu, pohled na Lví skálu zvenčí a safari v Habaraně",
+          "destination": "Dambulla · Sigiriya · Habarana",
+          "overnight": "Oblast Dambulla / Habarana",
+          "introduction": "Poznejte srílanský Kulturní trojúhelník s promyšleným plánováním přístupnosti: prohlédněte si dolní prostory areálu jeskynního chrámu Dambulla v úrovni terénu či bez schodů (kde je to dostupné), obdivujte ikonickou skalní pevnost Sigiriya z malebných rovných exteriérových vyhlídek bez jakéhokoli výstupu a odpoledne si užijte safari za divokou přírodou v oblasti Habarany.",
+          "activities": [
+            {
+              "title": "Jeskynní chrám Dambulla (plán v úrovni terénu)",
+              "description": "Prohlídka přístupných dolních chrámových prostor a muzejní části. Vzhledem k tomu, že do horních jeskynních svatyní vedou strmé kamenné schody, není přístup s invalidním vozíkem do nitra jeskyní slibován."
+            },
+            {
+              "title": "Exteriérové výhledy na skalní pevnost Sigiriya",
+              "description": "Vychutnejte si jasné panoramatické výhledy a pořiďte rodinné fotografie Lví skály zapsané na seznamu UNESCO z rovných venkovních vyhlídek a zahradních alejí — bez výstupu na skálu."
+            },
+            {
+              "title": "Safari za divokou přírodou v oblasti Habarany",
+              "description": "Výprava do parku Minneriya, Kaudulla nebo Hurulu Eco Park — vybraného podle aktuálního pohybu slonů a podmínek v parku — s předem ověřeným vhodným nástupem a sezením ve vozidle."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Zlatá stúpa v úrovni terénu a vstup do chrámového komplexu v Dambulle",
+              "caption": "Areál jeskynního chrámu Dambulla — Prostory v úrovni terénu (do horních jeskyní vedou schody)."
+            },
+            {
+              "alt": "Exteriérový pohled na Lví skálu Sigiriya podél rovných malebných palácových zahrad",
+              "caption": "Skalní pevnost Sigiriya — Malebné vyhlídky zvenčí bez nutnosti výstupu."
+            },
+            {
+              "alt": "Divocí srílanští sloni shromáždění na travnaté pláni během safari v oblasti Habarany",
+              "caption": "Safari za divokou přírodou v oblasti Habarany — Minneriya, Kaudulla nebo Hurulu Eco Park."
+            }
+          ],
+          "travelNotes": [
+            "Standardní safari džípy 4x4 mají vyšší světlou výšku; bezpečný nástup, sezení i podpora doprovodu jsou domluveny předem před odjezdem.",
+            "Na Sigiriyu se nevystupuje; program zahrnuje výhradně rovné exteriérové vyhlídky."
+          ]
+        },
+        {
+          "day": 4,
+          "title": "Z Habarany do Kandy",
+          "subtitle": "Malebný přejezd centrální částí ostrova a tradiční řezbářské řemeslo",
+          "destination": "Kandy",
+          "overnight": "Kandy",
+          "introduction": "Rozlučte se s Kulturním trojúhelníkem a vydejte se klidným tempem směrem ke královskému horskému hlavnímu městu Kandy s pohodlnými zastávkami cestou. Navštivte vybrané tradiční dřevořezbářské dílny, kde můžete obdivovat mistry zpracovávající ebenové, palisandrové a mahagonové dřevo, a poté se ubytujte ve svém hotelu v Kandy k poklidnému večeru.",
+          "activities": [
+            {
+              "title": "Malebný soukromý transfer do Kandy",
+              "description": "Cesta na jih zeleným podhůřím s flexibilními přestávkami na odpočinek, kdykoli bude potřeba."
+            },
+            {
+              "title": "Tradiční dřevořezbářské dílny",
+              "description": "Pozorujte zkušené řemeslníky vyřezávající detailní tradiční motivy a masky, podle otevírací doby dílen a přístupnosti výstavních prostor."
+            },
+            {
+              "title": "Ubytování v hotelu v Kandy a klidný večer",
+              "description": "Pohodlné zabydlení ve Vašem hotelu v Kandy s dostatkem času na odpočinek."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Srílanský mistr řezbář vyřezávající tradiční dřevěné masky a umělecké předměty",
+              "caption": "Tradiční srílanská dřevořezbářská dílna cestou do Kandy."
+            },
+            {
+              "alt": "Poklidný odraz zlaté hodinky na hladině jezera Kandy obklopeného zelenými kopci",
+              "caption": "Poklidný příjezd do královského horského města Kandy."
+            }
+          ],
+          "travelNotes": [
+            "Přístupnost návštěvnických ploch v dílně je před příjezdem ověřena pro plynulý pohyb."
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Poznávání Kandy",
+          "subtitle": "Sri Dalada Maligawa, Muzeum drahokamů a kulturní taneční představení",
+          "destination": "Kandy",
+          "overnight": "Kandy",
+          "introduction": "Věnujte celý den kultuře v Kandy v příjemně nastaveném tempu. Navštivte chrám Sri Dalada Maligawa (Chrám posvátného Buddhova zubu) po předem zvolených dolních či schůdných trasách, poznejte cejlonské drahokamy v Muzeu drahokamů v Kandy a večer si vychutnejte pestré představení tradičních kandijských tanců.",
+          "activities": [
+            {
+              "title": "Sri Dalada Maligawa (Chrám posvátného Buddhova zubu)",
+              "description": "Prohlédněte si chrámový areál a okolní pamětihodnosti Kandy po pečlivě vybrané trase s ohledem na schody, prahy i místa s větším počtem návštěvníků."
+            },
+            {
+              "title": "Muzeum drahokamů v Kandy",
+              "description": "Seznamte se s proslulými srílanskými modrými safíry a tradicí těžby drahokamů v klimatizovaném výstavním prostoru."
+            },
+            {
+              "title": "Představení tradičních kandijských kulturních tanců",
+              "description": "Večerní zážitek klasického bubnování a tanečního dědictví se sezením a přístupem do sálu ověřenými předem."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Chrám posvátného Buddhova zubu Sri Dalada Maligawa u jezera Kandy",
+              "caption": "Sri Dalada Maligawa — Chrám posvátného Buddhova zubu, Kandy."
+            },
+            {
+              "alt": "Broušené modré cejlonské safíry vystavené v Muzeu drahokamů v Kandy",
+              "caption": "Muzeum drahokamů v Kandy — Poznávání historických cejlonských safírů a šperkařského řemesla."
+            },
+            {
+              "alt": "Tradiční srílanský kandijský tanečník ve stříbrné obřadní čelence Ves",
+              "caption": "Večerní představení tradičních kandijských kulturních tanců."
+            }
+          ],
+          "travelNotes": [
+            "Uvnitř chrámu Sri Dalada Maligawa je vyžadován slušný oděv zakrývající ramena a kolena; na posvátných nádvořích je nutné se zout.",
+            "Sezení v hledišti i vstupní trasy bez schodů jsou před tanečním představením předem ověřeny."
+          ]
+        },
+        {
+          "day": 6,
+          "title": "Z Kandy do Nuwara Eliya",
+          "subtitle": "Horská čajová krajina a tradiční továrna na cejlonský čaj",
+          "destination": "Nuwara Eliya",
+          "overnight": "Nuwara Eliya",
+          "introduction": "Vystoupejte plynule z Kandy do chladivé, mlhou opředené vysočiny Nuwara Eliya. Cestou se zastavte v klasické továrně na cejlonský čaj a zjistěte, jak se ručně sbírané lístky mění v ikonický nápoj Srí Lanky — s předem ověřenými přístupnými prostory pro návštěvníky a bezpečným pohybem uvnitř.",
+          "activities": [
+            {
+              "title": "Malebná jízda horskou vysočinou",
+              "description": "Cesta po horských silnicích lemovaných smaragdovými čajovými svahy a zelenými údolími se zastávkami na vyhlídky i odpočinek podle potřeby."
+            },
+            {
+              "title": "Návštěva továrny na cejlonský čaj",
+              "description": "Prohlídka fungující čajové továrny spojená s ochutnávkou čerstvě připraveného čistého cejlonského čaje, dle provozní doby a ověřené vnitřní přístupnosti."
+            },
+            {
+              "title": "Ubytování v hotelu v Nuwara Eliya",
+              "description": "Příjezd do Vašeho svěžího horského útočiště a odpočinek v příjemně chladném horském klimatu Nuwara Eliya."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Čerstvě natrhané zelené čajové lístky zavadající na lůžkách v továrně na cejlonský čaj",
+              "caption": "Továrna na cejlonský čaj — Tradiční zavadání a zpracování čaje během cesty."
+            },
+            {
+              "alt": "Smaragdové terasovité čajové plantáže pokrývající kopce kolem Nuwara Eliya",
+              "caption": "Malebné horské čajové plantáže stoupající směrem k Nuwara Eliya."
+            }
+          ],
+          "travelNotes": [
+            "Pro chladnější horské večery doporučujeme lehký svetr nebo bundu."
+          ]
+        },
+        {
+          "day": 7,
+          "title": "Prohlídka Nuwara Eliya",
+          "subtitle": "Jezero Gregory a poklidný odpočinek na vysočině",
+          "destination": "Nuwara Eliya",
+          "overnight": "Nuwara Eliya",
+          "introduction": "Sedmý den v Nuwara Eliya je záměrně odlehčený — dvě noci v chladivé vysočině poskytují prostor pro opravdový odpočinek v polovině cesty. Projděte se nebo projeďte po rovných promenádách u jezera Gregory, zastavte se na vybraných vyhlídkách podle počasí a dopřejte si dostatek volného času.",
+          "activities": [
+            {
+              "title": "Promenáda u jezera Gregory",
+              "description": "Nadechněte se svěžího horského vzduchu podél přístupných jezerních cestiček a stinných trávníků u jezera Gregory, v závislosti na stavu povrchu."
+            },
+            {
+              "title": "Vybrané vyhlídky na vysočině",
+              "description": "Volitelné krátké zastávky u upravených zahrad či koloniálních pamětihodností města plynule přizpůsobené aktuální energii cestujících."
+            },
+            {
+              "title": "Flexibilní odpočinek a horská pohoda",
+              "description": "Odpočiňte si v hotelu obklopeném klidnou horskou scenérií bez jakéhokoli odpoledního spěchu."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Klidná hladina a rovné břehy jezera Gregory v Nuwara Eliya",
+              "caption": "Jezero Gregory — Pohodová relaxace na rovinatém břehu v Nuwara Eliya."
+            },
+            {
+              "alt": "Tiché zelené horské údolí a lehké mlhy v Nuwara Eliya",
+              "caption": "Poklidná atmosféra vysočiny a scenérie čajové krajiny."
+            }
+          ],
+          "travelNotes": [
+            "Flexibilní časový plán se bez obtíží přizpůsobí horské mlze, slunečnému počasí i chuti odpočívat."
+          ]
+        },
+        {
+          "day": 8,
+          "title": "Z Nuwara Eliya do Elly",
+          "subtitle": "Bezpečná vyhlídka na vodopád Ravana a Devítiobloukový most",
+          "destination": "Ella",
+          "overnight": "Ella",
+          "introduction": "Vydejte se soukromým vozem z Nuwara Eliya zelenými horskými průsmyky do malebného údolí Ella. Zastavte se na bezpečné vyhlídkové plošině u silnice s pohledem na vodopád Ravana a navštivte ikonický Devítiobloukový most prostřednictvím nejvhodnější přístupné vyhlídky podle mobility a pohodlí hosta.",
+          "activities": [
+            {
+              "title": "Soukromá jízda malebnými horskými průsmyky",
+              "description": "Pohodlná cesta soukromým klimatizovaným vozidlem přímo z Nuwara Eliya do Elly bez nutnosti zdolávat strmé schody na železničních stanicích."
+            },
+            {
+              "title": "Bezpečná vyhlídka u silnice na vodopád Ravana",
+              "description": "Obdivujte a fotografujte vodopád Ravana z vyhrazeného bezpečného místa u silnice, aniž byste museli vstupovat na kluzké kameny či strmé stezky."
+            },
+            {
+              "title": "Přístupná vyhlídka na Devítiobloukový most",
+              "description": "Prohlédněte si slavný kamenný viadukt v Elle z nejschůdnější vyhlídkové terasy odpovídající mobilitě hosta (nebo si vychutnejte výhled z příjemné kavárny nad údolím)."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Vodopád Ravana padající u bezpečného silničního zábradlí poblíž Elly",
+              "caption": "Vodopád Ravana — Bezpečná vyhlídka u silnice při sjezdu k Elle."
+            },
+            {
+              "alt": "Historický Devítiobloukový most obklopený pralesem a čajovými svahy v Elle",
+              "caption": "Devítiobloukový most — Pohled ze schůdné vyhlídky v Elle."
+            }
+          ],
+          "travelNotes": [
+            "Přímá soukromá přeprava vozidlem zajišťuje jednoduché a klidné přesuny bez stresu.",
+            "Přímé pěší cesty ke kolejím Devítiobloukového mostu vedou po svažitých stezkách; Váš průvodce pro Vás vybere nejbezpečnější dostupnou vyhlídkovou variantu."
+          ]
+        },
+        {
+          "day": 9,
+          "title": "Z Elly do Mirissy / Weligamy",
+          "subtitle": "Sjezd na prosluněné jižní pobřeží",
+          "destination": "Mirissa",
+          "overnight": "Oblast Mirissa / Weligama",
+          "introduction": "Opusťte mlžnou vysočinu a sjeďte směrem ke zlatavému pobřeží lemovanému palmami v Mirisse a Weligamě na jihu Srí Lanky. S plánovanými přestávkami na odpočinek během cesty dorazíte hladce do svého pobřežního hotelu k poklidnému odpoledni u Indického oceánu.",
+          "activities": [
+            {
+              "title": "Komfortní soukromý transfer z vysočiny na pobřeží",
+              "description": "Malebný přesun na jih s předem načasovanými zastávkami na občerstvení a toaletu během cesty."
+            },
+            {
+              "title": "Ubytování v Mirisse / Weligamě a odpočinek u moře",
+              "description": "Pohodlné ubytování u pobřeží za doprovodu oceánského vánku a klidného večera podle vlastního tempa."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Zátoka lemovaná palmami a mírné tyrkysové vlny na jižním pobřeží v Mirisse",
+              "caption": "Pobřeží Mirissa / Weligama — Odpočinková atmosféra u oceánu po cestě z vysočiny."
+            },
+            {
+              "alt": "Palmový mys shlížející na tyrkysové vody Indického oceánu v Mirisse",
+              "caption": "Hřejivá scenérie jižního pobřeží Indického oceánu."
+            }
+          ],
+          "travelNotes": [
+            "Dvě po sobě jdoucí noci na pobřeží umožňují klidná rána bez spěchu."
+          ]
+        },
+        {
+          "day": 10,
+          "title": "Zážitek s pozorováním velryb",
+          "subtitle": "Ranní plavba po oceánu nebo poklidný odpočinek v Mirisse",
+          "destination": "Mirissa",
+          "overnight": "Oblast Mirissa / Weligama",
+          "introduction": "Pokud to sezónní podmínky, klidné moře a vhodnost nalodění pro hosta dovolí, vydejte se z pobřeží Mirissy na nezapomenutelnou plavbu za pozorováním plejtváků obrovských a delfínů. Zbytek dne zůstává zcela volný pro odpočinek u moře.",
+          "activities": [
+            {
+              "title": "Pozorování velryb v Mirisse (s výhradou bezpečného nalodění)",
+              "description": "Ranní mořská výprava v závislosti na sezóně, stavu moře a předem ověřených nástupních schůdcích na loď, zábradlí, sezení a toaletách — případně klidná pobřežní alternativa, pokud podmínky nebudou vyhovující."
+            },
+            {
+              "title": "Poklidné odpoledne na jižním pobřeží",
+              "description": "Vychutnejte si ničím nerušený odpočinek ve svém hotelu v oblasti Mirissa / Weligama po celé odpoledne."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Ocasní ploutev velryby vynořující se na hladině Indického oceánu u Mirissy",
+              "caption": "Pozorování velryb v Mirisse — V závislosti na sezónním stavu moře a bezpečném nalodění."
+            }
+          ],
+          "travelNotes": [
+            "Spatření mořských živočichů je přírodní jev a nelze jej zaručit.",
+            "Nástupní schůdky na loď, zábradlí, sezení i vhodnost palubní toalety se ověřují předem; pokud by stav moře či nalodění nevyhovovaly, je připravena klidná pobřežní alternativa."
+          ]
+        },
+        {
+          "day": 11,
+          "title": "Pevnost Galle a lodní safari na řece Madu",
+          "subtitle": "Jižní dědictví, mangrovy v Balapitiya a transfer do Kolomba",
+          "destination": "Galle · Balapitiya · Kolombo",
+          "overnight": "Kolombo",
+          "introduction": "Vydejte se na západ podél pobřeží a poznejte dobře schůdné části pevnosti Galle zapsané na seznamu UNESCO, kde na Vás dýchne mořský vánek a staletá atmosféra hradeb. Pokračujte do Balapitiya na klidné lodní safari po řece Madu mezi mangrovovými lagunami — s výhradou ověřeného bezpečného mola a nalodění — a poté přijeďte do Kolomba na poslední noc.",
+          "activities": [
+            {
+              "title": "Historická pevnost Galle (vybrané schůdné úseky)",
+              "description": "Objevte vybrané rovnější promenády, výhledy na maják a oceán i půvabnou koloniální architekturu s trasou pečlivě naplánovanou tak, aby se vyhnula kočičím hlavám a nerovným kamenným uličkám."
+            },
+            {
+              "title": "Lodní safari na řece Madu v Balapitiya",
+              "description": "Poklidná plavba mezi mangrovovými ostrůvky v ústí řeky po předchozím ověření přístupu na molo, bezpečného nástupu na člun a stabilního sezení."
+            },
+            {
+              "title": "Večerní transfer do Kolomba",
+              "description": "Pohodlný přejezd po pobřežní dálnici do kosmopolitního hlavního města Srí Lanky se zastávkami na odpočinek dle potřeby."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Maják pevnosti Galle a palmami lemované jižní hradby nad oceánem",
+              "caption": "Pevnost Galle — Historické hradby u oceánu a schůdné prohlídkové trasy."
+            },
+            {
+              "alt": "Historická památková ulička uvnitř pevnosti Galle zapsané na seznamu UNESCO",
+              "caption": "Pevnost Galle — Půvabné uličky nizozemsko-koloniálního stylu (místy s dlážděným povrchem)."
+            },
+            {
+              "alt": "Otevřený výletní člun poklidně plující po řece Madu v Balapitiya",
+              "caption": "Lodní safari na řece Madu, Balapitiya — S výhradou bezpečného mola a nalodění."
+            },
+            {
+              "alt": "Svěže zelené odrazy mangrovů podél tichých ramen řeky Madu v Balapitiya",
+              "caption": "Poklidné mangrovové ostrovy podél ústí řeky Madu."
+            }
+          ],
+          "travelNotes": [
+            "Některé uličky uvnitř historické pevnosti Galle mají kamennou dlažbu nebo nerovný povrch; trasy vybíráme pohodlně podle mobility hosta.",
+            "Typ člunu na řece Madu, schůdky na molo a stabilita sezení jsou ověřeny ještě před příjezdem."
+          ]
+        },
+        {
+          "day": 12,
+          "title": "Kolombo a odlet",
+          "subtitle": "Klidné dojmy z města a asistovaný odletový transfer na letiště",
+          "destination": "Kolombo · Mezinárodní letiště Bandaranaike",
+          "overnight": "Odlet",
+          "introduction": "Vychutnejte si klidnou snídani ve svém hotelu v Kolombu. Podle letového řádu si můžete dopřát krátkou pohodlnou soukromou projížďku kolem významných pamětihodností Kolomba nebo pořídit poslední cejlonské čaje a suvenýry, než se včas vydáte soukromým transferem na mezinárodní letiště Bandaranaike s dostatečnou časovou rezervou pro odbavení i předem vyžádanou letištní asistenci.",
+          "activities": [
+            {
+              "title": "Poklidné ráno v Kolombu nebo krátká projížďka městem",
+              "description": "Volitelná nenáročná panoramatická projížďka nebo klidné ráno v hotelu plynule sladěné s časem Vašeho odletu."
+            },
+            {
+              "title": "Soukromý odletový transfer na letiště",
+              "description": "Pohodlný příjezd na mezinárodní letiště Bandaranaike s velkým předstihem před nástupem do letadla pro podporu se zavazadly a předem vyžádanou letištní asistenci."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Zelené trávníky a malebné nábřežní panorama v Kolombu na Srí Lance",
+              "caption": "Kolombo — Lehká dopolední projížďka podle odletového řádu."
+            },
+            {
+              "alt": "Prostor mezinárodního odletového terminálu na letišti Bandaranaike",
+              "caption": "Soukromý odletový transfer na letiště s velkorysou rezervou na odbavení a asistenci."
+            }
+          ],
+          "travelNotes": [
+            "Požadavky na speciální asistenci letecké společnosti (invalidní vozík k odbavení a k odletové bráně) je nutné rovněž nahlásit přímo Vaší letecké společnosti před odletem."
+          ]
+        }
+      ],
+      "destinationGallery": [
+        {
+          "id": "acc-gal-1",
+          "title": "Sloní sirotčinec Pinnawala",
+          "region": "Kegalle",
+          "pill": "Něžní obři",
+          "desc": "Pozorujte zachráněné asijské slony pohodlně z vyhrazených vyhlídkových prostor pro návštěvníky.",
+          "alt": "Sloni odpočívající ve stinném areálu sloního sirotčince Pinnawala",
+          "caption": "Sloní sirotčinec Pinnawala — Vyhrazené vyhlídkové zóny pro návštěvníky."
+        },
+        {
+          "id": "acc-gal-2",
+          "title": "Zahrada koření v Matale",
+          "region": "Matale",
+          "pill": "Koření a byliny",
+          "desc": "Projděte se mezi skořicovníky, muškátovým oříškem, kardamomem a tradičními bylinnými zahradami.",
+          "alt": "Stinná stezka zahradou koření v Matale",
+          "caption": "Zahrada koření v Matale — Voňavé cejlonské koření a léčivé rostliny."
+        },
+        {
+          "id": "acc-gal-3",
+          "title": "Areál jeskynního chrámu Dambulla",
+          "region": "Dambulla",
+          "pill": "Plán v úrovni terénu",
+          "desc": "Historická zlatá stúpa a dolní chrámové prostory pečlivě naplánované bez slibu přístupu vozíkem do horních jeskyní.",
+          "alt": "Zlatý chrámový komplex Dambulla z úrovně terénu",
+          "caption": "Jeskynní chrám Dambulla — Plánování prohlídky v úrovni terénu (do jeskyní vedou schody)."
+        },
+        {
+          "id": "acc-gal-4",
+          "title": "Exteriérové pohledy na skálu Sigiriya",
+          "region": "Sigiriya",
+          "pill": "Rovné vyhlídky",
+          "desc": "Ikonická Lví skála UNESCO obdivovaná z rovných venkovních zahrad — výstup není součástí programu.",
+          "alt": "Skalní pevnost Sigiriya z rovných venkovních zahrad",
+          "caption": "Skalní pevnost Sigiriya — Rovné exteriérové výhledy bez jakéhokoli výstupu."
+        },
+        {
+          "id": "acc-gal-5",
+          "title": "Safari za divokou přírodou v Habaraně",
+          "region": "Minneriya / Kaudulla / Hurulu",
+          "pill": "Safari v přírodě",
+          "desc": "Odpolední projížďka za slony přizpůsobená pohybu zvěře a ověřené bezpečnosti nástupu do vozidla.",
+          "alt": "Divocí srílanští sloni na travnatých pláních při safari u Habarany",
+          "caption": "Safari za divokou přírodou v oblasti Habarany v parcích Minneriya, Kaudulla nebo Hurulu Eco Park."
+        },
+        {
+          "id": "acc-gal-6",
+          "title": "Tradiční řezbářství",
+          "region": "Centrální vysočina",
+          "pill": "Místní řemeslo",
+          "desc": "Poznejte zručné srílanské řezbáře tvořící tradiční masky a dřevěné výrobky.",
+          "alt": "Tradiční srílanský řezbář vyřezávající dřevěné sošky",
+          "caption": "Tradiční srílanské dřevořezbářské řemeslo cestou do Kandy."
+        },
+        {
+          "id": "acc-gal-7",
+          "title": "Sri Dalada Maligawa (Chrám Buddhova zubu)",
+          "region": "Kandy",
+          "pill": "Posvátné dědictví",
+          "desc": "Nejuctívanější královská svatyně Srí Lanky navštívená ve flexibilním tempu po předem naplánované trase.",
+          "alt": "Chrám posvátného Buddhova zubu v Kandy",
+          "caption": "Sri Dalada Maligawa — Chrám posvátného Buddhova zubu, Kandy."
+        },
+        {
+          "id": "acc-gal-8",
+          "title": "Muzeum drahokamů v Kandy a safíry",
+          "region": "Kandy",
+          "pill": "Cejlonské drahokamy",
+          "desc": "Objevte přírodní cejlonské modré safíry a tradiční šperkařské řemeslo v Kandy.",
+          "alt": "Broušené modré safíry vystavené v Muzeu drahokamů v Kandy",
+          "caption": "Muzeum drahokamů v Kandy — Pravé srílanské safíry a zlatnická tradice."
+        },
+        {
+          "id": "acc-gal-9",
+          "title": "Kulturní taneční představení v Kandy",
+          "region": "Kandy",
+          "pill": "Živé dědictví",
+          "desc": "Klasická kandijská choreografie a tradiční bubnování ve večerním divadelním sále.",
+          "alt": "Kandijský kulturní tanečník vystupující v tradičním stříbrném kroji",
+          "caption": "Představení tradičních kandijských tanců s předem ověřenou přístupností sálu."
+        },
+        {
+          "id": "acc-gal-10",
+          "title": "Továrna na cejlonský čaj a plantáže",
+          "region": "Vysočina",
+          "pill": "Čistý cejlonský čaj",
+          "desc": "Čerstvě zavadající horské lístky a aromatické ochutnávky v srdci srílanské čajové oblasti.",
+          "alt": "Čerstvé čajové lístky uvnitř fungující továrny na cejlonský čaj",
+          "caption": "Návštěva fungující továrny na cejlonský čaj cestou z Kandy do Nuwara Eliya."
+        },
+        {
+          "id": "acc-gal-11",
+          "title": "Nuwara Eliya a jezero Gregory",
+          "region": "Nuwara Eliya",
+          "pill": "Malá Anglie",
+          "desc": "Poklidné jezerní promenády a osvěžující horská scenérie v nadmořské výšce 1 868 metrů.",
+          "alt": "Klidná voda a zelený břeh jezera Gregory v Nuwara Eliya",
+          "caption": "Jezero Gregory a nenáročná prohlídka horské krajiny v Nuwara Eliya."
+        },
+        {
+          "id": "acc-gal-12",
+          "title": "Vodopád Ravana",
+          "region": "Údolí Ella",
+          "pill": "Bezpečná vyhlídka",
+          "desc": "Působivý stupňovitý vodopád pozorovaný bezpečně z vyhrazených vyhlídek u silnice.",
+          "alt": "Vodopád Ravana pozorovaný za bezpečnostním zábradlím vyhlídkové plošiny",
+          "caption": "Vodopád Ravana — Bezpečná vyhlídka u silnice na cestě do Elly."
+        },
+        {
+          "id": "acc-gal-13",
+          "title": "Devítiobloukový most",
+          "region": "Ella",
+          "pill": "Malebná vyhlídka",
+          "desc": "Historické kamenné železniční oblouky obdivované z nejschůdnější vyhlídky podle mobility hosta.",
+          "alt": "Devítiobloukový most klenoucí se nad zeleným džunglovým údolím v Elle",
+          "caption": "Devítiobloukový most — Schůdné možnosti malebných vyhlídek v Elle."
+        },
+        {
+          "id": "acc-gal-14",
+          "title": "Pozorování velryb v Mirisse",
+          "region": "Mirissa",
+          "pill": "Jižní oceán",
+          "desc": "Sezónní pozorování plejtváků obrovských a delfínů dlouholebých při klidném moři a bezpečném nalodění.",
+          "alt": "Velryba vynořující se během námořní výpravy u Mirissy",
+          "caption": "Pozorování velryb v Mirisse — V závislosti na stavu moře a potvrzeném bezpečném nalodění."
+        },
+        {
+          "id": "acc-gal-15",
+          "title": "Pevnost Galle a historické hradby",
+          "region": "Galle",
+          "pill": "Dědictví UNESCO",
+          "desc": "Pobřežní hradby ze 17. století a výhledy na oceán podél vybraných schůdných promenád.",
+          "alt": "Historický maják pevnosti Galle a hradby nad oceánem",
+          "caption": "Pevnost Galle — Vybrané úseky na nábřeží s atmosférou historických hradeb."
+        },
+        {
+          "id": "acc-gal-16",
+          "title": "Lodní safari na řece Madu",
+          "region": "Balapitiya",
+          "pill": "Mangrovová rezervace",
+          "desc": "Klidná plavba napříč mangrovy v Balapitiya po ověření bezpečného mola a sezení na lodi.",
+          "alt": "Čluny plující po klidné hladině řeky Madu v Balapitiya",
+          "caption": "Lodní safari na řece Madu, Balapitiya — S výhradou vhodnosti mola a nalodění."
         }
       ]
     }

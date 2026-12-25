@@ -84,6 +84,7 @@
       '.wonders-category-filters',
       '.wonders-journal-layout',
       '.experiences-editorial-grid',
+      '.exp-editorial-grid',
       '.experience-closing-moment',
       '.ceo-experience-section',
       '.ceo-experience-content-col'
@@ -92,6 +93,7 @@
     const cardSelectors = [
       '.destinations-grid .destination-card',
       '.experiences-editorial-grid .experience-card',
+      '.exp-editorial-grid .exp-feature-card',
       '.tours-grid .tour-card',
       '.vehicles-grid .vehicle-card',
       '.services-grid .service-card',
@@ -164,7 +166,7 @@
 
             if (parentGrid) {
               const siblings = Array.from(parentGrid.children).filter((el) =>
-                el.matches('.destination-card, .tour-card, .vehicle-card, .service-card, .step-card, .preview-thumb, .gallery-card, .itinerary-day-card, .experience-card, .ceo-experience-card, .ceo-experience-indicator-item')
+                el.matches('.destination-card, .tour-card, .vehicle-card, .service-card, .step-card, .preview-thumb, .gallery-card, .itinerary-day-card, .experience-card, .exp-feature-card, .ceo-experience-card, .ceo-experience-indicator-item')
               );
               const cardIndex = siblings.indexOf(card);
               if (cardIndex >= 0) {

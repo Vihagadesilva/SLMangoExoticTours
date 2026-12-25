@@ -18,7 +18,7 @@
     },
     "tours": {
       "title": "Paquetes Turísticos — Viajes Artesanales por Sri Lanka | SL Mango Exotic Tours",
-      "description": "Explore nuestros exclusivos itinerarios privados por Sri Lanka, incluidos La Perla Dorada de Sri Lanka (14D), Explorador de la Isla de Plata (10D), Escapada al Patrimonio y Tierras Altas de Serendib (7D) y Romance en Ceilán Especial Luna de Miel (7D / 6N).",
+      "description": "Explore nuestros exclusivos itinerarios privados por Sri Lanka, incluidos La Perla Dorada de Sri Lanka (14D), Explorador de la Isla de Plata (10D), Escapada al Patrimonio y Tierras Altas de Serendib (7D), Romance en Ceilán Especial Luna de Miel (7D / 6N) y Sri Lanka Accesible y Asistida (12D / 11N).",
       "ogTitle": "Paquetes Turísticos Artesanales por Sri Lanka — SL Mango Exotic Tours",
       "ogDescription": "Descubra itinerarios privados por Sri Lanka cuidadosamente diseñados con chóferes-guía ejecutivos dedicados."
     },
@@ -63,6 +63,10 @@
       "description": "Términos y Condiciones para reservar tours privados, servicios de chófer y coordinación de viajes con SL Mango Exotic Tours en Sri Lanka.",
       "ogTitle": "Términos y Condiciones | SL Mango Exotic Tours",
       "ogDescription": "Términos y Condiciones para reservar tours privados, servicios de chófer y coordinación de viajes con SL Mango Exotic Tours en Sri Lanka."
+    },
+    "experiences": {
+      "title": "Experiencias en Sri Lanka — Más Allá de lo Ordinario | SL Mango Exotic Tours",
+      "description": "Explora nuestras 16 experiencias seleccionadas en Sri Lanka: vida rural en Hiriwadunna, encuentros responsables con elefantes, cocina tradicional, cascadas y patrimonio UNESCO."
     }
   },
   "html": {
@@ -363,7 +367,7 @@
     "attr_295_our_tour_packages": "Nuestros Paquetes Turísticos",
     "tours_296_curated_private_journeys_tailore": "Viajes privados seleccionados y adaptados a su propio ritmo, incluido nuestro emblemático recorrido de 14 días La Perla Dorada. Cada paquete ofrece itinerarios detallados día a día, ubicaciones verificadas, chóferes-guía dedicados e inclusiones transparentes.",
     "attr_297_filter_tours_by_category": "Filtrar tours por categoría",
-    "tours_298_all_packages_4": "Todos los Paquetes (4)",
+    "tours_298_all_packages_4": "Todos los Paquetes (5)",
     "tours_299_honeymoon_special_7d": "Especial Luna de Miel (7D)",
     "tours_300_gold_package_14d": "Paquete Oro (14D)",
     "tours_301_silver_package_10d": "Paquete Plata (10D)",
@@ -578,7 +582,7 @@
     "contact_510_share_your_travel_ideas_preferre": "Comparta sus ideas de viaje, fechas preferidas o necesidades de transporte con nuestro equipo local. Preparamos propuestas de ruta a medida con todo detallado y una comunicación ágil y honesta.",
     "contact_511_direct_communication": "Comunicación Directa",
     "contact_512_we_are_ready_to_help": "Estamos Listos para Ayudarle",
-    "contact_513_whether_you_have_already_chosen_": "Tanto si ya ha elegido uno de nuestros cuatro paquetes exclusivos como si desea un itinerario totalmente personalizado desde cero, nuestros directores de viajes están disponibles los siete días de la semana.",
+    "contact_513_whether_you_have_already_chosen_": "Tanto si ya ha elegido uno de nuestros cinco paquetes turísticos exclusivos como si desea un itinerario totalmente personalizado desde cero, nuestros directores de viajes están disponibles los siete días de la semana.",
     "contact_514_whatsapp_telephone": "WhatsApp y Teléfono",
     "contact_515_94_77_982_4310_instant_whatsapp": "+94 77 982 4310 (WhatsApp Inmediato)",
     "contact_516_direct_operator_chat_quick_respo": "Chat directo con el operador • Respuestas rápidas",
@@ -651,7 +655,58 @@
     "404_583_a_road_less_travelled": "Un Camino Menos Transitado",
     "404_584_the_page_you_are_looking_for_mig": "Es posible que la página que busca haya sido trasladada o no exista. Permítanos guiarle de regreso al camino principal por la extraordinaria Sri Lanka.",
     "404_585_return_to_home": "Volver al Inicio",
-    "404_586_browse_our_tours": "Explorar Nuestros Tours"
+    "404_586_browse_our_tours": "Explorar Nuestros Tours",
+    "exp_showcase_title_prefix": "Sri Lanka,",
+    "exp_showcase_title_accent": "Más Allá de lo Ordinario.",
+    "exp_showcase_lead": "Descubre experiencias extraordinarias, tradiciones auténticas y momentos inolvidables en toda nuestra isla.",
+    "exp_cat_culture_people": "CULTURA Y GENTE",
+    "exp_desc_village_short": "Vive la auténtica vida rural, la cálida hospitalidad y las ricas tradiciones de la isla.",
+    "exp_cat_wildlife_nature": "FAUNA Y NATURALEZA",
+    "exp_title_wildlife_adventures": "Aventuras de Vida Silvestre",
+    "exp_desc_wildlife_short": "Descubre la extraordinaria fauna de la isla mediante safaris responsables.",
+    "exp_cat_food_culture": "GASTRONOMÍA Y CULTURA",
+    "exp_title_authentic_food": "Cocina Auténtica y Cultura",
+    "exp_desc_food_short": "Conoce Sri Lanka a través de sus sabores, tradiciones culinarias y patrimonio local.",
+    "exp_cat_nature_mountain": "NATURALEZA Y MONTAÑAS",
+    "exp_title_nature_mountain": "Escapadas de Naturaleza y Montaña",
+    "exp_desc_nature_short": "Explora cascadas impresionantes, tierras de té y senderos panorámicos de montaña.",
+    "exp_stat_1_num": "16+",
+    "exp_stat_1_label": "Experiencias Únicas",
+    "exp_stat_2_title": "Todo Sri Lanka",
+    "exp_stat_2_label": "Experiencias en toda la isla",
+    "exp_stat_3_title": "Auténtico y Local",
+    "exp_stat_3_label": "Experiencias Genuinas de Sri Lanka",
+    "exp_cta_explore_all": "Explorar Todas las Experiencias",
+    "sj_eyebrow": "VIAJES INSIGNIA",
+    "sj_heading": "Tours Seleccionados en Sri Lanka",
+    "sj_subtitle": "Itinerarios de varios días elegidos cuidadosamente para descubrir la cultura, naturaleza y costa de la isla.",
+    "sj_prev_label": "Paquete anterior",
+    "sj_next_label": "Siguiente paquete",
+    "fleet_showcase_subtitle": "El vehículo adecuado para cada viaje en Sri Lanka. Cómodo, seguro y conducido por profesionales con experiencia.",
+    "fleet_cta_explore_our_fleet": "Explorar nuestra flota",
+    "ceo_guiding_since_2003": "Guiando en Sri Lanka desde 2003",
+    "ceo_cred_1_desc": "Credenciales profesionales oficiales.",
+    "ceo_cred_2_desc": "Conocimiento auténtico de la isla.",
+    "ceo_cred_3_desc": "Itinerarios planificados con cuidado.",
+    "ceo_cred_4_desc": "Atención personal durante todo el viaje.",
+    "index_282b_accessible_assisted_sri_lanka_12d": "Sri Lanka Accesible y Asistida (12D)",
+    "tours_302b_accessible_assisted_12d": "Accesible y Asistida (12D)",
+    "attr_297b_search_tours_placeholder": "Buscar tours por destino, estilo de viaje o palabra clave (p. ej., Accesible, Acompañante, Kandy)...",
+    "attr_297c_search_tour_packages": "Buscar paquetes turísticos",
+    "attr_297d_clear_tour_search": "Limpiar búsqueda de tours",
+    "contact_547b_accessible_assisted_sri_lanka_12d": "Sri Lanka Accesible y Asistida (12 Días / 11 Noches — Viaje Asistido)",
+    "contact_552b_acc_details_title": "Detalles de Movilidad, Equipamiento y Asistencia Personal",
+    "contact_552c_mobility_req": "Requisitos de Movilidad o Accesibilidad",
+    "attr_552d_mobility_placeholder": "p. ej., Habitación en planta baja sin escalones, tolerancia limitada para caminar",
+    "contact_552e_equipment_req": "Silla de Ruedas o Equipo de Movilidad (si procede)",
+    "attr_552f_equipment_placeholder": "p. ej., Silla de ruedas manual plegable + dimensiones, andador",
+    "contact_552g_assistance_req": "Requisitos de Asistencia Personal",
+    "contact_552h_assistance_full": "Acompañante Personal de Viaje Dedicado (Asistencia general de viaje no clínica)",
+    "contact_552i_assistance_selected": "Asistencia en días de visitas turísticas y traslados seleccionados",
+    "contact_552j_assistance_discuss": "Comentar opciones individuales de asistencia antes de confirmar",
+    "wonders_whole_island": "Toda la isla",
+    "attr_illustrated_open": "Abrir mapa ilustrado ampliado de Sri Lanka",
+    "attr_illustrated_map_alt": "Mapa turístico ilustrado y colorido de Sri Lanka con estupas históricas, Sigiriya, Kandy, el puente de los Nueve Arcos, cascadas, fauna, fuerte de Galle y playas"
   },
   "dynamic": {
     "langSwitcher": {
@@ -675,8 +730,9 @@
       "silverBadgeLabel": "PAQUETE PLATA · EXPLORADOR DE LA ISLA",
       "heritageBadgeLabel": "EXPERIENCIA PATRIMONIO Y NATURALEZA",
       "honeymoonBadgeLabel": "ESPECIAL LUNA DE MIEL",
-      "noToursFound": "Ningún paquete turístico coincide con esta categoría.",
-      "privateTourSuffix": "Tour Privado Seleccionado"
+      "noToursFound": "Ningún paquete turístico coincide con su búsqueda o filtro de categoría.",
+      "privateTourSuffix": "Tour Privado Seleccionado",
+      "accessibleBadgeLabel": "ACCESIBLE Y ASISTIDA"
     },
     "tourDetail": {
       "goldCollectionBadge": "Paquete Oro • Gran Descubrimiento",
@@ -825,7 +881,30 @@
       "formRequestsPlaceholder": "Comparta sus deseos específicos: p. ej., reserva de vuelo en globo aerostático, preferencias dietéticas, días extra de playa, tipos de habitación o participación en visitas a escuelas locales...",
       "submitTourEnquiryBtn": "Enviar Consulta del Tour",
       "chatWhatsappDirectBtn": "Chatear Directamente por WhatsApp",
-      "guaranteeStrip": "Operador turístico directo en Sri Lanka • Itinerarios 100% personalizables • Presupuestos transparentes • Sin cargos ocultos de reserva"
+      "guaranteeStrip": "Operador turístico directo en Sri Lanka • Itinerarios 100% personalizables • Presupuestos transparentes • Sin cargos ocultos de reserva",
+      "companionEyebrow": "Asistencia Personal de Viaje Dedicada",
+      "companionDisclaimerTitle": "Aclaración Importante del Servicio",
+      "accessibilityEyebrow": "Planificación Honesta de Accesibilidad",
+      "transportTag": "Vehículo Privado y Capacidad para Equipamiento",
+      "transportDefaultTitle": "Planificación de Transporte y Equipos de Movilidad",
+      "faqEyebrow": "Respuestas Útiles Antes de Consultar",
+      "faqSectionTitle": "Preguntas Frecuentes",
+      "sidebarCustomMeals": "Régimen de comidas confirmado en el presupuesto final",
+      "sidebarHotel3StarPlus": "Hoteles Estándar 3 Estrellas+ (Mejoras a 4 y 5 Estrellas)",
+      "sidebarCompanionOption": "Opción de Acompañante Personal de Viaje Dedicado",
+      "catCoast": "Costa y Vías Fluviales",
+      "accessibleEnquiryTag": "Asesoramiento de Viaje Asistido y Revisión de Necesidades",
+      "selectedTourPackageLabel": "Paquete Turístico Seleccionado",
+      "accNeedsFieldsetTitle": "Detalles de Movilidad, Equipamiento y Asistencia Personal",
+      "formMobility": "Requisitos de Movilidad o Accesibilidad",
+      "formMobilityPlaceholder": "p. ej., Preferencia de habitación en planta baja sin escalones, resistencia limitada al caminar, apoyo en peldaños",
+      "formEquipment": "Silla de Ruedas o Equipo de Movilidad (si procede)",
+      "formEquipmentPlaceholder": "p. ej., Silla de ruedas manual plegable + dimensiones plegada, andador, ninguno",
+      "formAssistance": "Requisitos de Asistencia Personal",
+      "assistanceFull": "Acompañante Personal de Viaje Dedicado (Asistencia general de viaje no clínica)",
+      "assistanceSelected": "Asistencia en días de visitas turísticas y traslados seleccionados",
+      "assistanceFamily": "Asistencia familiar (Solo coordinación de hotel y vehículo)",
+      "assistanceDiscuss": "Comentar opciones individuales de asistencia antes de confirmar"
     },
     "gallery3d": {
       "regionAria": "Galería Flotante 3D de Destinos en Sri Lanka",
@@ -852,7 +931,12 @@
     },
     "wondersUI": {
       "noAttractions": "No se encontraron lugares de interés en esta categoría.",
-      "selectTemplate": "Seleccionar {name}, {category}"
+      "selectTemplate": "Seleccionar {name}, {category}",
+      "wholeIsland": "Toda la isla",
+      "exploreTours": "Explorar tours",
+      "close": "Cerrar",
+      "viewIn3d": "Ver en 3D",
+      "creatorCredit": "Crédito del modelo 3D:"
     },
     "forms": {
       "errorName": "Por favor, indique su nombre completo.",
@@ -875,7 +959,11 @@
       "mapAriaLabel": "Mapa de la Ruta del Tour",
       "dayShort": "Día",
       "daysShort": "Días"
-    }
+    },
+    "sj_view_journey": "Ver viaje",
+    "sj_explore_route": "EXPLORAR LA RUTA",
+    "sj_more_destinations": "+ {count} destinos más",
+    "sj_select_tour": "Ver recorrido"
   },
   "roadmapStops": {
     "airport": {
@@ -5034,6 +5122,897 @@
           "travelNotes": "Mirissa al Aeropuerto Internacional Bandaranaike (CMB): aprox. 175 km (2,5 horas fluidas por la Autopista del Sur y la Autopista del Aeropuerto).",
           "optionalActivities": "Breve parada en café o boutique en Colombo en ruta si el vuelo despega a última hora de la noche.",
           "practicalNotes": "Las directrices estándar de las aerolíneas recomiendan llegar al Aeropuerto Internacional Bandaranaike 3 horas antes de la salida internacional."
+        }
+      ]
+    },
+    "accessible-assisted-sri-lanka": {
+      "slug": "accessible-assisted-sri-lanka",
+      "title": "Sri Lanka Accesible y Asistida",
+      "subtitle": "Un Cómodo Viaje de 12 Días por la Isla",
+      "collection": "Viajes Accesibles",
+      "packageLevel": "Categoría Estándar 3 Estrellas y Superior (Mejoras a 4 y 5 Estrellas Disponibles)",
+      "duration": "12 Días / 11 Noches",
+      "durationNights": "11 Noches",
+      "category": "Viajes Accesibles · Vacaciones en Familia · Tours Privados",
+      "badge": "Viaje Asistido",
+      "seoTitle": "Tour Sri Lanka Accesible y Asistida | 12 Días | SL Mango Exotic Tours",
+      "seoDescription": "Descubra Sri Lanka en un viaje privado asistido de 12 días con acompañante personal de viaje dedicado, atractivos culturales, fauna silvestre, paisajes de las tierras altas del té y experiencias en la costa sur.",
+      "heroQuote": "Cultura • Fauna • Tierras del Té • Paisajes Panorámicos • Costa Sur • Asistencia Personal de Viaje",
+      "destinationsSummary": "Negombo · Pinnawala · Matale · Dambulla · Sigiriya · Habarana · Kandy · Nuwara Eliya · Ella · Mirissa / Weligama · Galle · Balapitiya · Colombo",
+      "activityBadges": [
+        "Viaje Asistido",
+        "Acompañante Personal de Viaje",
+        "Ritmo Privado Flexible",
+        "Cultura y Patrimonio",
+        "Fauna y Escapadas Costeras"
+      ],
+      "pace": "Relajado, Privado y Flexible",
+      "suitableFor": "Familias, grupos multigeneracionales, viajeros sénior y huéspedes que requieran apoyo adicional de movilidad o acompañamiento en viaje",
+      "shortDescription": "Descubra Sri Lanka con comodidad, confianza y asistencia personalizada. Este recorrido de 12 días cuidadosamente planificado combina atractivos culturales, paisajes panorámicos, experiencias con fauna silvestre y hermosos destinos costeros, con la posibilidad de contar con un acompañante personal de viaje dedicado para asistir al huésped que necesite apoyo adicional.",
+      "overview": "Descubra Sri Lanka a un ritmo cómodo y minuciosamente planificado, diseñado pensando en cada miembro de su grupo de viaje. Este viaje privado asistido de 12 días combina emblemáticos enclaves culturales, apacibles encuentros con la fauna, vistas a las tierras del té y relajantes playas del sur, teniendo en cuenta consideraciones prácticas de movilidad desde la primera conversación. Familias y acompañantes pueden disfrutar juntos de las visitas turísticas con confianza, respaldados por rutas revisadas previamente, pausas de descanso programadas y la opción de un acompañante personal de viaje dedicado exclusivamente a asistir al huésped que necesita apoyo adicional.",
+      "highlights": [
+        "Orfanato de Elefantes de Pinnawala desde las áreas designadas para visitantes y visita a un jardín de especias en Matale",
+        "Templo de las Cuevas de Dambulla con planificación de visita a nivel del suelo y vistas exteriores de la Fortaleza en Roca de Sigiriya sin ascenso",
+        "Safari de fauna en la zona de Habarana en Minneriya, Kaudulla o Parque Ecológico Hurulu, adaptado al desplazamiento de la fauna y las condiciones del parque",
+        "Experiencia cultural en Kandy con Sri Dalada Maligawa, talleres de talla de madera, Museo de Gemas y espectáculo de danza tradicional",
+        "Visita a una fábrica de té de Ceilán en ruta a través de las tierras altas del té rumbo a Nuwara Eliya y el lago Gregory",
+        "Miradores de Ella con las cataratas de Ravana y el Puente de los Nueve Arcos mediante opciones de acceso seguras y manejables",
+        "Avistamiento de ballenas en Mirissa, el histórico Fuerte de Galle y safari en barca por el río Madu en Balapitiya sujeto a embarque seguro",
+        "Servicio de acompañante personal de viaje dedicado disponible para asistencia general de viaje y acompañamiento individual no clínico"
+      ],
+      "routeOverview": "Negombo → Pinnawala → Matale → Dambulla → Sigiriya → Habarana → Kandy → Nuwara Eliya → Ella → Mirissa / Weligama → Galle → Balapitiya → Colombo",
+      "roadmapStops": [
+        {
+          "key": "airport",
+          "label": "Aeropuerto Internacional\nBandaranaike de Colombo"
+        },
+        {
+          "key": "negombo",
+          "label": "Negombo"
+        },
+        {
+          "key": "pinnawala",
+          "label": "Pinnawala"
+        },
+        {
+          "key": "matale",
+          "label": "Matale"
+        },
+        {
+          "key": "dambulla",
+          "label": "Dambulla"
+        },
+        {
+          "key": "sigiriya",
+          "label": "Sigiriya (Exterior)"
+        },
+        {
+          "key": "habarana",
+          "label": "Safari en Habarana"
+        },
+        {
+          "key": "kandy",
+          "label": "Kandy"
+        },
+        {
+          "key": "nuwaraeliya",
+          "label": "Nuwara Eliya"
+        },
+        {
+          "key": "ella",
+          "label": "Ella"
+        },
+        {
+          "key": "mirissa",
+          "label": "Mirissa / Weligama"
+        },
+        {
+          "key": "galle",
+          "label": "Galle"
+        },
+        {
+          "key": "maduriver",
+          "label": "Balapitiya"
+        },
+        {
+          "key": "colombo",
+          "label": "Colombo"
+        }
+      ],
+      "personalCompanion": {
+        "eyebrow": "Acompañante Personal de Viaje Dedicado",
+        "title": "Su Viaje, con Atención Personal en Cada Paso del Camino",
+        "imageAlt": "Acompañante personal de viaje dedicado de SL Mango Exotic Tours caminando junto a una familia y un huésped con bastón en el histórico Fuerte de Galle",
+        "imageCaption": "Un acompañamiento individual atento en viaje para que cada miembro de la familia disfrute de Sri Lanka juntos.",
+        "paragraphs": [
+          "En SL Mango Exotic Tours comprendemos que viajar con un familiar que tiene necesidades de movilidad u otros requerimientos de asistencia exige un cuidado adicional y una planificación minuciosa.",
+          "Por ello, este paquete ofrece la organización de un acompañante personal de viaje dedicado específicamente al huésped que requiere asistencia adicional.",
+          "Mientras el resto de la familia disfruta de las visitas turísticas y experiencias, el acompañante dedicado puede brindar asistencia general de viaje y apoyo individualizado al huésped a lo largo del itinerario acordado.",
+          "Nuestro propósito es lograr que el viaje resulte más cómodo, inclusivo y agradable para todos."
+        ],
+        "points": [
+          "Acompañante personal de viaje dedicado para el huésped que requiere asistencia.",
+          "Atención individualizada durante las actividades turísticas acordadas.",
+          "Asistencia en desplazamientos generales de viaje y coordinación diaria.",
+          "Apoyo durante los traslados y experiencias previstas, sujeto a idoneidad.",
+          "Coordinación continua con la familia y el equipo del tour.",
+          "Una experiencia de viaje familiar más cómoda e inclusiva."
+        ],
+        "disclaimerTitle": "Aclaración Importante del Servicio",
+        "disclaimerText": "No confunda este servicio con atención médica ni sanitaria: nuestro acompañante personal de viaje ofrece únicamente asistencia general de viaje y acompañamiento, y no es enfermero, médico, fisioterapeuta ni profesional de la salud. NO incluye enfermería profesional, atención médica, fisioterapia, administración de medicamentos, supervisión médica ni cuidados clínicos; en caso de necesitarlos, deben contratarse por separado con profesionales sanitarios cualificados. Los acuerdos finales de asistencia, los horarios de trabajo, el alojamiento nocturno y las comidas del acompañante, sus responsabilidades específicas y cualquier coste adicional deben confirmarse según la evaluación individual de las necesidades del huésped antes de la reserva."
+      },
+      "accessibilityNotes": {
+        "eyebrow": "Orientación de Acceso Honesta y Transparente",
+        "title": "Consideraciones de Accesibilidad y Viaje",
+        "intro": "Se trata de un itinerario privado asistido a ritmo pausado, y no de una garantía de que cada atracción, vehículo, hotel, embarcación o actividad en Sri Lanka sea totalmente accesible en silla de ruedas en todas partes. A continuación detallamos las condiciones reales de cada lugar sobre las que planificamos junto con usted:",
+        "items": [
+          {
+            "title": "Templo de las Cuevas de Dambulla",
+            "text": "Los santuarios en las cuevas superiores conllevan empinados tramos de escalones. Planificamos la visita a nivel del suelo o en áreas sin escalones del recinto inferior siempre que estén disponibles, y no prometemos acceso en silla de ruedas dentro de las cuevas superiores."
+          },
+          {
+            "title": "Sigiriya",
+            "text": "El itinerario incluye únicamente la contemplación exterior y fotografía de la Fortaleza en Roca de Sigiriya desde miradores llanos adecuados y los jardines circundantes. No requiere subir escaleras ni realizar ascensos."
+          },
+          {
+            "title": "Sri Dalada Maligawa",
+            "text": "Algunas zonas dentro del Templo del Sagrado Diente de Buda presentan escalones, umbrales elevados y espacios concurridos. La ruta adecuada depende de las necesidades del huésped y de la organización en el recinto ese día."
+          },
+          {
+            "title": "Safari de Fauna Silvestre",
+            "text": "Los jeeps 4x4 estándar de safari tienen una gran altura respecto al suelo y pueden no ser accesibles para silla de ruedas. Es imprescindible confirmar previamente el apoyo seguro para subir y bajar, ayuda en el escalón, estabilidad del asiento y asistencia de acompañante."
+          },
+          {
+            "title": "Puente de los Nueve Arcos",
+            "text": "Algunos senderos de acceso al valle y a las vías son irregulares o tienen pendiente. Seleccionamos un mirador adecuado y manejable, o una parada fotográfica alternativa, en función de la movilidad del huésped."
+          },
+          {
+            "title": "Cataratas de Ravana",
+            "text": "La visita se organiza desde un punto seguro junto a la carretera o un área designada a nivel, evitando rocas resbaladizas y peldaños irregulares."
+          },
+          {
+            "title": "Avistamiento de Ballenas",
+            "text": "Antes de confirmar la participación, verificamos los escalones de embarque de la embarcación, pasamanos, asientos, aseos a bordo cuando corresponda y condiciones tranquilas del mar, contando con una alternativa costera si el embarque no resultara adecuado."
+          },
+          {
+            "title": "Safari en Barca por el Río Madu",
+            "text": "Verificamos con antelación el acceso seguro al embarcadero, los procedimientos de subida a la barca y la disponibilidad de asientos acolchados adecuados."
+          },
+          {
+            "title": "Hoteles",
+            "text": "Verificamos accesos sin escalones, ascensores, distribución del baño, espacio de apoyo o acceso a la ducha, anchura de puertas y proximidad de habitaciones antes de confirmar cualquier alojamiento."
+          }
+        ],
+        "consultationNote": "Las condiciones de accesibilidad se tratarán de forma individual antes de realizar la reserva para comprender los requisitos de movilidad, equipamiento y asistencia personal del huésped y planificar las disposiciones más adecuadas."
+      },
+      "specialFeatures": [
+        {
+          "title": "Acompañante Personal Dedicado",
+          "description": "Organización de un acompañante personal de viaje individual (asistencia general no clínica) para el huésped que requiera apoyo adicional, facilitando los desplazamientos y la coordinación diaria mientras la familia disfruta unida de las visitas."
+        },
+        {
+          "title": "Lugares y Hoteles Verificados",
+          "description": "Entradas sin escalones, ascensores, acceso a baños, escalones de embarque y asientos adecuados se revisan de forma individual antes de confirmar hoteles o excursiones."
+        },
+        {
+          "title": "Ritmo Privado Flexible",
+          "description": "Ruta sin prisas de 12 días con estancias de varias noches en las tierras altas y la costa, trayectos más cortos y cómodos y paradas de descanso planificadas."
+        },
+        {
+          "title": "Orientación de Acceso Transparente",
+          "description": "Conversación clara y honesta previa a la reserva sobre escalinatas de templos, opciones de observación exterior a nivel y condiciones del terreno, sin promesas poco realistas."
+        }
+      ],
+      "accommodationInfo": {
+        "title": "Categoría de Alojamiento y Verificación Previa a la Reserva",
+        "description": "Hoteles estándar de categoría mínima de 3 estrellas y superior a lo largo de la ruta de 11 noches, sujetos a disponibilidad y confirmación final. Hay mejoras disponibles bajo petición a hoteles de 4 y 5 estrellas. No mostramos nombres de hoteles inventados ni sin confirmar antes de la evaluación individual: antes de confirmar cada propiedad, verificamos su entrada, acceso en ascensor, disposición del baño y proximidad entre habitaciones.",
+        "staysLabel": "Distribución Prevista de 11 Noches",
+        "stays": [
+          {
+            "location": "Negombo / Área del Aeropuerto",
+            "nights": "1 Noche",
+            "experience": "Noche de llegada tranquila cerca del aeropuerto para descansar y comprobar el equipamiento."
+          },
+          {
+            "location": "Área de Dambulla / Habarana",
+            "nights": "2 Noches",
+            "experience": "Base central en el Triángulo Cultural para Pinnawala, Matale, visita a nivel del suelo en Dambulla, vistas exteriores de Sigiriya y safari en Habarana."
+          },
+          {
+            "location": "Kandy",
+            "nights": "2 Noches",
+            "experience": "Base en la capital real de las colinas que permite un ritmo cómodo para Dalada Maligawa, el Museo de Gemas y el espectáculo cultural."
+          },
+          {
+            "location": "Nuwara Eliya",
+            "nights": "2 Noches",
+            "experience": "Refinada base en las tierras altas cerca del lago Gregory, con tiempo para relajarse en el fresco aire de montaña."
+          },
+          {
+            "location": "Ella",
+            "nights": "1 Noche",
+            "experience": "Estancia panorámica en el valle cerca de las cataratas de Ravana y de miradores manejables del Puente de los Nueve Arcos."
+          },
+          {
+            "location": "Área de Mirissa / Weligama",
+            "nights": "2 Noches",
+            "experience": "Estancia en la playa del sur que permite descanso costero flexible y avistamiento de ballenas según temporada."
+          },
+          {
+            "location": "Colombo",
+            "nights": "1 Noche",
+            "experience": "Práctica última noche antes de la salida por el Aeropuerto Internacional Bandaranaike."
+          }
+        ],
+        "tiers": [
+          {
+            "tag": "Categoría Mínima",
+            "name": "Estándar 3 Estrellas y Superior (Incluido en el Presupuesto Base)",
+            "description": "Hoteles estándar de 3 estrellas y superior cuidadosamente seleccionados, sujetos a disponibilidad, presupuesto final por escrito y confirmación individual de accesibilidad."
+          },
+          {
+            "tag": "Mejora Opcional",
+            "name": "Mejoras a Resorts de 4 y 5 Estrellas (Bajo Petición)",
+            "description": "Mayor confort en resorts, alas con ascensor y suites amplias disponibles bajo petición; cualquier ajuste de tarifa se detalla con transparencia antes de reservar."
+          }
+        ]
+      },
+      "transportInfo": {
+        "title": "Planificación de Transporte y Equipos de Movilidad",
+        "items": [
+          "Transporte turístico privado con aire acondicionado en exclusiva para su grupo según el itinerario acordado.",
+          "Recogida privada a la llegada en el aeropuerto el Día 1 y traslado de salida el Día 12.",
+          "La altura del escalón del vehículo, el espacio libre de acceso, la sujeción de los asientos y la capacidad de maletero para sillas de ruedas, andadores o scooters plegables se evalúan individualmente según las dimensiones exactas del equipamiento del huésped antes de confirmar.",
+          "Los sedanes, SUV y furgonetas privadas de techo alto estándar no vienen equipados de fábrica con plataformas elevadoras hidráulicas para sillas de ruedas, salvo que se soliciten expresamente sujeto a disponibilidad local y presupuesto previo."
+        ]
+      },
+      "guideOptions": "Acompañado durante todo el circuito por un experimentado Guía Turístico Nacional (según confirmación en su presupuesto final), en estrecha coordinación con su chófer y el acompañante personal de viaje acordado para mantener cada jornada flexible, serena y bien dosificada.",
+      "inclusions": [
+        "Alojamiento en hoteles de categoría mínima de 3 estrellas estándar y superior (mejoras a 4 y 5 estrellas disponibles bajo petición), sujeto a disponibilidad y confirmación final.",
+        "Transporte turístico privado según el itinerario acordado, con idoneidad del vehículo y espacio para equipos de movilidad confirmados con antelación.",
+        "Recogida privada en el aeropuerto a la llegada y traslado de salida el Día 12.",
+        "Servicio de Guía Turístico Nacional durante todo el recorrido, según confirmación en el presupuesto final.",
+        "Acompañante personal de viaje dedicado / asistencia general de viaje y acompañamiento no clínico para el huésped que requiera apoyo, conforme a las horas y alcance del servicio acordados.",
+        "Visitas turísticas y experiencias expresamente indicadas como incluidas en su presupuesto final por escrito.",
+        "Asistencia en la coordinación del itinerario, verificación de accesos en los recintos, ritmo flexible y pausas de confort planificadas."
+      ],
+      "exclusions": [
+        "Vuelos internacionales y tasas aeroportuarias.",
+        "Comidas y bebidas no especificadas como incluidas en el presupuesto final.",
+        "Entradas y tasas de acceso a atracciones, salvo que se detallen expresamente como incluidas.",
+        "Tasas de entrada a safaris y cargos de jeep 4x4 de safari, salvo que se detallen expresamente como incluidos.",
+        "Entradas para el avistamiento de ballenas en Mirissa, salvo que se detallen expresamente como incluidas.",
+        "Cargos del safari en barca por el río Madu, salvo que se detallen expresamente como incluidos.",
+        "Entradas al espectáculo cultural de Kandy, salvo que se detallen expresamente como incluidas.",
+        "Gastos personales, lavandería, compras y llamadas telefónicas.",
+        "Propinas y gratificaciones para conductor, guía, acompañante personal, personal de hoteles y personal de actividades.",
+        "Seguro de viaje, gastos médicos, medicación y atención médica de urgencia.",
+        "Sillas de ruedas, equipos especializados de movilidad y alquiler de equipamiento, salvo acuerdo por escrito.",
+        "Enfermería profesional, fisioterapia, atención médica, administración de medicación, cuidados clínicos o supervisión médica.",
+        "Costes adicionales derivados de disposiciones especiales de accesibilidad, horas extra del acompañante, meteorología, estado del mar o cierres de parques.",
+        "Mejoras hoteleras, categorías superiores de habitación y cualquier servicio no indicado expresamente como incluido."
+      ],
+      "exclusionsNote": "Cada presupuesto personalizado por escrito detallará claramente todas las categorías hoteleras confirmadas, regímenes de comidas, entradas, boletos de excursiones y acuerdos pactados para el acompañante personal antes de formalizar la reserva.",
+      "importantTravelNotes": [
+        "Por favor, comparta información completa sobre la tolerancia de movilidad del huésped, dimensiones de la silla de ruedas o andador, capacidad para subir y bajar del vehículo, preferencias de baño y necesidades de asistencia antes de confirmar la reserva.",
+        "Dado que los templos históricos, miradores de montaña, jeeps de safari y embarcaciones costeras presentan terrenos y estructuras variadas, no todos los lugares carecen de escalones; confirmamos con total franqueza opciones realistas de acceso en cada etapa.",
+        "Los hoteles confirmados, inclusiones exactas de entradas turísticas, horarios/alojamiento del acompañante y especificaciones del vehículo se detallan con transparencia en su presupuesto final.",
+        "Excursiones como el safari de fauna en Habarana, el avistamiento de ballenas en Mirissa y el safari en barca por el río Madu están siempre sujetos al movimiento de la fauna, la meteorología estacional, las condiciones del mar o del río y la confirmación de un embarque seguro.",
+        "El programa diario es flexible y puede ajustarse suavemente según el descanso, el clima, las paradas de confort o el bienestar del huésped."
+      ],
+      "faqs": [
+        {
+          "question": "¿En qué ayuda exactamente el Acompañante Personal de Viaje Dedicado?",
+          "answer": "El acompañante personal de viaje ofrece asistencia práctica y acompañamiento general de viaje individualizado (no clínico) para el huésped que necesita apoyo adicional: por ejemplo, apoyo al caminar, empuje de silla de ruedas donde el terreno lo permita, desplazamientos generales del viaje, coordinación en traslados y compañía cómoda si otros familiares visitan zonas con escalones. Se trata estrictamente de asistencia general de viaje y acompañamiento, NO de enfermería, atención médica, fisioterapia, gestión de medicación ni cuidados clínicos."
+        },
+        {
+          "question": "¿Son accesibles en silla de ruedas todas las atracciones, hoteles y vehículos de esta ruta?",
+          "answer": "No; ser transparentes desde el inicio es esencial en la planificación de este tour. Se trata de un itinerario de viaje asistido, y no de una garantía de accesibilidad total sin escalones en todas partes: monumentos antiguos como los santuarios en cueva superiores de Dambulla tienen escalones empinados (por lo que se planifica a nivel del suelo), Sigiriya se contempla exclusivamente desde jardines exteriores llanos, y tanto las embarcaciones marinas como los jeeps 4x4 de safari varían en altura de acceso. Antes de reservar, evaluamos cada entrada de hotel, ascensor, distribución del baño, escalón del vehículo y método de embarque en excursiones en torno a sus necesidades específicas de movilidad."
+        },
+        {
+          "question": "¿Incluye este itinerario subir a la Fortaleza en Roca de Sigiriya?",
+          "answer": "No. Subir a la Fortaleza en Roca de Sigiriya no forma parte de este itinerario. En su lugar, disfrutará de impresionantes vistas exteriores y fotografías desde miradores llanos y los jardines circundantes. El safari de fauna del Día 3 tiene lugar en la zona de Habarana (Minneriya, Kaudulla o Parque Ecológico Hurulu) según el movimiento de la fauna y las condiciones del parque."
+        },
+        {
+          "question": "¿Qué parque nacional se visita en el safari de fauna del Día 3?",
+          "answer": "Su safari de tarde en el área de Habarana visita el Parque Nacional de Minneriya, el Parque Nacional de Kaudulla o el Parque Ecológico Hurulu, en función del desplazamiento estacional de los elefantes, las condiciones operativas del parque y la confirmación de un embarque y asiento seguros en el vehículo para el huésped."
+        },
+        {
+          "question": "¿Qué ocurre si el estado del mar impide realizar el avistamiento de ballenas o el embarque en barca?",
+          "answer": "El avistamiento de ballenas en Mirissa y el safari en barca por el río Madu en Balapitiya dependen siempre de la meteorología, las condiciones del agua y la verificación previa de un embarque seguro (escalones, pasamanos y asientos). Si el embarque no resultara adecuado o el mar estuviera agitado ese día, nuestro equipo organizará con fluidez una tranquila alternativa costera sin inconvenientes para su familia."
+        },
+        {
+          "question": "¿Podemos mejorar los hoteles a 4 o 5 estrellas o solicitar un presupuesto a medida?",
+          "answer": "Sí. El itinerario está concebido para hoteles estándar de 3 estrellas y superior cuidadosamente seleccionados, con mejoras disponibles bajo petición a resorts de 4 y 5 estrellas. Una vez que nos comparta sus detalles de movilidad, fechas y preferencias, preparamos un presupuesto transparente por escrito detallando todos los hoteles confirmados, servicios incluidos y disposiciones del acompañante."
+        }
+      ],
+      "communityGiving": {
+        "badge": "Lujo con Propósito",
+        "title": "Solidaridad y Aporte Comunitario",
+        "text": "En SL Mango Exotic Tours, una parte significativa de los ingresos de cada viaje privado se destina directamente a apoyar a familias desfavorecidas de Sri Lanka, escolares de zonas rurales e iniciativas locales de bienestar comunitario.",
+        "points": [
+          "Apoya el suministro de material escolar y las necesidades educativas de niños de zonas rurales",
+          "Ayuda a proporcionar paquetes de alimentos esenciales y asistencia diaria a familias con bajos ingresos",
+          "Contribuye a programas locales de atención básica de salud y ayuda comunitaria"
+        ]
+      },
+      "enquiryConfig": {
+        "heading": "Planifiquemos Juntos un Cómodo Viaje por Sri Lanka",
+        "description": "Cada viajero tiene necesidades diferentes. Póngase en contacto con nuestro equipo para comentar sus preferencias de viaje, requisitos de accesibilidad y opciones de asistencia personal. Trabajaremos junto a usted para preparar un plan de viaje adecuado."
+      },
+      "days": [
+        {
+          "day": 1,
+          "title": "Llegada a Sri Lanka — Negombo",
+          "subtitle": "Llegada al Aeropuerto, Traslado Suave y Bienvenida con Revisión de Necesidades",
+          "destination": "Negombo",
+          "overnight": "Negombo / Área del Aeropuerto",
+          "introduction": "Llegada al Aeropuerto Internacional Bandaranaike, encuentro con su representante dedicado de SL Mango Exotic Tours y cómodo traslado privado hacia la cercana zona de Negombo / aeropuerto. El primer día transcurre deliberadamente sin prisas ni visitas exigentes, brindando tiempo para descansar, deshacer el equipaje, comprobar el equipo de movilidad y la comodidad de los asientos del vehículo, y confirmar los detalles de asistencia personal de viaje.",
+          "activities": [
+            {
+              "title": "Llegada al Aeropuerto y Bienvenida Personal",
+              "description": "Recepción a la salida de la sala de llegadas del Aeropuerto Internacional Bandaranaike con manejo tranquilo del equipaje y asistencia hasta su vehículo privado con aire acondicionado."
+            },
+            {
+              "title": "Breve Traslado Privado a Negombo / Área del Aeropuerto",
+              "description": "Mínimo tiempo de conducción tras el vuelo para que los viajeros puedan instalarse rápidamente en su habitación de hotel verificada previamente."
+            },
+            {
+              "title": "Registro en el Hotel, Descanso y Verificación de Equipamiento",
+              "description": "Tiempo para relajarse tras el vuelo mientras se revisa el ajuste del equipo de movilidad, los asientos preferidos y la coordinación con el acompañante personal de viaje para los próximos días."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Tranquila piscina de resort costero y jardines de palmeras en Negombo para el descanso de la primera noche",
+              "caption": "Negombo / Área del Aeropuerto — Registro relajado en la primera noche y recuperación del vuelo."
+            },
+            {
+              "alt": "Vehículo privado con aire acondicionado de SL Mango Exotic Tours listo para traslados al aeropuerto",
+              "caption": "Traslado privado con aire acondicionado revisado en comodidad de asientos y espacio para equipos de movilidad."
+            }
+          ],
+          "travelNotes": [
+            "Alojamiento en la zona de Negombo / aeropuerto, muy cerca del Aeropuerto Internacional Bandaranaike.",
+            "No se programan excursiones exigentes el día de llegada para que los huéspedes puedan descansar cómodamente."
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Pinnawala, Jardín de Especias de Matale y Dambulla",
+          "subtitle": "Suave Corredor Cultural hacia el Triángulo Cultural",
+          "destination": "Pinnawala · Matale · Dambulla",
+          "overnight": "Área de Dambulla / Habarana",
+          "introduction": "Tras un desayuno relajado, emprenda la ruta hacia el interior con paradas de confort planificadas por el camino. Observe a los apacibles elefantes asiáticos en el Orfanato de Elefantes de Pinnawala desde las áreas designadas para visitantes, explore un aromático jardín de especias en Matale e instálese en su tranquilo retiro en Dambulla / Habarana.",
+          "activities": [
+            {
+              "title": "Orfanato de Elefantes de Pinnawala",
+              "description": "Contemple manadas rescatadas desde las zonas designadas para visitantes a un ritmo cómodo, sujeto al acceso del recinto y los horarios operativos del día."
+            },
+            {
+              "title": "Visita al Jardín de Especias de Matale",
+              "description": "Disfrute de un fragante recorrido entre canela, cardamomo, clavo y flora medicinal tropical en Matale, sujeto a horarios de apertura y acceso por senderos llanos."
+            },
+            {
+              "title": "Registro en Dambulla / Habarana y Descanso Vespertino",
+              "description": "Llegada a la serena región del Triángulo Cultural con pausas de confort programadas y tiempo libre en el hotel."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Elefantes asiáticos descansando en áreas sombreadas del Orfanato de Elefantes de Pinnawala",
+              "caption": "Orfanato de Elefantes de Pinnawala — Observación de elefantes desde zonas designadas para visitantes."
+            },
+            {
+              "alt": "Sendero sombreado en un jardín de especias rodeado de plantas tropicales en Matale",
+              "caption": "Jardín de Especias de Matale — Descubriendo aromáticas hierbas y especias de Ceilán sin prisas."
+            }
+          ],
+          "travelNotes": [
+            "Paradas de descanso programadas incluidas durante todo el trayecto hacia el interior.",
+            "Recintos confirmados con antelación para observación sobre terreno llano y opciones de asiento."
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Dambulla, Vistas de Sigiriya y Safari de Fauna",
+          "subtitle": "Patrimonio a Nivel del Suelo, Exterior de la Roca del León y Safari en Habarana",
+          "destination": "Dambulla · Sigiriya · Habarana",
+          "overnight": "Área de Dambulla / Habarana",
+          "introduction": "Viva el Triángulo Cultural de Sri Lanka con una planificación atenta del acceso: explore el Templo de las Cuevas de Dambulla utilizando zonas a nivel del suelo o sin escalones cuando estén disponibles, admire la emblemática Fortaleza en Roca de Sigiriya desde pintorescos miradores exteriores llanos sin subir escaleras y disfrute de un safari vespertino de fauna en la zona de Habarana.",
+          "activities": [
+            {
+              "title": "Templo de las Cuevas de Dambulla (Plan a Nivel del Suelo)",
+              "description": "Recorra los terrenos inferiores accesibles del templo y el recinto del museo. Dado que los santuarios en las cuevas superiores requieren empinadas escalinatas de piedra, no se promete acceso en silla de ruedas al interior de las cuevas."
+            },
+            {
+              "title": "Vistas Exteriores de la Fortaleza en Roca de Sigiriya",
+              "description": "Disfrute de nítidas vistas panorámicas y fotografías familiares de la Roca del León (UNESCO) desde miradores exteriores llanos y avenidas ajardinadas, sin ningún ascenso incluido."
+            },
+            {
+              "title": "Safari de Fauna en el Área de Habarana",
+              "description": "Adéntrese en Minneriya, Kaudulla o el Parque Ecológico Hurulu —seleccionado según el desplazamiento de los elefantes y las condiciones del parque— con traslado y asiento adecuados confirmados previamente."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Estupa dorada a nivel del suelo y entrada del complejo del templo en Dambulla",
+              "caption": "Complejo del Templo de las Cuevas de Dambulla — Zonas a nivel del suelo (las cuevas superiores tienen escalones)."
+            },
+            {
+              "alt": "Vista exterior de la Fortaleza en Roca del León de Sigiriya desde los jardines llanos del palacio",
+              "caption": "Fortaleza en Roca de Sigiriya — Pintorescos miradores exteriores sin necesidad de subir."
+            },
+            {
+              "alt": "Elefantes salvajes de Sri Lanka reunidos en la pradera durante un safari en el área de Habarana",
+              "caption": "Safari de Fauna en Habarana — Minneriya, Kaudulla o Parque Ecológico Hurulu."
+            }
+          ],
+          "travelNotes": [
+            "Los jeeps 4x4 estándar de safari son vehículos altos respecto al suelo; antes de la salida se organizan el acceso seguro, la estabilidad del asiento y el apoyo del acompañante.",
+            "No se requiere subir en absoluto en Sigiriya; el itinerario contempla únicamente vistas exteriores llanas."
+          ]
+        },
+        {
+          "day": 4,
+          "title": "De Habarana a Kandy",
+          "subtitle": "Recorrido Panorámico Central y Artesanía Tradicional en Madera Tallada",
+          "destination": "Kandy",
+          "overnight": "Kandy",
+          "introduction": "Deje atrás el Triángulo Cultural y diríjase suavemente hacia la capital real de las colinas, Kandy, haciendo cómodas pausas por el camino. Deténgase en talleres seleccionados de talla tradicional de madera para admirar a los artesanos dando forma a piezas de ébano, palisandro y caoba antes de registrarse en su hotel de Kandy para disfrutar de una velada tranquila.",
+          "activities": [
+            {
+              "title": "Traslado Privado Panorámico a Kandy",
+              "description": "Viaje hacia el sur atravesando verdes paisajes al pie de las montañas con pausas de confort flexibles siempre que sea necesario."
+            },
+            {
+              "title": "Talleres Tradicionales de Talla de Madera",
+              "description": "Observe a maestros artesanos tallando delicados motivos tradicionales y máscaras, sujeto a horarios de apertura del taller y zonas accesibles de exposición."
+            },
+            {
+              "title": "Registro en el Hotel de Kandy y Tarde sin Prisas",
+              "description": "Instálese cómodamente en su alojamiento en Kandy con tiempo relajado de descanso."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Maestro artesano esrilanqués tallando máscaras y artesanías tradicionales de madera",
+              "caption": "Taller tradicional de talla de madera de Sri Lanka en la ruta hacia Kandy."
+            },
+            {
+              "alt": "Tranquilo reflejo dorado al atardecer sobre el lago de Kandy rodeado de verdes colinas",
+              "caption": "Serena llegada a Kandy, la capital real de las colinas de Sri Lanka."
+            }
+          ],
+          "travelNotes": [
+            "Áreas de exposición para visitantes en los talleres confirmadas previamente para facilitar el acceso."
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Explorar Kandy",
+          "subtitle": "Sri Dalada Maligawa, Museo de Gemas y Espectáculo de Danza Cultural",
+          "destination": "Kandy",
+          "overnight": "Kandy",
+          "introduction": "Dedique una jornada cultural completa en Kandy organizada a un ritmo cómodo. Visite Sri Dalada Maligawa (el Templo del Sagrado Diente de Buda) por recorridos inferiores o manejables planificados de antemano, descubra las gemas de Ceilán en un Museo de Gemas de Kandy y disfrute de un vibrante espectáculo tradicional de danza kandiana.",
+          "activities": [
+            {
+              "title": "Sri Dalada Maligawa (Templo del Sagrado Diente de Buda)",
+              "description": "Explore el recinto del templo y enclaves cercanos de Kandy siguiendo una ruta cuidadosamente seleccionada, teniendo en cuenta escalones, umbrales y zonas concurridas."
+            },
+            {
+              "title": "Museo de Gemas de Kandy",
+              "description": "Conozca los célebres zafiros azules de Sri Lanka y la tradición minera gemológica en una sala de exposición climatizada."
+            },
+            {
+              "title": "Espectáculo Tradicional de Danza Cultural de Kandy",
+              "description": "Disfrute por la tarde del patrimonio de percusión y danza clásica con asientos y acceso al recinto verificados con antelación."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Templo del Sagrado Diente de Buda Sri Dalada Maligawa junto al lago de Kandy",
+              "caption": "Sri Dalada Maligawa — Templo del Sagrado Diente de Buda, Kandy."
+            },
+            {
+              "alt": "Brillantes zafiros azules tallados de Ceilán expuestos en un Museo de Gemas de Kandy",
+              "caption": "Museo de Gemas de Kandy — Descubriendo los históricos zafiros de Ceilán y su legado."
+            },
+            {
+              "alt": "Bailarín tradicional kandiano de Sri Lanka con tocado ceremonial plateado Ves",
+              "caption": "Espectáculo nocturno tradicional de danza cultural en Kandy."
+            }
+          ],
+          "travelNotes": [
+            "Se exige vestimenta respetuosa que cubra hombros y rodillas dentro de Sri Dalada Maligawa; el calzado debe retirarse en los patios sagrados.",
+            "Asientos del teatro y rutas de acceso sin escalones revisados antes del espectáculo cultural."
+          ]
+        },
+        {
+          "day": 6,
+          "title": "De Kandy a Nuwara Eliya",
+          "subtitle": "Tierras Altas del Té y Fábrica Histórica de Té de Ceilán",
+          "destination": "Nuwara Eliya",
+          "overnight": "Nuwara Eliya",
+          "introduction": "Ascienda con suavidad desde Kandy hacia las frescas tierras altas envueltas en bruma de Nuwara Eliya. Deténgase en ruta en una clásica fábrica de té de Ceilán para descubrir cómo las hojas cosechadas a mano se convierten en la infusión emblemática de Sri Lanka, con zonas para visitantes y desplazamiento interior seguro verificados previamente.",
+          "activities": [
+            {
+              "title": "Trayecto Panorámico por las Tierras Altas",
+              "description": "Recorra sinuosas carreteras de montaña bordeadas por laderas de té color esmeralda y valles en cascada, deteniéndose libremente para contemplar las vistas y descansar."
+            },
+            {
+              "title": "Visita a una Fábrica de Té de Ceilán",
+              "description": "Visite una fábrica de té en funcionamiento y deguste una taza recién preparada de puro té de Ceilán, sujeto a horarios operativos y acceso interior confirmado."
+            },
+            {
+              "title": "Registro en el Hotel de Nuwara Eliya",
+              "description": "Instálese en su acogedor refugio de montaña y relájese en el refrescante clima de Nuwara Eliya."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Hojas verdes de té recién recogidas marchitándose en bandejas dentro de una fábrica de té de Ceilán",
+              "caption": "Fábrica de Té de Ceilán — Proceso tradicional de marchitado y elaboración del té en ruta."
+            },
+            {
+              "alt": "Plantaciones de té en terrazas color esmeralda cubriendo las colinas hacia Nuwara Eliya",
+              "caption": "Fincas panorámicas de té de montaña ascendiendo rumbo a Nuwara Eliya."
+            }
+          ],
+          "travelNotes": [
+            "Se recomienda llevar jerséis o chaquetas ligeras para el fresco clima nocturno de las tierras altas."
+          ]
+        },
+        {
+          "day": 7,
+          "title": "Visitas en Nuwara Eliya",
+          "subtitle": "Lago Gregory y Sereno Ocio en las Tierras Altas",
+          "destination": "Nuwara Eliya",
+          "overnight": "Nuwara Eliya",
+          "introduction": "Mantenga el Día 7 deliberadamente apacible en Nuwara Eliya, disfrutando de dos noches en las frescas tierras altas para descansar bien a mitad del viaje. Pasee a pie o en silla por los paseos llanos junto al lago Gregory, disfrute de miradores panorámicos seleccionados según el clima y disponga de abundante tiempo libre.",
+          "activities": [
+            {
+              "title": "Paseo junto al Lago Gregory",
+              "description": "Respire aire puro de montaña por senderos llanos junto al lago y praderas sombreadas en torno al lago Gregory, sujeto al estado del firme."
+            },
+            {
+              "title": "Miradores Seleccionados de las Tierras Altas",
+              "description": "Breves paradas opcionales en jardines panorámicos o enclaves históricos coloniales de la ciudad adaptadas con naturalidad a su nivel de energía diario."
+            },
+            {
+              "title": "Descanso Flexible y Relajación en la Montaña",
+              "description": "Relájese en su hotel rodeado de tranquilos paisajes de montaña y sin ninguna prisa por la tarde."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Aguas serenas y orillas llanas junto al lago Gregory en Nuwara Eliya",
+              "caption": "Lago Gregory — Relajación junto al lago por recorridos llanos en Nuwara Eliya."
+            },
+            {
+              "alt": "Tranquilo valle verde de las tierras altas y brumas de montaña en Nuwara Eliya",
+              "caption": "Serena atmósfera de montaña y paisajes del país del té."
+            }
+          ],
+          "travelNotes": [
+            "El horario flexible se adapta sin esfuerzo a la bruma de montaña, los ratos de sol o el descanso vespertino."
+          ]
+        },
+        {
+          "day": 8,
+          "title": "De Nuwara Eliya a Ella",
+          "subtitle": "Mirador Seguro de las Cataratas de Ravana y Puente de los Nueve Arcos",
+          "destination": "Ella",
+          "overnight": "Ella",
+          "introduction": "Viaje en vehículo privado desde Nuwara Eliya hasta el pintoresco valle de Ella a través de verdes pasos de montaña. Haga una pausa en una plataforma segura junto a la carretera para contemplar las cataratas de Ravana y visite el célebre Puente de los Nueve Arcos desde el mirador accesible más adecuado según la movilidad y comodidad del huésped.",
+          "activities": [
+            {
+              "title": "Trayecto Privado por Pasos Panorámicos de Montaña",
+              "description": "Desplácese cómodamente en vehículo privado con aire acondicionado directamente desde Nuwara Eliya hasta Ella, evitando las empinadas escaleras de las estaciones ferroviarias."
+            },
+            {
+              "title": "Mirador Seguro junto a la Carretera de las Cataratas de Ravana",
+              "description": "Admire y fotografíe las cataratas de Ravana desde la zona segura de observación habilitada junto a la carretera, evitando rocas resbaladizas y senderos empinados."
+            },
+            {
+              "title": "Mirador Accesible del Puente de los Nueve Arcos",
+              "description": "Contemple el famoso viaducto de piedra de Ella desde la terraza de observación más manejable según la movilidad del huésped (o desde un tranquilo café mirador sobre el valle)."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Cataratas de Ravana cayendo junto a una barandilla de mirador seguro al borde de la carretera cerca de Ella",
+              "caption": "Cataratas de Ravana — Área segura de observación junto a la carretera en el descenso hacia Ella."
+            },
+            {
+              "alt": "Histórico Puente de los Nueve Arcos rodeado de dosel boscoso y laderas de té en Ella",
+              "caption": "Puente de los Nueve Arcos — Contemplado desde un mirador manejable en Ella."
+            }
+          ],
+          "travelNotes": [
+            "El traslado directo en vehículo privado durante toda la jornada mantiene las transiciones simples y libres de estrés.",
+            "Los senderos directos hacia las vías del Puente de los Nueve Arcos tienen tramos inclinados; nuestro guía selecciona la opción de observación accesible más segura para usted."
+          ]
+        },
+        {
+          "day": 9,
+          "title": "De Ella a Mirissa / Weligama",
+          "subtitle": "Descenso hacia la Cálida Costa Sur",
+          "destination": "Mirissa",
+          "overnight": "Área de Mirissa / Weligama",
+          "introduction": "Deje atrás las brumosas tierras altas mientras desciende hacia las doradas playas bordeadas de palmeras de Mirissa y Weligama en la costa sur de Sri Lanka. Con paradas de descanso programadas en ruta, llegue con total suavidad a su hotel costero para disfrutar de una apacible tarde frente al océano Índico.",
+          "activities": [
+            {
+              "title": "Cómodo Traslado Privado de las Tierras Altas a la Costa",
+              "description": "Recorrido panorámico hacia el sur con pausas programadas para refrescos y uso de aseos durante el camino."
+            },
+            {
+              "title": "Registro en Mirissa / Weligama y Descanso frente al Mar",
+              "description": "Instálese en su alojamiento costero disfrutando de la brisa marina abierta y de una tarde tranquila a su aire."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Bahía bordeada de palmeras y suave oleaje turquesa en la costa sur de Mirissa",
+              "caption": "Costa de Mirissa / Weligama — Relajante ambiente frente al mar tras el recorrido por las tierras altas."
+            },
+            {
+              "alt": "Promontorio de palmeras con vistas a las aguas turquesas del océano Índico en Mirissa",
+              "caption": "Cálido paisaje de la costa sur sobre el océano Índico."
+            }
+          ],
+          "travelNotes": [
+            "Dos noches consecutivas en la costa permiten un descanso matinal sin prisas."
+          ]
+        },
+        {
+          "day": 10,
+          "title": "Experiencia de Avistamiento de Ballenas",
+          "subtitle": "Excursión Oceánica Matinal u Ocio Costero en Mirissa",
+          "destination": "Mirissa",
+          "overnight": "Área de Mirissa / Weligama",
+          "introduction": "Siempre que las condiciones estacionales, el mar tranquilo y la idoneidad de embarque del huésped lo permitan, embárquese en una inolvidable excursión en barco para avistar ballenas desde la costa de Mirissa en busca de ballenas azules y delfines. El resto de la jornada queda completamente libre para descansar junto al mar.",
+          "activities": [
+            {
+              "title": "Avistamiento de Ballenas en Mirissa (Sujeto a Embarque Seguro)",
+              "description": "Excursión marítima matinal sujeta a la temporada, el estado del mar y la verificación previa de escalones de embarque, pasamanos, asientos y aseos a bordo, o bien una serena alternativa costera si no resultara adecuada."
+            },
+            {
+              "title": "Tarde Relajada en la Costa Sur",
+              "description": "Disfrute de un ocio sin prisas en su hotel de Mirissa / Weligama durante el resto de la tarde."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Aleta caudal de ballena emergiendo en aguas abiertas del océano Índico frente a Mirissa",
+              "caption": "Avistamiento de Ballenas en Mirissa — Sujeto al estado estacional del mar y a un embarque seguro."
+            }
+          ],
+          "travelNotes": [
+            "Los avistamientos de fauna marina son fenómenos naturales y no pueden garantizarse.",
+            "Los escalones de embarque, pasamanos, asientos y adecuación de los aseos se verifican con antelación, con una tranquila alternativa costera lista si el mar o el embarque no resultan apropiados."
+          ]
+        },
+        {
+          "day": 11,
+          "title": "Fuerte de Galle y Safari en Barca por el Río Madu",
+          "subtitle": "Patrimonio del Sur, Manglares de Balapitiya y Traslado a Colombo",
+          "destination": "Galle · Balapitiya · Colombo",
+          "overnight": "Colombo",
+          "introduction": "Viaje hacia el oeste siguiendo la costa para explorar sectores manejables del Fuerte de Galle (Patrimonio de la UNESCO), disfrutando de la brisa marina y de vistas desde sus murallas centenarias. Continúe hacia Balapitiya para realizar un apacible safari en barca por el río Madu entre lagunas de manglares —sujeto a la verificación previa de un embarcadero y embarque seguros— antes de llegar a Colombo para su última noche.",
+          "activities": [
+            {
+              "title": "Histórico Fuerte de Galle (Sectores Manejables Seleccionados)",
+              "description": "Descubra paseos llanos seleccionados, vistas al mar desde el faro y encantadora arquitectura colonial, planificando cuidadosamente los recorridos evitando adoquines y callejuelas irregulares."
+            },
+            {
+              "title": "Safari en Barca por el Río Madu en Balapitiya",
+              "description": "Deslícese entre tranquilas islas de manglares en el estuario una vez verificados previamente el acceso al embarcadero, el embarque seguro en la barca y unos asientos estables."
+            },
+            {
+              "title": "Traslado Vespertino a Colombo",
+              "description": "Cómodo traslado por la autopista costera hacia la cosmopolita capital de Sri Lanka con paradas de descanso según sea necesario."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Faro del Fuerte de Galle y muralla frente al océano sur bordeada de palmeras",
+              "caption": "Fuerte de Galle — Históricas murallas frente al océano y rutas de visita manejables."
+            },
+            {
+              "alt": "Histórica calle patrimonial dentro del Fuerte de Galle declarado Patrimonio de la UNESCO",
+              "caption": "Fuerte de Galle — Evocadoras calles coloniales neerlandesas (se tienen en cuenta tramos adoquinados)."
+            },
+            {
+              "alt": "Barca turística abierta navegando con calma por el río Madu en Balapitiya",
+              "caption": "Safari en Barca por el Río Madu, Balapitiya — Sujeto a embarcadero y embarque seguros."
+            },
+            {
+              "alt": "Exuberantes reflejos de manglares verdes junto a los tranquilos canales del río Madu en Balapitiya",
+              "caption": "Serenas islas de manglares a lo largo del estuario del río Madu."
+            }
+          ],
+          "travelNotes": [
+            "Algunas callejuelas dentro del histórico Fuerte de Galle están adoquinadas o son irregulares; las rutas se eligen con comodidad según la movilidad del huésped.",
+            "El tipo de embarcación en el río Madu, los escalones del embarcadero y la estabilidad de los asientos se confirman antes de la llegada."
+          ]
+        },
+        {
+          "day": 12,
+          "title": "Colombo y Salida",
+          "subtitle": "Suaves Impresiones de la Ciudad y Traslado Asistido de Salida al Aeropuerto",
+          "destination": "Colombo · Aeropuerto Internacional Bandaranaike",
+          "overnight": "Salida",
+          "introduction": "Disfrute de un desayuno relajado en su hotel de Colombo. Dependiendo del horario de su vuelo, realice un breve y cómodo recorrido panorámico en vehículo privado junto a destacados enclaves de Colombo o adquiera los últimos tés de Sri Lanka y recuerdos antes de un traslado privado puntual al Aeropuerto Internacional Bandaranaike con tiempo de sobra para la facturación y la asistencia aeroportuaria de movilidad solicitada.",
+          "activities": [
+            {
+              "title": "Mañana Relajada en Colombo o Breve Recorrido Urbano",
+              "description": "Suave visita panorámica opcional o mañana tranquila en el hotel adaptada con fluidez al horario de su vuelo."
+            },
+            {
+              "title": "Traslado Privado de Salida al Aeropuerto",
+              "description": "Llegue cómodamente al Aeropuerto Internacional Bandaranaike con amplia antelación al embarque para contar con apoyo de equipaje y la asistencia aeroportuaria solicitada previamente."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Verdes praderas y panorámica del paseo marítimo en Colombo, Sri Lanka",
+              "caption": "Colombo — Suave recorrido matinal según el horario del vuelo de salida."
+            },
+            {
+              "alt": "Zona de la terminal de salidas internacionales en el Aeropuerto Internacional Bandaranaike",
+              "caption": "Traslado privado de salida al aeropuerto con tiempo generoso para facturación y asistencia."
+            }
+          ],
+          "travelNotes": [
+            "Las solicitudes de asistencia especial de la aerolínea (silla de ruedas en puertas de embarque y mostradores de facturación) deben registrarse también directamente con su aerolínea antes del viaje."
+          ]
+        }
+      ],
+      "destinationGallery": [
+        {
+          "id": "acc-gal-1",
+          "title": "Orfanato de Elefantes de Pinnawala",
+          "region": "Kegalle",
+          "pill": "Gentiles Gigantes",
+          "desc": "Observe cómodamente a elefantes asiáticos rescatados desde las áreas designadas para visitantes.",
+          "alt": "Elefantes descansando en terrenos sombreados del Orfanato de Elefantes de Pinnawala",
+          "caption": "Orfanato de Elefantes de Pinnawala — Áreas designadas de observación para visitantes."
+        },
+        {
+          "id": "acc-gal-2",
+          "title": "Jardín de Especias de Matale",
+          "region": "Matale",
+          "pill": "Especias y Hierbas",
+          "desc": "Recorra senderos entre canela, nuez moscada, cardamomo y jardines herbales tradicionales.",
+          "alt": "Sendero sombreado en un jardín de especias de Matale",
+          "caption": "Jardín de Especias de Matale — Fragantes especias de Ceilán y plantas medicinales."
+        },
+        {
+          "id": "acc-gal-3",
+          "title": "Recinto del Templo de las Cuevas de Dambulla",
+          "region": "Dambulla",
+          "pill": "Plan a Nivel del Suelo",
+          "desc": "Histórica estupa dorada y zonas inferiores del templo planificadas cuidadosamente sin promesas de acceso en silla de ruedas a las cuevas superiores.",
+          "alt": "Complejo dorado del templo de Dambulla visto desde el nivel del suelo",
+          "caption": "Templo de las Cuevas de Dambulla — Planificación del recinto a nivel del suelo (las cuevas conllevan escalones)."
+        },
+        {
+          "id": "acc-gal-4",
+          "title": "Vistas Exteriores de la Roca de Sigiriya",
+          "region": "Sigiriya",
+          "pill": "Miradores Llanos",
+          "desc": "Emblemática Roca del León (UNESCO) contemplada desde jardines exteriores llanos, sin ascenso incluido.",
+          "alt": "Fortaleza en Roca de Sigiriya vista desde jardines exteriores llanos",
+          "caption": "Fortaleza en Roca de Sigiriya — Vistas exteriores llanas sin ningún ascenso."
+        },
+        {
+          "id": "acc-gal-5",
+          "title": "Safari de Fauna en Habarana",
+          "region": "Minneriya / Kaudulla / Hurulu",
+          "pill": "Safari de Fauna",
+          "desc": "Recorrido vespertino en reserva de elefantes adaptado al movimiento de la fauna y a la seguridad confirmada de acceso al vehículo.",
+          "alt": "Elefantes salvajes de Sri Lanka en las praderas del safari de Habarana",
+          "caption": "Safari de fauna en el área de Habarana en Minneriya, Kaudulla o Parque Ecológico Hurulu."
+        },
+        {
+          "id": "acc-gal-6",
+          "title": "Talla Tradicional en Madera",
+          "region": "Tierras Altas Centrales",
+          "pill": "Artesanía Local",
+          "desc": "Conozca a hábiles talladores esrilanqueses elaborando máscaras y piezas tradicionales de madera.",
+          "alt": "Tallador tradicional de madera de Sri Lanka esculpiendo figuras de madera",
+          "caption": "Artesanía tradicional esrilanquesa de talla en madera de camino a Kandy."
+        },
+        {
+          "id": "acc-gal-7",
+          "title": "Sri Dalada Maligawa (Templo del Diente)",
+          "region": "Kandy",
+          "pill": "Patrimonio Sagrado",
+          "desc": "Venerado santuario real de la reliquia del diente de Sri Lanka recorrido a un ritmo flexible con ruta planificada de antemano.",
+          "alt": "Templo del Sagrado Diente de Buda en Kandy",
+          "caption": "Sri Dalada Maligawa — Templo del Sagrado Diente de Buda, Kandy."
+        },
+        {
+          "id": "acc-gal-8",
+          "title": "Museo de Gemas de Kandy y Zafiros",
+          "region": "Kandy",
+          "pill": "Gemas de Ceilán",
+          "desc": "Descubra zafiros azules naturales de Ceilán y la tradición gemológica y de joyería en Kandy.",
+          "alt": "Zafiros azules tallados expuestos en el Museo de Gemas de Kandy",
+          "caption": "Museo de Gemas de Kandy — Auténticos zafiros de Sri Lanka y oficio joyero."
+        },
+        {
+          "id": "acc-gal-9",
+          "title": "Espectáculo de Danza Cultural de Kandy",
+          "region": "Kandy",
+          "pill": "Patrimonio Vivo",
+          "desc": "Coreografía clásica kandiana y percusión tradicional en un teatro vespertino.",
+          "alt": "Bailarín cultural kandiano actuando con atavío ceremonial plateado tradicional",
+          "caption": "Espectáculo tradicional de danza cultural en Kandy con acceso al recinto verificado previamente."
+        },
+        {
+          "id": "acc-gal-10",
+          "title": "Fábrica y Plantaciones de Té de Ceilán",
+          "region": "Tierras del Té",
+          "pill": "Puro Té de Ceilán",
+          "desc": "Hojas de montaña recién marchitadas y aromáticas degustaciones en el corazón del té de Sri Lanka.",
+          "alt": "Hojas frescas de té dentro de una fábrica de té de Ceilán en funcionamiento",
+          "caption": "Visita a una fábrica de té de Ceilán en activo en ruta de Kandy a Nuwara Eliya."
+        },
+        {
+          "id": "acc-gal-11",
+          "title": "Nuwara Eliya y Lago Gregory",
+          "region": "Nuwara Eliya",
+          "pill": "Pequeña Inglaterra",
+          "desc": "Tranquilos paseos junto al lago y refrescantes paisajes de montaña a 1.868 metros de altitud.",
+          "alt": "Aguas serenas y verde orilla del lago Gregory en Nuwara Eliya",
+          "caption": "Lago Gregory y tranquilas visitas por las tierras altas en Nuwara Eliya."
+        },
+        {
+          "id": "acc-gal-12",
+          "title": "Cataratas de Ravana",
+          "region": "Valle de Ella",
+          "pill": "Mirador Seguro",
+          "desc": "Espectacular cascada escalonada observada de forma segura desde puntos designados junto a la carretera.",
+          "alt": "Cataratas de Ravana contempladas tras la barandilla de seguridad de un mirador",
+          "caption": "Cataratas de Ravana — Punto de observación seguro junto a la carretera camino de Ella."
+        },
+        {
+          "id": "acc-gal-13",
+          "title": "Puente de los Nueve Arcos",
+          "region": "Ella",
+          "pill": "Vista Panorámica",
+          "desc": "Histórico viaducto ferroviario de piedra admirado desde el mirador más manejable adaptado a la movilidad del huésped.",
+          "alt": "Puente de los Nueve Arcos alzándose sobre el verde valle selvático en Ella",
+          "caption": "Puente de los Nueve Arcos — Opciones manejables de observación panorámica en Ella."
+        },
+        {
+          "id": "acc-gal-14",
+          "title": "Avistamiento de Ballenas en Mirissa",
+          "region": "Mirissa",
+          "pill": "Océano del Sur",
+          "desc": "Avistamiento estacional de ballenas azules y delfines acróbatas sujeto a mar tranquilo y embarque seguro.",
+          "alt": "Ballena saliendo a la superficie en una excursión marítima frente a Mirissa",
+          "caption": "Avistamiento de Ballenas en Mirissa — Sujeto al estado del mar y a un embarque seguro confirmado."
+        },
+        {
+          "id": "acc-gal-15",
+          "title": "Fuerte de Galle y Murallas Históricas",
+          "region": "Galle",
+          "pill": "Patrimonio UNESCO",
+          "desc": "Murallas costeras del siglo XVII y panorámicas del océano a lo largo de paseos manejables seleccionados.",
+          "alt": "Histórico faro del Fuerte de Galle y murallas frente al océano",
+          "caption": "Fuerte de Galle — Sectores seleccionados frente al mar con ambiente de murallas históricas."
+        },
+        {
+          "id": "acc-gal-16",
+          "title": "Safari en Barca por el Río Madu",
+          "region": "Balapitiya",
+          "pill": "Santuario de Manglares",
+          "desc": "Tranquilo paseo en barca por los manglares de Balapitiya tras confirmar un embarcadero seguro y asientos adecuados.",
+          "alt": "Barcas navegando por las aguas tranquilas del río Madu en Balapitiya",
+          "caption": "Safari en Barca por el Río Madu, Balapitiya — Sujeto a idoneidad del embarcadero y embarque."
         }
       ]
     }

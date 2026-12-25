@@ -98,7 +98,7 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -107,7 +107,7 @@ body {
   line-height: 1.65;
   color: var(--color-text-main);
   background-color: var(--color-cloud-white);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -656,6 +656,7 @@ ul, ol {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -667,6 +668,7 @@ ul, ol {
 
 .hero-inner-page {
   min-height: 60vh;
+  min-height: 60dvh;
   padding-top: calc(var(--header-height) + 2rem);
   padding-bottom: 4rem;
 }
@@ -2678,7 +2680,7 @@ ul, ol {
 .form-input, .form-select, .form-textarea {
   width: 100%;
   padding: 0.8rem 1rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--color-text-main);
   background-color: var(--color-cloud-white);
   border: var(--border-medium);
@@ -5241,7 +5243,7 @@ ul, ol {
   width: 100%;
   padding: 0.75rem 1rem;
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--color-text-main);
   background: #FFFFFF;
   border: 1px solid rgba(23, 59, 53, 0.18);
@@ -6139,7 +6141,6 @@ ul, ol {
 
 .honeymoon-exp-card:hover {
   border-color: var(--color-accent);
-}
   box-shadow: 0 6px 18px rgba(29, 66, 52, 0.08);
 }
 
@@ -6465,7 +6466,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.6rem;
+  min-height: 44px;
+  padding: 0.55rem 0.65rem;
   border-radius: var(--radius-sm, 4px);
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -6548,4 +6550,485 @@ body {
 [dir="rtl"] .nav-link::after {
   left: auto;
   right: 0;
+}
+
+/* ==========================================================================
+   TOURS CATALOG SEARCH, ACCESSIBLE & ASSISTED TOUR COMPONENTS
+   ========================================================================== */
+.tours-catalog-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 2.25rem;
+}
+
+.tours-catalog-toolbar .filter-tabs {
+  margin-bottom: 0;
+}
+
+.tours-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+}
+
+.tours-search-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted, #737A75);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tours-search-input {
+  width: 100%;
+  padding: 0.78rem 2.75rem 0.78rem 2.75rem;
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+  background: var(--color-white, #FFFFFF);
+  color: var(--color-text, #303532);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tours-search-input:focus {
+  outline: none;
+  border-color: var(--color-primary, #173B35);
+  box-shadow: 0 0 0 3px rgba(23, 59, 53, 0.1);
+}
+
+.tours-search-clear {
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(23, 59, 53, 0.08);
+  color: var(--color-primary, #173B35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tours-search-clear[hidden] {
+  display: none;
+}
+
+.tours-search-clear:hover {
+  background: rgba(23, 59, 53, 0.16);
+}
+
+.tours-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+}
+
+.tour-card-accessible-package {
+  border-color: rgba(23, 59, 53, 0.22);
+}
+
+.tour-badge-accessible {
+  background-color: var(--color-primary, #173B35);
+  color: var(--color-white, #FFFFFF);
+  border: 1px solid rgba(198, 163, 106, 0.55);
+}
+
+/* Dedicated Personal Travel Companion Showcase */
+.companion-showcase-section {
+  background: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-left: 4px solid var(--color-primary, #173B35);
+  border-radius: var(--radius-md, 6px);
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.companion-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.companion-eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark, #9E7A40);
+  margin-bottom: 0.45rem;
+}
+
+.companion-heading {
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--color-primary, #173B35);
+  margin: 0 0 1rem 0;
+}
+
+.companion-intro p {
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--color-text, #303532);
+  margin: 0 0 0.85rem 0;
+}
+
+.companion-points-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0 0 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+.companion-points-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--color-text, #303532);
+}
+
+.companion-points-list li svg {
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+  color: var(--color-primary, #173B35);
+}
+
+.companion-media-figure {
+  margin: 0;
+}
+
+.companion-media-frame {
+  border-radius: var(--radius-md, 6px);
+  overflow: hidden;
+  border: 1px solid var(--color-border, #E7E8E3);
+  aspect-ratio: 4 / 3;
+  background: var(--color-background, #F7F5EF);
+}
+
+.companion-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.companion-media-caption {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-muted, #737A75);
+  margin-top: 0.65rem;
+}
+
+.companion-disclaimer-box {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  background: var(--color-background, #F7F5EF);
+  border: 1px solid rgba(198, 163, 106, 0.48);
+  border-left: 3px solid var(--color-accent, #C6A36A);
+  border-radius: var(--radius-sm, 4px);
+}
+
+.companion-disclaimer-title {
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-primary, #173B35);
+  margin: 0 0 0.4rem 0;
+}
+
+.companion-disclaimer-box p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--color-text, #303532);
+  margin: 0;
+}
+
+/* Accessibility & Travel Considerations Section */
+.accessibility-notes-section {
+  background: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+  padding: 2rem;
+  margin: 2rem 0;
+}
+
+.accessibility-section-header {
+  margin-bottom: 1.4rem;
+}
+
+.accessibility-section-intro {
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--color-text, #303532);
+  margin: 0.5rem 0 0 0;
+}
+
+.accessibility-considerations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.accessibility-consideration-item {
+  background: var(--color-background, #F7F5EF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-sm, 4px);
+  padding: 1rem 1.15rem;
+}
+
+.accessibility-consideration-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-primary, #173B35);
+  margin: 0 0 0.4rem 0;
+}
+
+.accessibility-consideration-label svg {
+  flex-shrink: 0;
+  color: var(--color-accent-dark, #9E7A40);
+}
+
+.accessibility-consideration-item p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text, #303532);
+  margin: 0;
+}
+
+.accessibility-consultation-banner {
+  margin-top: 1.35rem;
+  padding: 1.05rem 1.25rem;
+  background: var(--color-primary, #173B35);
+  color: var(--color-white, #FFFFFF);
+  border-radius: var(--radius-sm, 4px);
+  border-left: 4px solid var(--color-accent, #C6A36A);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* Clean Day Gallery Captions (No Overlays on Photography) */
+.day-gallery-clean {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.day-gallery-clean-figure {
+  margin: 0;
+  background: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day-gallery-clean-figure:hover {
+  border-color: var(--color-accent, #C6A36A);
+  box-shadow: 0 6px 18px rgba(23, 59, 53, 0.08);
+}
+
+.day-gallery-clean-img-wrap {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-background, #F7F5EF);
+}
+
+.day-gallery-clean-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.day-gallery-clean-figure:hover .day-gallery-clean-img-wrap img {
+  transform: scale(1.03);
+}
+
+.day-gallery-clean-caption {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-text, #303532);
+  background: var(--color-white, #FFFFFF);
+}
+
+/* Transportation Suitability & FAQ Accordion */
+.transport-suitability-box {
+  background: var(--color-background, #F7F5EF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+  padding: 1.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.tour-exclusions-note {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border, #E7E8E3);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--color-muted, #737A75);
+}
+
+.tour-faq-section {
+  background: var(--color-white, #FFFFFF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+  padding: 2rem;
+  margin-top: 2rem;
+}
+
+.tour-faq-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.1rem;
+  border-top: 1px solid var(--color-border, #E7E8E3);
+}
+
+.tour-faq-item {
+  border-bottom: 1px solid var(--color-border, #E7E8E3);
+}
+
+.tour-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 0.25rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--color-primary, #173B35);
+  cursor: pointer;
+}
+
+.tour-faq-trigger svg {
+  flex-shrink: 0;
+  color: var(--color-accent-dark, #9E7A40);
+  transition: transform 0.22s ease;
+}
+
+.tour-faq-item.is-open .tour-faq-trigger svg {
+  transform: rotate(180deg);
+}
+
+.tour-faq-panel {
+  display: none;
+  padding: 0 0.25rem 1.1rem 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--color-text, #303532);
+}
+
+.tour-faq-item.is-open .tour-faq-panel {
+  display: block;
+}
+
+.enq-accessible-fieldset {
+  margin-top: 0.5rem;
+  padding: 1.25rem;
+  background: var(--color-background, #F7F5EF);
+  border: 1px solid var(--color-border, #E7E8E3);
+  border-radius: var(--radius-md, 6px);
+}
+
+.enq-accessible-fieldset-title {
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-primary, #173B35);
+  margin: 0 0 0.95rem 0;
+}
+
+/* RTL & Responsive Adjustments for Accessible Tour Components */
+[dir="rtl"] .tours-search-icon {
+  left: auto;
+  right: 1rem;
+}
+
+[dir="rtl"] .tours-search-clear {
+  right: auto;
+  left: 0.65rem;
+}
+
+[dir="rtl"] .companion-showcase-section,
+[dir="rtl"] .companion-disclaimer-box,
+[dir="rtl"] .accessibility-consultation-banner {
+  border-left-width: 1px;
+  border-left-color: var(--color-border, #E7E8E3);
+  border-right: 4px solid var(--color-primary, #173B35);
+}
+
+[dir="rtl"] .companion-disclaimer-box {
+  border-right: 3px solid var(--color-accent, #C6A36A);
+}
+
+[dir="rtl"] .accessibility-consultation-banner {
+  border-left-color: transparent;
+  border-right: 4px solid var(--color-accent, #C6A36A);
+}
+
+[dir="rtl"] .tour-faq-trigger,
+[dir="rtl"] .tour-faq-panel,
+[dir="rtl"] .accessibility-consideration-item,
+[dir="rtl"] .companion-showcase-section {
+  text-align: right;
+}
+
+@media (max-width: 991px) {
+  .companion-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .accessibility-considerations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .companion-showcase-section,
+  .accessibility-notes-section,
+  .tour-faq-section {
+    padding: 1.35rem 1.15rem;
+  }
+  .day-gallery-clean {
+    grid-template-columns: 1fr;
+  }
 }

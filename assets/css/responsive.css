@@ -952,3 +952,63 @@ body.mobile-nav-open {
     padding: 1.25rem 1.15rem;
   }
 }
+
+/* ==========================================================================
+   Global Mobile & Small-Screen Polish (320px - 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .btn,
+  .filter-btn,
+  .wonders-cat-btn,
+  .reviews-filter-btn,
+  .tour-gallery-filter-btn,
+  .lang-selector-btn,
+  .hamburger-btn {
+    min-height: 44px;
+  }
+
+  .form-row-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-enquiry-card {
+    padding: 1.35rem 1rem;
+  }
+
+  .footer-nav-list a,
+  .footer-bottom-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 374px) {
+  .header-container {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .brand-logo-img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 0.9rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.6rem;
+  }
+
+  .lang-selector-btn {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.78rem;
+  }
+}

@@ -35,7 +35,9 @@ function initGalleryPage(initialCategory = 'all') {
     });
   }
 
-  activeGallerySet = targetCat === 'all' ? [...GALLERY_DATA] : GALLERY_DATA.filter(item => item.category === targetCat);
+  activeGallerySet = targetCat === 'all'
+    ? [...GALLERY_DATA]
+    : GALLERY_DATA.filter(item => item.category === targetCat || (Array.isArray(item.categories) && item.categories.includes(targetCat)));
   renderGalleryGrid(mount, activeGallerySet);
 
   // Category filter tabs on gallery.html
@@ -44,14 +46,18 @@ function initGalleryPage(initialCategory = 'all') {
       if (btn.dataset.i18nBound) return;
       btn.dataset.i18nBound = '1';
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
 
         const cat = btn.getAttribute('data-category');
         if (cat === 'all') {
           activeGallerySet = [...GALLERY_DATA];
         } else {
-          activeGallerySet = GALLERY_DATA.filter(item => item.category === cat);
+          activeGallerySet = GALLERY_DATA.filter(item => item.category === cat || (Array.isArray(item.categories) && item.categories.includes(cat)));
         }
 
         renderGalleryGrid(mount, activeGallerySet);

@@ -206,6 +206,9 @@
   }
 
   function getPageSlug() {
+    if (window.__PRESELECTED_TOUR__ || /\/tours\/[^/]+\/?$/i.test(window.location.pathname)) {
+      return 'tour_details';
+    }
     const file = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
     if (!file || file === '/') return 'index';
     return file.replace('.html', '').replace(/-/g, '_');
@@ -260,9 +263,9 @@
         const lt = localizedTours[orig.slug] || enTours[orig.slug] || {};
 
         const simpleKeys = [
-          'title', 'subtitle', 'collection', 'packageLevel', 'duration', 'category',
-          'badge', 'heroQuote', 'destinationsSummary', 'pace', 'suitableFor',
-          'shortDescription', 'overview', 'routeOverview'
+          'title', 'subtitle', 'collection', 'packageLevel', 'duration', 'durationNights',
+          'category', 'badge', 'seoTitle', 'seoDescription', 'heroQuote', 'destinationsSummary',
+          'pace', 'suitableFor', 'shortDescription', 'overview', 'routeOverview', 'exclusionsNote'
         ];
         simpleKeys.forEach(k => {
           if (lt[k] !== undefined) tour[k] = lt[k];
@@ -274,10 +277,23 @@
           else if (Array.isArray(orig[arrK])) tour[arrK] = orig[arrK].slice();
         });
 
-        ['specialFeatures', 'honeymoonExperiences', 'accommodationInfo', 'guideOptions', 'communityGiving'].forEach(objK => {
+        [
+          'specialFeatures', 'honeymoonExperiences', 'personalCompanion',
+          'accessibilityNotes', 'accommodationInfo', 'transportInfo',
+          'guideOptions', 'faqs', 'enquiryConfig', 'communityGiving'
+        ].forEach(objK => {
           if (lt[objK] !== undefined) tour[objK] = cloneDeep(lt[objK]);
           else if (orig[objK] !== undefined) tour[objK] = cloneDeep(orig[objK]);
         });
+
+        // Localized roadmap stops labels if provided
+        if (Array.isArray(orig.roadmapStops)) {
+          const ltStops = Array.isArray(lt.roadmapStops) ? lt.roadmapStops : [];
+          tour.roadmapStops = orig.roadmapStops.map((os, sIdx) => ({
+            ...os,
+            label: (ltStops[sIdx] && ltStops[sIdx].label) || os.label
+          }));
+        }
 
         // Days array
         if (Array.isArray(orig.days)) {
@@ -426,11 +442,11 @@
       if (ogDesc && meta.ogDescription) ogDesc.setAttribute('content', meta.ogDescription);
     }
 
-    // Preserve query params (such as ?tour=...) cleanly inside canonical & hreflang tags
+    // Preserve query params (such as ?tour=...) or clean SEO paths cleanly inside canonical & hreflang tags
     try {
       const baseOrigin = 'https://slmangoexotictours.com';
       const fileName = (window.location.pathname.split('/').pop() || '');
-      const cleanPath = (fileName === 'index.html' || !fileName) ? '/' : `/${fileName}`;
+      const cleanPath = window.__CANONICAL_PATH__ || ((fileName === 'index.html' || !fileName) ? '/' : `/${fileName}`);
       const params = new URLSearchParams(window.location.search);
 
       function buildUrlForLang(targetCode) {
@@ -620,6 +636,7 @@
     // 2. Refresh Core Components
     if (typeof window.initWondersOfCeylon === 'function') window.initWondersOfCeylon(true);
     if (typeof window.initFloating3DReviews === 'function') window.initFloating3DReviews(true);
+    if (typeof window.initExecutiveFleet === 'function') window.initExecutiveFleet(true);
     if (typeof window.initHomeToursSection === 'function') window.initHomeToursSection();
     if (typeof window.initToursCatalog === 'function') {
       window.initToursCatalog(activeTourCat);
@@ -634,6 +651,9 @@
         }
       });
     } else if (typeof window.initSharedGalleryPreviews === 'function') {
+      if (document.getElementById('moments-stream-mount') && typeof window.initMomentsStreamGallery === 'function') {
+        window.initMomentsStreamGallery();
+      }
       window.initFloating3DGallery(null, true);
     }
 

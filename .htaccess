@@ -2,6 +2,10 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Clean SEO tour package route & language subpath routing
+  RewriteRule ^tours/([a-z0-9-]+)/?$ tours/$1/index.html [L,QSA]
+  RewriteRule ^(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)/tours/([a-z0-9-]+)/?$ tours/$2/index.html?lang=$1 [L,QSA]
+
   # Pass language subdirectory prefixes cleanly to ?lang= while preserving assets
   RewriteRule ^(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)/?$ index.html?lang=$1 [L,QSA]
   RewriteRule ^(en|de|fr|es|it|ru|zh|ja|hi|ar|cs|pl)/(tours|services|gallery|about|contact|tour-details|privacy-policy|terms)/?$ $2.html?lang=$1 [L,QSA]

@@ -18,7 +18,7 @@
     },
     "tours": {
       "title": "Tour Packages — Handcrafted Sri Lanka Journeys | SL Mango Exotic Tours",
-      "description": "Explore our signature Sri Lanka private tour itineraries including The Golden Pearl of Sri Lanka (14D), Silver Isle Explorer (10D), The Serendib Heritage & Highland Escape (7D), and Ceylon Romance Honeymoon Special (7D / 6N).",
+      "description": "Explore our signature Sri Lanka private tour itineraries including The Golden Pearl of Sri Lanka (14D), Silver Isle Explorer (10D), The Serendib Heritage & Highland Escape (7D), Ceylon Romance Honeymoon Special (7D / 6N), and Accessible & Assisted Sri Lanka (12D / 11N).",
       "ogTitle": "Handcrafted Sri Lanka Tour Packages — SL Mango Exotic Tours",
       "ogDescription": "Discover carefully paced private Sri Lanka itineraries with dedicated executive chauffeur-guides."
     },
@@ -63,6 +63,10 @@
       "description": "Terms and Conditions for booking private tours, chauffeur arrangements, and travel coordination with SL Mango Exotic Tours in Sri Lanka.",
       "ogTitle": "",
       "ogDescription": ""
+    },
+    "experiences": {
+      "title": "Sri Lanka Experiences — Beyond the Ordinary | SL Mango Exotic Tours",
+      "description": "Explore all 16 curated Sri Lankan experiences — from Hiriwadunna village life, ethical elephant encounters, and spice cooking classes to highland waterfalls, scenic trains, and UNESCO ruins."
     }
   },
   "html": {
@@ -313,7 +317,7 @@
     "index_245_finalise_arrangements_directly_w": "Finalise arrangements directly with our team. We assign your dedicated chauffeur, coordinate your scenic train tickets, and greet you upon arrival.",
     "index_246_visual_storytelling": "Visual Storytelling",
     "attr_247_authentic_sri_lankan_moments": "Authentic Sri Lankan Moments",
-    "index_248_experience_our_floating_3d_galle": "Experience our floating 3D gallery featuring the rock citadels, misty tea highlands, wild leopard reserves, and coastal ramparts of Sri Lanka.",
+    "index_248_experience_our_floating_3d_galle": "Discover the beauty of Sri Lanka through its breathtaking landscapes, vibrant culture, remarkable wildlife and unforgettable coastal experiences.",
     "index_249_explore_the_full_photo_gallery": "Explore the Full Photo Gallery",
     "index_250_international_perspectives": "International Perspectives",
     "attr_251_experiences_from_around_the_worl": "Experiences from Around the World",
@@ -363,7 +367,7 @@
     "attr_295_our_tour_packages": "Our Tour Packages",
     "tours_296_curated_private_journeys_tailore": "Curated private journeys tailored to your rhythm, including our flagship 14-day Golden Pearl discovery. Every package features detailed day-by-day itineraries, verified locations, dedicated chauffeur-guides, and transparent inclusions.",
     "attr_297_filter_tours_by_category": "Filter tours by category",
-    "tours_298_all_packages_4": "All Packages (4)",
+    "tours_298_all_packages_4": "All Packages (5)",
     "tours_299_honeymoon_special_7d": "Honeymoon Special (7D)",
     "tours_300_gold_package_14d": "Gold Package (14D)",
     "tours_301_silver_package_10d": "Silver Package (10D)",
@@ -563,7 +567,7 @@
     "attr_495_sri_lanka_in_light_shadow": "Sri Lanka in Light & Shadow",
     "gallery_496_a_curated_collection_of_genuine_": "A curated collection of genuine, geographically verified photography capturing the ancient wonders, misty highlands, wild wildlife sanctuaries, and golden shores of our island.",
     "attr_497_filter_gallery_by_theme": "Filter gallery by theme",
-    "gallery_498_all_moments_25": "All Moments (25)",
+    "gallery_498_all_moments_25": "All Moments (55)",
     "gallery_499_highlands_tea": "Highlands & Tea",
     "gallery_500_coastlines": "Coastlines",
     "gallery_501_ancient_heritage": "Ancient Heritage",
@@ -578,7 +582,7 @@
     "contact_510_share_your_travel_ideas_preferre": "Share your travel ideas, preferred dates, or transport requirements with our local team. We prepare tailored, all-inclusive route proposals with prompt, honest communication.",
     "contact_511_direct_communication": "Direct Communication",
     "contact_512_we_are_ready_to_help": "We Are Ready to Help",
-    "contact_513_whether_you_have_already_chosen_": "Whether you have already chosen one of our four signature tour packages or want an entirely customised itinerary from scratch, our tour directors are available seven days a week.",
+    "contact_513_whether_you_have_already_chosen_": "Whether you have already chosen one of our five signature tour packages or want an entirely customised itinerary from scratch, our tour directors are available seven days a week.",
     "contact_514_whatsapp_telephone": "WhatsApp & Telephone",
     "contact_515_94_77_982_4310_instant_whatsapp": "+94 77 982 4310 (Instant WhatsApp)",
     "contact_516_direct_operator_chat_quick_respo": "Direct operator chat • Quick responses",
@@ -651,7 +655,58 @@
     "404_583_a_road_less_travelled": "A Road Less Travelled",
     "404_584_the_page_you_are_looking_for_mig": "The page you are looking for might have been moved or does not exist. Let us guide you back to the main path through extraordinary Sri Lanka.",
     "404_585_return_to_home": "Return to Home",
-    "404_586_browse_our_tours": "Browse Our Tours"
+    "404_586_browse_our_tours": "Browse Our Tours",
+    "exp_showcase_title_prefix": "Sri Lanka,",
+    "exp_showcase_title_accent": "Beyond the Ordinary.",
+    "exp_showcase_lead": "Discover extraordinary experiences, authentic traditions and unforgettable moments across our island.",
+    "exp_cat_culture_people": "CULTURE & PEOPLE",
+    "exp_desc_village_short": "Experience authentic village life, warm hospitality and the island's rich traditions.",
+    "exp_cat_wildlife_nature": "WILDLIFE & NATURE",
+    "exp_title_wildlife_adventures": "Wildlife Adventures",
+    "exp_desc_wildlife_short": "Discover the island's remarkable wildlife through responsible safari experiences.",
+    "exp_cat_food_culture": "FOOD & CULTURE",
+    "exp_title_authentic_food": "Authentic Food & Culture",
+    "exp_desc_food_short": "Discover Sri Lanka through its flavours, cooking traditions and local heritage.",
+    "exp_cat_nature_mountain": "NATURE & MOUNTAIN ESCAPES",
+    "exp_title_nature_mountain": "Nature & Mountain Escapes",
+    "exp_desc_nature_short": "Explore stunning waterfalls, tea country and scenic highland trails.",
+    "exp_stat_1_num": "16+",
+    "exp_stat_1_label": "Unique Experiences",
+    "exp_stat_2_title": "Across Sri Lanka",
+    "exp_stat_2_label": "Island-wide Experiences",
+    "exp_stat_3_title": "Authentic & Local",
+    "exp_stat_3_label": "Genuine Sri Lankan Experiences",
+    "exp_cta_explore_all": "Explore All Experiences",
+    "sj_eyebrow": "SIGNATURE JOURNEYS",
+    "sj_heading": "Curated Sri Lankan Tours",
+    "sj_subtitle": "Handpicked multi-day journeys to experience the island's culture, nature and coastal beauty.",
+    "sj_prev_label": "Previous tour package",
+    "sj_next_label": "Next tour package",
+    "fleet_showcase_subtitle": "The right vehicle for every Sri Lankan journey. Comfortable, safe and chauffeured by experienced professionals.",
+    "fleet_cta_explore_our_fleet": "Explore Our Fleet",
+    "ceo_guiding_since_2003": "Guiding Sri Lanka Since 2003",
+    "ceo_cred_1_desc": "Official professional credentials.",
+    "ceo_cred_2_desc": "Authentic knowledge of the island.",
+    "ceo_cred_3_desc": "Thoughtfully planned itineraries.",
+    "ceo_cred_4_desc": "Personal attention throughout the journey.",
+    "index_282b_accessible_assisted_sri_lanka_12d": "Accessible & Assisted Sri Lanka (12D)",
+    "tours_302b_accessible_assisted_12d": "Accessible & Assisted (12D)",
+    "attr_297b_search_tours_placeholder": "Search tours by destination, travel style, or keyword (e.g. Accessible, Companion, Kandy)...",
+    "attr_297c_search_tour_packages": "Search tour packages",
+    "attr_297d_clear_tour_search": "Clear tour search",
+    "contact_547b_accessible_assisted_sri_lanka_12d": "Accessible & Assisted Sri Lanka (12 Days / 11 Nights — Assisted Travel)",
+    "contact_552b_acc_details_title": "Mobility, Equipment & Personal Assistance Details",
+    "contact_552c_mobility_req": "Mobility or Accessibility Requirements",
+    "attr_552d_mobility_placeholder": "e.g. Step-free ground-floor room, limited walking tolerance",
+    "contact_552e_equipment_req": "Wheelchair or Mobility Equipment (if applicable)",
+    "attr_552f_equipment_placeholder": "e.g. Folding manual wheelchair + dimensions, walker",
+    "contact_552g_assistance_req": "Personal Assistance Requirements",
+    "contact_552h_assistance_full": "Dedicated Personal Travel Companion (Non-clinical travel assistance)",
+    "contact_552i_assistance_selected": "Assistance for selected sightseeing days & transfers",
+    "contact_552j_assistance_discuss": "Discuss individual assistance options before confirming",
+    "wonders_whole_island": "Whole island",
+    "attr_illustrated_open": "Open enlarged illustrated map of Sri Lanka",
+    "attr_illustrated_map_alt": "Colourful illustrated tourist map of Sri Lanka highlighting historic stupas, Sigiriya rock fortress, Kandy palace, the Nine Arch Bridge train, waterfalls, wildlife parks, Galle Fort lighthouse, and southern beaches"
   },
   "dynamic": {
     "langSwitcher": {
@@ -675,8 +730,9 @@
       "silverBadgeLabel": "SILVER PACKAGE · ISLE EXPLORER",
       "heritageBadgeLabel": "HERITAGE & NATURE EXPERIENCE",
       "honeymoonBadgeLabel": "HONEYMOON SPECIAL",
-      "noToursFound": "No tour packages matched this category.",
-      "privateTourSuffix": "Curated Private Tour"
+      "noToursFound": "No tour packages matched your search or category filter.",
+      "privateTourSuffix": "Curated Private Tour",
+      "accessibleBadgeLabel": "ACCESSIBLE & ASSISTED"
     },
     "tourDetail": {
       "goldCollectionBadge": "Gold Package • Grand Discovery",
@@ -825,7 +881,30 @@
       "formRequestsPlaceholder": "Share any specific wishes: e.g. hot-air balloon ride booking, dietary preferences, extra beach leisure, room types, or community school visit participation...",
       "submitTourEnquiryBtn": "Submit Tour Enquiry",
       "chatWhatsappDirectBtn": "Chat on WhatsApp Directly",
-      "guaranteeStrip": "Direct Sri Lankan tour operator • Fully customizable itineraries • Transparent quotes • No hidden reservation charges"
+      "guaranteeStrip": "Direct Sri Lankan tour operator • Fully customizable itineraries • Transparent quotes • No hidden reservation charges",
+      "companionEyebrow": "Dedicated Personal Travel Assistance",
+      "companionDisclaimerTitle": "Important Service Clarification",
+      "accessibilityEyebrow": "Honest Access Planning",
+      "transportTag": "Private Vehicle & Equipment Fit",
+      "transportDefaultTitle": "Transportation & Mobility Equipment Planning",
+      "faqEyebrow": "Helpful Answers Before You Enquire",
+      "faqSectionTitle": "Frequently Asked Questions",
+      "sidebarCustomMeals": "Meal plan confirmed in final quotation",
+      "sidebarHotel3StarPlus": "3-Star Standard+ Hotels (4 & 5-Star Upgrades)",
+      "sidebarCompanionOption": "Dedicated Personal Travel Companion option",
+      "catCoast": "Coast & Waterways",
+      "accessibleEnquiryTag": "Assisted Travel Consultation & Needs Review",
+      "selectedTourPackageLabel": "Selected Tour Package",
+      "accNeedsFieldsetTitle": "Mobility, Equipment & Personal Assistance Details",
+      "formMobility": "Mobility or Accessibility Requirements",
+      "formMobilityPlaceholder": "e.g. Step-free ground-floor room preference, limited walking stamina, step assistance",
+      "formEquipment": "Wheelchair or Mobility Equipment (if applicable)",
+      "formEquipmentPlaceholder": "e.g. Manual folding wheelchair + folded dimensions, walking frame, none",
+      "formAssistance": "Personal Assistance Requirements",
+      "assistanceFull": "Dedicated Personal Travel Companion (Non-clinical travel assistance)",
+      "assistanceSelected": "Assistance for selected sightseeing days & transfers",
+      "assistanceFamily": "Family-assisted (Hotel & vehicle coordination only)",
+      "assistanceDiscuss": "Discuss individual assistance options before confirming"
     },
     "gallery3d": {
       "regionAria": "Sri Lanka Floating 3D Destination Gallery",
@@ -852,7 +931,12 @@
     },
     "wondersUI": {
       "noAttractions": "No attractions found in this category.",
-      "selectTemplate": "Select {name}, {category}"
+      "selectTemplate": "Select {name}, {category}",
+      "wholeIsland": "Whole island",
+      "exploreTours": "Explore tours",
+      "close": "Close",
+      "viewIn3d": "View in 3D",
+      "creatorCredit": "3D model credit:"
     },
     "forms": {
       "errorName": "Please provide your full name.",
@@ -875,7 +959,11 @@
       "mapAriaLabel": "Tour Route Map",
       "dayShort": "Day",
       "daysShort": "Days"
-    }
+    },
+    "sj_view_journey": "View Journey",
+    "sj_explore_route": "EXPLORE THE ROUTE",
+    "sj_more_destinations": "+ {count} More Destinations",
+    "sj_select_tour": "Preview Tour"
   },
   "roadmapStops": {
     "airport": {
@@ -4590,6 +4678,9 @@
           "destination": "Kandy",
           "overnight": "Kandy (1 Night — Selected Mid-Range Hotel)",
           "introduction": "Meet your private chauffeur at Bandaranaike International Airport and enjoy a warm welcome to Sri Lanka before transferring inland into the verdant hills of Kandy. After hotel check-in and time to refresh, visit the revered Temple of the Sacred Tooth Relic (subject to opening hours and local visitor requirements) and take a relaxed walk beside serene Kandy Lake before enjoying a romantic dinner or quiet evening together.",
+          "travelNotes": "Bandaranaike International Airport (CMB) to Kandy: approx. 105 km (3 to 3.5 hours via scenic hill roads). Smooth private pacing based on flight arrival time.",
+          "optionalActivities": "Evening Kandyan cultural dance performance or private rooftop tea overlooking the lake.",
+          "practicalNotes": "Respectful attire covering shoulders and knees is required when visiting the Temple of the Sacred Tooth Relic. Hotel honeymoon room touches are subject to hotel confirmation.",
           "activities": [
             {
               "title": "Private Airport Pickup & Transfer to Kandy",
@@ -4597,7 +4688,6 @@
               "description": "Meet your dedicated English-speaking chauffeur-guide at Bandaranaike International Airport and board your private air-conditioned vehicle for the scenic climb toward the cultural hill capital of Kandy.",
               "photos": [
                 {
-                  "src": "assets/images/vehicles/private-car.jpg",
                   "caption": "Private air-conditioned couple vehicle waiting on arrival at Bandaranaike International Airport",
                   "alt": "Private air-conditioned executive car for honeymoon couple transfer"
                 }
@@ -4609,14 +4699,12 @@
               "description": "Explore the historic Temple of the Sacred Tooth Relic (Sri Dalada Maligawa, subject to opening hours and temple dress guidelines) followed by a hand-in-hand twilight walk along the peaceful tree-lined promenade of Kandy Lake.",
               "photos": [
                 {
-                  "src": "assets/images/destinations/kandy.jpg",
-                  "caption": "Sri Dalada Maligawa overlooking the calm waters of Kandy Lake",
-                  "alt": "Temple of the Sacred Tooth Relic and Kandy Lake in Kandy, Sri Lanka"
+                  "caption": "Sri Dalada Maligawa (Temple of the Sacred Tooth Relic) in Kandy",
+                  "alt": "Temple of the Sacred Tooth Relic in Kandy, Sri Lanka"
                 },
                 {
-                  "src": "assets/images/tours/ceylon-romance/kandy-evening.jpg",
-                  "caption": "Romantic golden lights of Kandy reflected over the lake after sunset",
-                  "alt": "Illuminated Temple of the Tooth reflected across Kandy Lake at night"
+                  "caption": "Romantic golden sunset hues reflected across peaceful Kandy Lake",
+                  "alt": "Scenic sunset over Kandy Lake overlooking the calm water"
                 }
               ]
             },
@@ -4626,7 +4714,6 @@
               "description": "Check into your carefully selected mid-range hotel with romantic honeymoon touches (room decoration & welcome cake arranged subject to hotel confirmation) and unwind with a romantic dinner or quiet first evening together.",
               "photos": [
                 {
-                  "src": "assets/images/tours/ceylon-romance/honeymoon-room.jpg",
                   "caption": "Cozy honeymoon welcome room prepared with warm hospitality",
                   "alt": "Boutique Sri Lankan mid-range honeymoon room decorated with fresh petals"
                 }
@@ -4635,24 +4722,18 @@
           ],
           "dayGallery": [
             {
-              "src": "assets/images/tours/ceylon-romance/kandy-evening.jpg",
-              "caption": "Tranquil evening reflections of the Sacred Temple across Kandy Lake",
-              "alt": "Kandy Lake twilight reflection"
+              "caption": "Tranquil evening reflections and sunset colour across Kandy Lake",
+              "alt": "Kandy Lake scenic sunset"
             },
             {
-              "src": "assets/images/destinations/kandy.jpg",
-              "caption": "Historic sanctuary nestled amid lush misty Kandyan hills",
+              "caption": "Sacred cultural sanctuary of the Tooth Relic in historic Kandy",
               "alt": "Temple of the Sacred Tooth Relic"
             },
             {
-              "src": "assets/images/tours/ceylon-romance/honeymoon-room.jpg",
               "caption": "Thoughtful honeymoon room touches on your first night in Sri Lanka",
               "alt": "Honeymoon room setup"
             }
-          ],
-          "travelNotes": "Bandaranaike International Airport (CMB) to Kandy: approx. 105 km (3 to 3.5 hours via scenic hill roads). Smooth private pacing based on flight arrival time.",
-          "optionalActivities": "Evening Kandyan cultural dance performance or private rooftop tea overlooking the lake.",
-          "practicalNotes": "Respectful attire covering shoulders and knees is required when visiting the Temple of the Sacred Tooth Relic. Hotel honeymoon room touches are subject to hotel confirmation."
+          ]
         },
         {
           "day": 2,
@@ -4661,6 +4742,9 @@
           "destination": "Nuwara Eliya",
           "overnight": "Nuwara Eliya (1 Night — Selected Mid-Range Hotel)",
           "introduction": "Travel through the scenic hill country ascending into the mist-wrapped tea valleys toward Nuwara Eliya. Visit an authentic Ceylon tea plantation and historic factory to learn about traditional tea craftsmanship, pause at a picturesque waterfall along the winding mountain pass, explore tranquil Gregory Lake, and enjoy a cozy, relaxing evening in Nuwara Eliya's refreshing climate.",
+          "travelNotes": "Kandy to Nuwara Eliya: approx. 76 km (2.5 to 3 hours along scenic mountain roads with tea estate & waterfall stops).",
+          "optionalActivities": "Couple pedal-boating on Gregory Lake or High Tea overlooking Victorian gardens.",
+          "practicalNotes": "Evenings in Nuwara Eliya are refreshingly cool (approx. 12°C–16°C); pack a light sweater or shawl for evening walks.",
           "activities": [
             {
               "title": "Scenic Drive, Waterfall Stop & Ceylon Tea Estate Experience",
@@ -4668,14 +4752,16 @@
               "description": "Ascend along terraced tea hills, pausing at a cascading mountain waterfall for fresh mountain air and photos, then tour a working tea plantation and factory to taste freshly brewed Pure Ceylon Tea together.",
               "photos": [
                 {
-                  "src": "assets/images/tours/golden-pearl-of-sri-lanka/ramboda-falls.jpg",
-                  "caption": "Scenic waterfall cascade along the misty highland climb to Nuwara Eliya",
-                  "alt": "Mountain waterfall tumbling through lush greenery on the road to Nuwara Eliya"
+                  "caption": "Scenic waterfall cascade along the highland climb to Nuwara Eliya",
+                  "alt": "Mountain waterfall in the lush Nuwara Eliya highlands"
                 },
                 {
-                  "src": "assets/images/gallery/tea-factory.jpg",
-                  "caption": "Emerald tea slopes surrounding an orthodox Ceylon tea factory",
-                  "alt": "Freshly plucked green leaves and misty hillsides of a Ceylon tea estate"
+                  "caption": "Emerald tea slopes of the Mackwoods Labookellie plantation",
+                  "alt": "Mackwoods Labookellie green tea plantation in Sri Lanka"
+                },
+                {
+                  "caption": "Authentic highland tea factory processing in Nuwara Eliya",
+                  "alt": "Traditional Ceylon tea factory craftsmanship in Nuwara Eliya"
                 }
               ]
             },
@@ -4685,12 +4771,10 @@
               "description": "Arrive in Nuwara Eliya ('Little England'), stroll hand-in-hand beside peaceful Gregory Lake surrounded by crisp mountain breezes, and settle in for a cozy evening at your mid-range highland hotel.",
               "photos": [
                 {
-                  "src": "assets/images/destinations/gregory-lake.jpg",
                   "caption": "Peaceful lakeside walkways of Gregory Lake in Nuwara Eliya",
                   "alt": "Calm waters and green shores of Gregory Lake in Nuwara Eliya"
                 },
                 {
-                  "src": "assets/images/destinations/nuwara-eliya.jpg",
                   "caption": "Cool highland tea country vistas surrounding Nuwara Eliya",
                   "alt": "Sweeping emerald tea gardens covering the hillsides of Nuwara Eliya"
                 }
@@ -4699,24 +4783,22 @@
           ],
           "dayGallery": [
             {
-              "src": "assets/images/destinations/nuwara-eliya.jpg",
-              "caption": "Rolling green tea carpets along the central highlands",
+              "caption": "Rolling green tea carpets at Mackwoods Labookellie plantation",
               "alt": "Nuwara Eliya emerald tea plantations"
             },
             {
-              "src": "assets/images/destinations/gregory-lake.jpg",
               "caption": "Serene afternoon atmosphere beside Gregory Lake",
               "alt": "Gregory Lake shoreline"
             },
             {
-              "src": "assets/images/tours/golden-pearl-of-sri-lanka/ramboda-falls.jpg",
-              "caption": "Refreshing cascade nestled in lush tropical valleys",
-              "alt": "Hill country waterfall stop"
+              "caption": "Refreshing cascade nestled in lush Nuwara Eliya valleys",
+              "alt": "Nuwara Eliya highlands waterfall"
+            },
+            {
+              "caption": "Craftsmanship inside a working Ceylon highland tea factory",
+              "alt": "Tea factory process in Nuwara Eliya"
             }
-          ],
-          "travelNotes": "Kandy to Nuwara Eliya: approx. 76 km (2.5 to 3 hours along scenic mountain roads with tea estate & waterfall stops).",
-          "optionalActivities": "Couple pedal-boating on Gregory Lake or High Tea overlooking Victorian gardens.",
-          "practicalNotes": "Evenings in Nuwara Eliya are refreshingly cool (approx. 12°C–16°C); pack a light sweater or shawl for evening walks."
+          ]
         },
         {
           "day": 3,
@@ -4725,6 +4807,9 @@
           "destination": "Ella",
           "overnight": "Ella (1 Night — Selected Mid-Range Hotel)",
           "introduction": "Transfer to Nanu Oya railway station for the scenic highland train journey towards Ella. Widely celebrated as one of the world's most romantic rail rides, the route winds through tea-covered hills, cloud forests, and dramatic mountain ridges. Upon arrival in Ella, visit the iconic Nine Arch Bridge (as time permits), wander through charming Ella town, and unwind with serene mountain-view hospitality.",
+          "travelNotes": "Nuwara Eliya to Nanu Oya Station: approx. 20 mins. Scenic train duration: approx. 2.5 to 3 hours. Chauffeur transfers luggage directly by road to Ella.",
+          "optionalActivities": "Sunset coffee or local spice-infused dinner overlooking Ella Gap.",
+          "practicalNotes": "Planning note: Train tickets and preferred seating from Nanu Oya to Ella must be arranged at least 35 days in advance and remain subject to Sri Lanka Railways availability. Scenic private road transfer is provided if railway tickets are unavailable.",
           "activities": [
             {
               "title": "Scenic Train Journey from Nanu Oya to Ella",
@@ -4732,7 +4817,6 @@
               "description": "Step aboard the mountain passenger train at Nanu Oya and sit side-by-side watching misty valleys, waterfalls, and bright green tea estates glide past open carriage windows while your chauffeur transports your luggage directly to Ella.",
               "photos": [
                 {
-                  "src": "assets/images/destinations/scenic-train.jpg",
                   "caption": "The iconic hill-country rail route winding from Nanu Oya into misty Ella",
                   "alt": "Blue mountain train travelling across green hill-country slopes toward Ella"
                 }
@@ -4744,28 +4828,30 @@
               "description": "Upon arrival in Ella, visit the celebrated colonial Nine Arch Bridge tucked inside a forest gorge (if train timing permits), explore Ella's cozy cafés and village atmosphere, and enjoy a relaxed mountain-view evening.",
               "photos": [
                 {
-                  "src": "assets/images/destinations/ella.jpg",
-                  "caption": "Couple-favorite photographic view of the Demodara Nine Arch Bridge",
-                  "alt": "The Nine Arch Bridge stone viaduct surrounded by emerald tea gardens in Ella"
+                  "caption": "Couple-favorite photographic view of the blue train crossing Nine Arch Bridge",
+                  "alt": "Blue train crossing Nine Arch Bridge surrounded by lush tea hills in Ella"
+                },
+                {
+                  "caption": "Scenic green mountain ridges overlooking the misty Ella gap",
+                  "alt": "Sweeping Ella mountain panorama under blue highland skies"
                 }
               ]
             }
           ],
           "dayGallery": [
             {
-              "src": "assets/images/destinations/scenic-train.jpg",
               "caption": "Unforgettable mountain railway vistas between Nanu Oya and Ella",
               "alt": "Nanu Oya to Ella scenic train"
             },
             {
-              "src": "assets/images/destinations/ella.jpg",
               "caption": "Timeless stone arches nestled amid dense jungle and tea hills",
-              "alt": "Nine Arch Bridge in Ella"
+              "alt": "Train crossing Nine Arch Bridge in Ella"
+            },
+            {
+              "caption": "Panoramic mountain peaks framing the town of Ella",
+              "alt": "Ella mountain scenery panorama"
             }
-          ],
-          "travelNotes": "Nuwara Eliya to Nanu Oya Station: approx. 20 mins. Scenic train duration: approx. 2.5 to 3 hours. Chauffeur transfers luggage directly by road to Ella.",
-          "optionalActivities": "Sunset coffee or local spice-infused dinner overlooking Ella Gap.",
-          "practicalNotes": "Planning note: Train tickets and preferred seating from Nanu Oya to Ella must be arranged at least 35 days in advance and remain subject to Sri Lanka Railways availability. Scenic private road transfer is provided if railway tickets are unavailable."
+          ]
         },
         {
           "day": 4,
@@ -4774,6 +4860,9 @@
           "destination": "Ella to Mirissa",
           "overnight": "Mirissa (3-Night Beach Stay Begins — Selected Mid-Range Resort)",
           "introduction": "Begin your morning with an optional climb up Little Adam's Peak for sweeping views across Ella Gap (depending on fitness and weather), before stopping at cascading Ravana Falls on your descent from the mountains. Because today's journey from Ella to Mirissa is a longer scenic road transfer toward the southern coast, the schedule is intentionally kept light so you can check into your beach resort and unwind.",
+          "travelNotes": "Ella to Mirissa: approx. 165 km (4 to 4.5 hours depending on road conditions). Day 4 is intentionally light after morning stops so you arrive relaxed.",
+          "optionalActivities": "Early sunrise climb to Little Adam's Peak (optional; uneven sloping paths).",
+          "practicalNotes": "Wear comfortable walking shoes if choosing the optional Little Adam's Peak hike; light coastal cotton clothing for arrival in Mirissa.",
           "activities": [
             {
               "title": "Optional Little Adam's Peak Morning Walk & Ravana Falls",
@@ -4781,12 +4870,10 @@
               "description": "Couples wishing for an early morning adventure may hike the gentle ridge of Little Adam's Peak (optional, weather and comfort permitting) before pausing to admire roaring Ravana Falls cascading down granite cliffs south of Ella.",
               "photos": [
                 {
-                  "src": "assets/images/gallery/little-adams-peak.jpg",
                   "caption": "Scenic mountain ridge vistas from Little Adam's Peak (Optional experience)",
-                  "alt": "Panoramic green mountain ridge along Little Adam's Peak near Ella"
+                  "alt": "Panoramic green mountain ridge view from Little Adam's Peak near Ella"
                 },
                 {
-                  "src": "assets/images/gallery/ravana-falls.jpg",
                   "caption": "Refreshing mountain cascade at Ravana Falls along the southern descent",
                   "alt": "Ravana Falls cascading down steep cliff rock outside Ella"
                 }
@@ -4798,7 +4885,6 @@
               "description": "Journey smoothly south to the golden palm coast of Mirissa. Settle into your beach resort with plenty of time to rest, listen to the waves, and watch sunset colors drift across the Indian Ocean.",
               "photos": [
                 {
-                  "src": "assets/images/tours/ceylon-romance/unawatuna-sunset.jpg",
                   "caption": "Golden twilight arrival on Sri Lanka's serene southern coast",
                   "alt": "Warm blush and amber twilight sky over southern Sri Lankan coconut palms"
                 }
@@ -4807,24 +4893,18 @@
           ],
           "dayGallery": [
             {
-              "src": "assets/images/gallery/little-adams-peak.jpg",
-              "caption": "Sweeping emerald valleys above Ella (optional early walk)",
-              "alt": "Little Adam's Peak vista"
+              "caption": "Sweeping emerald valleys from Little Adam's Peak (optional early walk)",
+              "alt": "Little Adam's Peak view in Ella"
             },
             {
-              "src": "assets/images/gallery/ravana-falls.jpg",
-              "caption": "Scenic cascade en route from the highlands to the sea",
-              "alt": "Ravana Falls waterfall"
+              "caption": "Scenic cascade at Ravana Falls en route from the highlands to the sea",
+              "alt": "Ravana Falls waterfall in Ella"
             },
             {
-              "src": "assets/images/tours/ceylon-romance/unawatuna-sunset.jpg",
               "caption": "Settling into a three-night coastal retreat in Mirissa",
               "alt": "Southern coastal palm sunset"
             }
-          ],
-          "travelNotes": "Ella to Mirissa: approx. 165 km (4 to 4.5 hours depending on road conditions). Day 4 is intentionally light after morning stops so you arrive relaxed.",
-          "optionalActivities": "Early sunrise climb to Little Adam's Peak (optional; uneven sloping paths).",
-          "practicalNotes": "Wear comfortable walking shoes if choosing the optional Little Adam's Peak hike; light coastal cotton clothing for arrival in Mirissa."
+          ]
         },
         {
           "day": 5,
@@ -4833,6 +4913,9 @@
           "destination": "Mirissa",
           "overnight": "Mirissa (Selected Mid-Range Beach Resort)",
           "introduction": "Embrace a slow, sun-drenched morning beside the turquoise waters of Mirissa. This day is thoughtfully left free for couples to relax together at the beach or hotel, with the option to indulge in a soothing couple's spa treatment. As twilight falls, celebrate your honeymoon with the package's special romantic candlelight dinner arranged by your resort or seaside restaurant.",
+          "travelNotes": "No long driving today — complete relaxation along the Mirissa shoreline with private chauffeur standby if needed locally.",
+          "optionalActivities": "Couple's Ayurvedic or aromatherapy spa treatment (optional, extra charge) or seasonal morning whale watching boat trip.",
+          "practicalNotes": "Outdoor beachfront dining settings are arranged subject to weather conditions and venue availability; an elegant indoor candlelit venue is arranged seamlessly in case of rain.",
           "activities": [
             {
               "title": "Leisurely Beachside Morning & Coconut Tree Hill Stroll",
@@ -4840,9 +4923,8 @@
               "description": "Enjoy breakfast at your own pace, take gentle barefoot walks along Mirissa's curved sandy bay, and capture sunlit couple portraits at Coconut Tree Hill looking out across the ocean swell.",
               "photos": [
                 {
-                  "src": "assets/images/destinations/mirissa.jpg",
-                  "caption": "Iconic palm-crowned headland overlooking the golden arc of Mirissa Bay",
-                  "alt": "Tall coconut palms overlooking turquoise waves at Mirissa Coconut Tree Hill"
+                  "caption": "Palm-fringed turquoise shoreline along the golden arc of Mirissa Bay",
+                  "alt": "Scenic view of Mirissa Beach framed by tropical coconut palms"
                 }
               ]
             },
@@ -4852,7 +4934,6 @@
               "description": "Unwind with an optional soothing couple's Ayurvedic or aromatherapy spa session before dressing for your included romantic candlelight dinner for two—arranged in an intimate hotel or beachside setting (subject to availability and weather).",
               "photos": [
                 {
-                  "src": "assets/images/tours/ceylon-romance/candlelight-dinner.jpg",
                   "caption": "Included special romantic candlelight dinner during your stay in Mirissa",
                   "alt": "Romantic twilight candlelight dinner table set for two beside gentle Mirissa waves"
                 }
@@ -4861,24 +4942,18 @@
           ],
           "dayGallery": [
             {
-              "src": "assets/images/tours/ceylon-romance/candlelight-dinner.jpg",
               "caption": "Intimate candlelit evening celebrating the start of your journey together",
               "alt": "Romantic candlelight dinner on Mirissa coast"
             },
             {
-              "src": "assets/images/destinations/mirissa.jpg",
-              "caption": "Golden tropical scenery along Mirissa's shoreline",
-              "alt": "Mirissa palm headland"
+              "caption": "Golden tropical scenery along Mirissa's palm-lined shoreline",
+              "alt": "Mirissa beach with palm trees"
             },
             {
-              "src": "assets/images/tours/ceylon-romance/hero.jpg",
               "caption": "Golden hour coastal moments designed for honeymooners",
               "alt": "Couple strolling palm headland at sunset"
             }
-          ],
-          "travelNotes": "No long driving today — complete relaxation along the Mirissa shoreline with private chauffeur standby if needed locally.",
-          "optionalActivities": "Couple's Ayurvedic or aromatherapy spa treatment (optional, extra charge) or seasonal morning whale watching boat trip.",
-          "practicalNotes": "Outdoor beachfront dining settings are arranged subject to weather conditions and venue availability; an elegant indoor candlelit venue is arranged seamlessly in case of rain."
+          ]
         },
         {
           "day": 6,
@@ -4887,6 +4962,9 @@
           "destination": "Galle",
           "overnight": "Mirissa (Final Night — Selected Mid-Range Beach Resort)",
           "introduction": "After a relaxed breakfast in Mirissa, take a short scenic coastal drive to historic Galle Fort, a UNESCO World Heritage Site. Stroll hand-in-hand along its 17th-century sea ramparts, photograph the iconic white Galle Lighthouse framed by coconut palms, browse charming cafés and artisan boutiques along narrow cobbled lanes, and return to Mirissa for your final evening together.",
+          "travelNotes": "Mirissa to Galle Fort: approx. 35 km (40 to 50 minutes each way along the scenic southern coastal road).",
+          "optionalActivities": "Sunset dining inside a historic Dutch-era Galle courtyard or Ceylon gem & artisan craft browsing.",
+          "practicalNotes": "Sun hats, sunglasses, and comfortable flat sandals are ideal for walking along Galle Fort's open stone ramparts.",
           "activities": [
             {
               "title": "Historic Galle Fort Ramparts & Iconic Lighthouse Walk",
@@ -4894,14 +4972,12 @@
               "description": "Explore four centuries of maritime heritage inside the living walls of Galle Fort. Walk beside oceanfront bastions, stop at the historic whitewashed lighthouse for couple photographs, and pause at inviting boutique cafés along cobblestone streets.",
               "photos": [
                 {
-                  "src": "assets/images/destinations/galle.jpg",
-                  "caption": "The iconic Galle Fort Lighthouse — one of Sri Lanka's most romantic coastal landmarks",
-                  "alt": "Whitewashed historic Galle Fort lighthouse with coconut palms against pastel sky"
+                  "caption": "The iconic Galle Lighthouse — one of Sri Lanka's most romantic coastal landmarks",
+                  "alt": "Whitewashed historic Galle Lighthouse surrounded by coconut palms"
                 },
                 {
-                  "src": "assets/images/gallery/galle-street.jpg",
-                  "caption": "Pedestrian cobblestone lanes lined with heritage galleries and charming cafés",
-                  "alt": "Quiet colonial cobblestone street inside UNESCO Galle Fort"
+                  "caption": "Historic cobbled streets lined with heritage galleries and charming cafés",
+                  "alt": "Charming historic street scene inside UNESCO Galle Fort"
                 }
               ]
             },
@@ -4911,7 +4987,6 @@
               "description": "Return effortlessly along the southern coast road to Mirissa, enjoying your final sunset by the ocean and spending the last night of your honeymoon at leisure.",
               "photos": [
                 {
-                  "src": "assets/images/tours/golden-pearl-of-sri-lanka/stilt-fishermen.jpg",
                   "caption": "Timeless southern coastal sights along the short coastal return to Mirissa",
                   "alt": "Traditional southern coast shoreline and stilt fishermen at dusk near Weligama"
                 }
@@ -4920,24 +4995,18 @@
           ],
           "dayGallery": [
             {
-              "src": "assets/images/destinations/galle.jpg",
-              "caption": "UNESCO-listed Galle Fort bastions meeting the Indian Ocean",
-              "alt": "Galle Fort Lighthouse"
+              "caption": "UNESCO-listed Galle Fort lighthouse meeting the Indian Ocean",
+              "alt": "Galle Lighthouse surrounded by palms"
             },
             {
-              "src": "assets/images/gallery/galle-street.jpg",
               "caption": "Atmospheric colonial lanes ideal for leisurely couple walks and photography",
-              "alt": "Galle Fort cobblestone lanes"
+              "alt": "Galle Fort historic street scene"
             },
             {
-              "src": "assets/images/tours/ceylon-romance/unawatuna-sunset.jpg",
               "caption": "Warm twilight skies on your final evening by the beach",
               "alt": "Final sunset on the southern coast"
             }
-          ],
-          "travelNotes": "Mirissa to Galle Fort: approx. 35 km (40 to 50 minutes each way along the scenic southern coastal road).",
-          "optionalActivities": "Sunset dining inside a historic Dutch-era Galle courtyard or Ceylon gem & artisan craft browsing.",
-          "practicalNotes": "Sun hats, sunglasses, and comfortable flat sandals are ideal for walking along Galle Fort's open stone ramparts."
+          ]
         },
         {
           "day": 7,
@@ -4946,6 +5015,9 @@
           "destination": "Airport Departure",
           "overnight": "Departure (No hotel stay included)",
           "introduction": "Wake gently to breakfast at your resort and savour final moments by the sea, depending on your international flight schedule. Your private chauffeur transfers you smoothly along the Southern Expressway directly to Bandaranaike International Airport, concluding seven days, six nights, and a thousand beautiful memories of Ceylon.",
+          "travelNotes": "Mirissa to Bandaranaike International Airport (CMB): approx. 175 km (2.5 hours smoothly via the Southern Expressway & Airport Expressway).",
+          "optionalActivities": "Brief café or Colombo boutique stop en route if departing on a late-evening flight.",
+          "practicalNotes": "Standard airline guidelines recommend arriving at Bandaranaike International Airport 3 hours prior to international departure.",
           "activities": [
             {
               "title": "Resort Breakfast & Leisurely Final Moments",
@@ -4953,7 +5025,6 @@
               "description": "Enjoy fresh tropical fruits, Ceylon tea or coffee, and final ocean views together before preparing for your airport journey. Transfers for early morning or late-evening flights are scheduled cleanly around your itinerary.",
               "photos": [
                 {
-                  "src": "assets/images/tours/ceylon-romance/hero.jpg",
                   "caption": "Carrying a thousand beautiful honeymoon memories home from Sri Lanka",
                   "alt": "Mirissa coast memories on final morning of honeymoon"
                 }
@@ -4965,7 +5036,6 @@
               "description": "Travel comfortably north via Sri Lanka's Southern Expressway directly to Bandaranaike International Airport (CMB) with punctual, attentive assistance for your international departure.",
               "photos": [
                 {
-                  "src": "assets/images/tours/golden-pearl-of-sri-lanka/airport-departure.jpg",
                   "caption": "Seamless executive drop-off at Bandaranaike International Airport for your flight home",
                   "alt": "Bandaranaike International Airport departure terminal in Colombo"
                 }
@@ -4974,66 +5044,988 @@
           ],
           "dayGallery": [
             {
-              "src": "assets/images/tours/golden-pearl-of-sri-lanka/airport-departure.jpg",
               "caption": "Dedicated chauffeur drop-off at Bandaranaike International Airport",
               "alt": "Airport departure farewell"
             },
             {
-              "src": "assets/images/destinations/mirissa.jpg",
               "caption": "Until we meet again on the island of Sri Lanka",
-              "alt": "Farewell views of Mirissa coast"
+              "alt": "Farewell views of Mirissa beach"
             }
-          ],
-          "travelNotes": "Mirissa to Bandaranaike International Airport (CMB): approx. 175 km (2.5 hours smoothly via the Southern Expressway & Airport Expressway).",
-          "optionalActivities": "Brief café or Colombo boutique stop en route if departing on a late-evening flight.",
-          "practicalNotes": "Standard airline guidelines recommend arriving at Bandaranaike International Airport 3 hours prior to international departure."
+          ]
         }
       ],
       "destinationGallery": [
         {
+          "id": "rom-gal-1",
           "title": "Coconut Tree Hill Sunset",
+          "pill": "Honeymoon Highlight",
+          "region": "Mirissa Coast",
+          "desc": "Golden champagne sunset over Mirissa's swaying palms and turquoise Indian Ocean bay.",
           "caption": "Iconic honeymoon sunset stroll overlooking Mirissa Bay.",
           "alt": "Romantic couple walking along palm headland in Mirissa at golden sunset"
         },
         {
+          "id": "rom-gal-2",
           "title": "Twilight Candlelight Beach Dinner",
+          "pill": "Included Romantic Touch",
+          "region": "Mirissa",
+          "desc": "Intimate candlelit table set for two beside gentle waves as dusk settles over the southern shore.",
           "caption": "Included special romantic candlelight dinner for the couple in Mirissa.",
           "alt": "Candlelight beach dinner table for two at twilight in Mirissa"
         },
         {
-          "title": "Kandy Lake & Sacred Temple Nightfall",
-          "caption": "Evening beauty beside Kandy Lake on your arrival night in the hill capital.",
-          "alt": "Temple of the Tooth glowing beside Kandy Lake at night"
+          "id": "rom-gal-3",
+          "title": "Kandy Lake Sunset & Sacred Temple",
+          "pill": "Cultural Romance",
+          "region": "Central Highlands",
+          "desc": "Golden sunset glow across peaceful Kandy Lake near the Temple of the Sacred Tooth Relic.",
+          "caption": "Evening sunset beauty beside Kandy Lake on your arrival night in the hill capital.",
+          "alt": "Scenic sunset over Kandy Lake in Sri Lanka"
         },
         {
+          "id": "rom-gal-4",
           "title": "Honeymoon Sanctuary Suite",
+          "pill": "Medium / Comfort",
+          "region": "Curated Mid-Range Stays",
+          "desc": "Tastefully prepared mid-range honeymoon accommodation with floral room decoration touches.",
           "caption": "Warm Sri Lankan hospitality with thoughtful honeymoon welcome details.",
           "alt": "Romantic mid-range resort room prepared with floral petals"
         },
         {
-          "title": "Emerald Hills & Gregory Lake",
+          "id": "rom-gal-5",
+          "title": "Mackwoods Tea Country & Gregory Lake",
+          "pill": "Little England",
+          "region": "Nuwara Eliya",
+          "desc": "Terraced tea slopes and serene mountain waters amid Sri Lanka's refreshing hill country.",
           "caption": "Lush mountain tea gardens and cool evening atmosphere in Nuwara Eliya.",
-          "alt": "Emerald tea plantations in Nuwara Eliya"
+          "alt": "Mackwoods Labookellie green tea plantation in Nuwara Eliya"
         },
         {
+          "id": "rom-gal-6",
           "title": "Nanu Oya to Ella Scenic Train",
+          "pill": "Scenic Rail",
+          "region": "Mountain Railway",
+          "desc": "The world-famous mountain railway gliding past viaducts, ridges, and misty tea fields.",
           "caption": "One of the world's most romantic railway journeys from Nanu Oya to Ella.",
           "alt": "Blue mountain train gliding across tea hills from Nanu Oya to Ella"
         },
         {
+          "id": "rom-gal-7",
           "title": "Demodara Nine Arch Bridge",
+          "pill": "Couple Photography",
+          "region": "Ella",
+          "desc": "Colonial stone viaduct arching gracefully across emerald forest and tea valleys in Ella.",
           "caption": "Picturesque colonial engineering surrounded by mountain greenery in Ella.",
-          "alt": "Nine Arch Bridge surrounded by greenery in Ella"
+          "alt": "Blue train crossing Nine Arch Bridge surrounded by greenery in Ella"
         },
         {
+          "id": "rom-gal-8",
           "title": "Ravana Falls Cascade",
+          "pill": "Natural Cascade",
+          "region": "Ella Valley",
+          "desc": "Cascading mountain waters rushing down steep rock faces along the southern descent.",
           "caption": "Dramatic mountain waterfall stop on your scenic journey toward the south coast.",
           "alt": "Ravana Falls waterfall near Ella"
         },
         {
+          "id": "rom-gal-9",
           "title": "Galle Fort Lighthouse & Ramparts",
+          "pill": "UNESCO Heritage",
+          "region": "Galle",
+          "desc": "Historic 17th-century coastal fortifications, boutique cafés, and oceanfront views.",
           "caption": "Romantic coastal strolls inside the historic UNESCO walls of Galle Fort.",
-          "alt": "Galle Fort lighthouse framed by coconut palms"
+          "alt": "Galle Lighthouse framed by coconut palms"
+        }
+      ]
+    },
+    "accessible-assisted-sri-lanka": {
+      "slug": "accessible-assisted-sri-lanka",
+      "title": "Accessible & Assisted Sri Lanka",
+      "subtitle": "A 12-Day Comfortable Island Journey",
+      "collection": "Accessible Travel",
+      "packageLevel": "3-Star Standard & Above (4 & 5-Star Upgrades Available)",
+      "duration": "12 Days / 11 Nights",
+      "durationNights": "11 Nights",
+      "category": "Accessible Travel · Family Holidays · Private Tours",
+      "badge": "Assisted Travel",
+      "seoTitle": "Accessible & Assisted Sri Lanka Tour | 12 Days | SL Mango Exotic Tours",
+      "seoDescription": "Discover Sri Lanka on a 12-day assisted private journey with a dedicated personal travel companion, cultural attractions, wildlife, scenic hill country and southern coastal experiences.",
+      "heroQuote": "Culture • Wildlife • Tea Country • Scenic Landscapes • Southern Coast • Personal Travel Assistance",
+      "destinationsSummary": "Negombo · Pinnawala · Matale · Dambulla · Sigiriya · Habarana · Kandy · Nuwara Eliya · Ella · Mirissa / Weligama · Galle · Balapitiya · Colombo",
+      "activityBadges": [
+        "Assisted Travel",
+        "Personal Travel Companion",
+        "Private Flexible Pacing",
+        "Culture & Heritage",
+        "Wildlife & Coastal Escapes"
+      ],
+      "pace": "Relaxed, Private & Flexible",
+      "suitableFor": "Families, multigenerational groups, senior travellers, and guests requiring additional mobility or travel support",
+      "shortDescription": "Discover Sri Lanka with comfort, confidence and personalised assistance. This carefully planned 12-day journey combines cultural attractions, scenic landscapes, wildlife experiences and beautiful coastal destinations, with a dedicated personal travel companion available to assist the guest who requires additional support.",
+      "overview": "Discover Sri Lanka at a comfortable, thoughtfully planned pace designed around every member of your travelling party. This 12-day private assisted journey blends iconic cultural sites, gentle wildlife encounters, tea country views, and relaxing southern beaches while taking practical mobility considerations into account from the very first conversation. Families and companions can enjoy shared sightseeing with confidence, supported by pre-checked routes, planned rest stops, and the option of a dedicated personal travel companion dedicated to assisting the guest who needs extra support.",
+      "highlights": [
+        "Pinnawala Elephant Orphanage from designated visitor areas and a Matale Spice Garden visit",
+        "Dambulla Cave Temple with ground-level visit planning and exterior Sigiriya Rock Fortress views without climbing",
+        "Habarana-area wildlife safari in Minneriya, Kaudulla or Hurulu Eco Park tailored to wildlife movement and conditions",
+        "Kandy cultural experience featuring Sri Dalada Maligawa, wood-carving shops, Gem Museum and traditional dance show",
+        "Ceylon tea factory visit en route through scenic tea country to Nuwara Eliya and Gregory Lake",
+        "Ella viewpoints featuring Ravana Falls and Nine Arches Bridge via safe, manageable access options",
+        "Mirissa whale watching, historic Galle Fort, and a Balapitiya Madu River boat safari subject to safe boarding",
+        "Dedicated personal travel companion service available for individual non-clinical travel assistance"
+      ],
+      "routeOverview": "Negombo → Pinnawala → Matale → Dambulla → Sigiriya → Habarana → Kandy → Nuwara Eliya → Ella → Mirissa / Weligama → Galle → Balapitiya → Colombo",
+      "roadmapStops": [
+        {
+          "key": "airport",
+          "label": "Colombo Bandaranaike\nInternational Airport"
+        },
+        {
+          "key": "negombo",
+          "label": "Negombo"
+        },
+        {
+          "key": "pinnawala",
+          "label": "Pinnawala"
+        },
+        {
+          "key": "matale",
+          "label": "Matale"
+        },
+        {
+          "key": "dambulla",
+          "label": "Dambulla"
+        },
+        {
+          "key": "sigiriya",
+          "label": "Sigiriya (Exterior)"
+        },
+        {
+          "key": "habarana",
+          "label": "Habarana Safari"
+        },
+        {
+          "key": "kandy",
+          "label": "Kandy"
+        },
+        {
+          "key": "nuwaraeliya",
+          "label": "Nuwara Eliya"
+        },
+        {
+          "key": "ella",
+          "label": "Ella"
+        },
+        {
+          "key": "mirissa",
+          "label": "Mirissa / Weligama"
+        },
+        {
+          "key": "galle",
+          "label": "Galle"
+        },
+        {
+          "key": "maduriver",
+          "label": "Balapitiya"
+        },
+        {
+          "key": "colombo",
+          "label": "Colombo"
+        }
+      ],
+      "personalCompanion": {
+        "eyebrow": "Dedicated Personal Travel Companion",
+        "title": "Your Journey, With Personal Care Every Step of the Way",
+        "imageAlt": "Dedicated SL Mango Exotic Tours personal travel companion walking alongside a family and guest with a walking cane at historic Galle Fort",
+        "imageCaption": "Thoughtful one-to-one travel companionship so every family member can enjoy Sri Lanka together.",
+        "paragraphs": [
+          "At SL Mango Exotic Tours, we understand that travelling with a family member who has mobility or other assistance needs requires additional care and thoughtful planning.",
+          "That is why this package offers the arrangement of a dedicated personal travel companion specifically for the guest who requires additional assistance.",
+          "While the rest of the family enjoys sightseeing and experiences, the dedicated companion can provide individual travel assistance and support to the guest throughout the agreed itinerary.",
+          "Our aim is to make the journey more comfortable, inclusive and enjoyable for everyone."
+        ],
+        "points": [
+          "Dedicated personal travel companion for the guest requiring assistance.",
+          "Individual attention during agreed sightseeing activities.",
+          "Assistance with general travel movements and coordination.",
+          "Support during transfers and planned experiences, subject to suitability.",
+          "Coordination with the family and tour team.",
+          "A more comfortable and inclusive family travel experience."
+        ],
+        "disclaimerTitle": "Important Service Clarification",
+        "disclaimerText": "Do not mistake this service for medical care: our personal travel companion provides general travel assistance and companionship only, and is not a nurse, doctor, physiotherapist, or medical professional. Professional nursing, medication administration, medical supervision, and clinical care are not included and must be arranged separately with qualified healthcare professionals if required. Final assistance arrangements, working hours, overnight accommodation and meals for the companion, specific responsibilities, and any additional costs must be confirmed according to the guest's individual needs assessment before booking."
+      },
+      "accessibilityNotes": {
+        "eyebrow": "Honest & Transparent Access Guidance",
+        "title": "Accessibility & Travel Considerations",
+        "intro": "This is a privately paced, assisted travel itinerary rather than a guarantee that every attraction, vehicle, hotel, boat, or activity in Sri Lanka is fully wheelchair accessible everywhere. Below are the practical site conditions we plan around together with you:",
+        "items": [
+          {
+            "title": "Dambulla Cave Temple",
+            "text": "The cave shrines involve steep flights of steps. We plan ground-level or step-free sightseeing around the lower complex where available, and do not promise wheelchair access inside the upper caves."
+          },
+          {
+            "title": "Sigiriya",
+            "text": "The itinerary includes exterior viewing and photography of Sigiriya Rock Fortress from suitable flat viewpoints and surrounding gardens only. No climbing is required."
+          },
+          {
+            "title": "Sri Dalada Maligawa",
+            "text": "Some areas within the Temple of the Sacred Tooth Relic have steps, raised thresholds, and crowded spaces. Suitable route access depends on the guest's requirements and site arrangements on the day."
+          },
+          {
+            "title": "Wildlife Safari",
+            "text": "Standard 4x4 safari jeeps have high ground clearance and may not be wheelchair accessible. Safe transfer support, step assistance, seating stability, and helper support must be confirmed beforehand."
+          },
+          {
+            "title": "Nine Arches Bridge",
+            "text": "Some access paths to the valley and tracks are uneven or sloped. We select a suitable, manageable viewpoint or alternative photo stop based on the guest's mobility."
+          },
+          {
+            "title": "Ravana Falls",
+            "text": "Viewing is arranged from a safe roadside or designated level viewing area, avoiding slippery rocks and uneven steps."
+          },
+          {
+            "title": "Whale Watching",
+            "text": "We confirm boat boarding steps, handrails, seating, onboard toilet facilities where relevant, and calm sea conditions before confirming participation, with a coastal alternative available if boarding is unsuitable."
+          },
+          {
+            "title": "Madu River Boat Safari",
+            "text": "We verify safe jetty access, boat boarding procedures, and suitable cushioned seating in advance."
+          },
+          {
+            "title": "Hotels",
+            "text": "We verify step-free entrances, lifts, bathroom layouts, grab space or shower access, doorway clearances, and room proximity before confirming any accommodation property."
+          }
+        ],
+        "consultationNote": "Accessibility arrangements will be discussed individually before booking so that we can understand the guest's mobility, equipment and personal assistance requirements and plan suitable arrangements."
+      },
+      "specialFeatures": [
+        {
+          "title": "Dedicated Personal Companion",
+          "description": "Arrangement of a one-to-one non-clinical personal travel companion for the guest requiring additional travel assistance, helping with movement and daily coordination while family enjoys sightseeing together."
+        },
+        {
+          "title": "Verified Venues & Hotels",
+          "description": "Step-free entrances, lifts, bathroom access, boat boarding steps, and suitable seating are reviewed individually before hotel or excursion confirmation."
+        },
+        {
+          "title": "Private Flexible Pacing",
+          "description": "Unhurried 12-day routing featuring multi-night highland and coastal stays, shorter comfortable legs, and planned comfort stops."
+        },
+        {
+          "title": "Transparent Access Guidance",
+          "description": "Clear, honest pre-booking discussion of temple steps, level exterior viewing options, and terrain conditions with zero unrealistic claims."
+        }
+      ],
+      "accommodationInfo": {
+        "title": "Accommodation Standard & Pre-Booking Verification",
+        "description": "Minimum 3-star standard hotels and above across the 11-night route, subject to availability and final confirmation. 4-star and 5-star accommodation upgrades are available on request. We do not display unconfirmed or invented hotel names prior to individual assessment—every selected property's entrance, lift access, bathroom arrangement, and room proximity are verified before confirmation.",
+        "staysLabel": "Planned 11-Night Route Distribution",
+        "stays": [
+          {
+            "location": "Negombo / Airport Area",
+            "nights": "1 Night",
+            "experience": "Low-stress arrival night close to the airport for rest and equipment setup."
+          },
+          {
+            "location": "Dambulla / Habarana Area",
+            "nights": "2 Nights",
+            "experience": "Central Cultural Triangle base for Pinnawala, Matale, Dambulla ground-level sightseeing, Sigiriya exterior views, and Habarana safari."
+          },
+          {
+            "location": "Kandy",
+            "nights": "2 Nights",
+            "experience": "Royal hill capital base allowing comfortable pacing for Dalada Maligawa, Gem Museum, and cultural performance."
+          },
+          {
+            "location": "Nuwara Eliya",
+            "nights": "2 Nights",
+            "experience": "Refined highland base near Gregory Lake with time to unwind in cool mountain air."
+          },
+          {
+            "location": "Ella",
+            "nights": "1 Night",
+            "experience": "Scenic valley overnight stay near Ravana Falls and manageable Nine Arches viewpoints."
+          },
+          {
+            "location": "Mirissa / Weligama Area",
+            "nights": "2 Nights",
+            "experience": "Southern beach stay supporting flexible coastal rest and seasonal whale watching."
+          },
+          {
+            "location": "Colombo",
+            "nights": "1 Night",
+            "experience": "Convenient final night before Bandaranaike International Airport departure."
+          }
+        ],
+        "tiers": [
+          {
+            "tag": "Minimum Standard",
+            "name": "3-Star Standard & Above (Included in Base Quote)",
+            "description": "Carefully selected 3-star standard hotels and above, subject to availability, final written quotation, and individual accessibility confirmation."
+          },
+          {
+            "tag": "Optional Upgrade",
+            "name": "4-Star & 5-Star Resort Upgrades (On Request)",
+            "description": "Expanded resort comfort, lift-equipped wing rooms, and spacious suites available on request; any price adjustment is itemised transparently before booking."
+          }
+        ]
+      },
+      "transportInfo": {
+        "title": "Transportation & Mobility Equipment Planning",
+        "items": [
+          "Private air-conditioned tour transportation exclusively for your party according to the agreed itinerary.",
+          "Private airport arrival pickup on Day 1 and departure transfer on Day 12.",
+          "Vehicle step height, entry clearance, seating support, and luggage capacity for wheelchairs, walkers, or folding scooters are assessed individually against the guest's exact dimensions before confirmation.",
+          "Standard private sedans, SUVs, and high-roof vans are not factory-fitted with hydraulic wheelchair lifts unless specially arranged subject to local availability and advance quotation."
+        ]
+      },
+      "guideOptions": "Guided by an experienced National Tourist Guide throughout the tour (as confirmed in your final quotation), coordinating closely with your chauffeur and agreed personal travel companion to keep every day flexible, calm, and well-paced.",
+      "inclusions": [
+        "Accommodation at a minimum 3-star standard and above (4-star and 5-star upgrades available on request), subject to availability and final confirmation.",
+        "Private tour transportation according to the agreed itinerary, with vehicle suitability and mobility equipment space confirmed beforehand.",
+        "Private airport pickup on arrival and departure transfer on Day 12.",
+        "National Tourist Guide service throughout the tour, as confirmed in the final quotation.",
+        "Dedicated personal travel companion / general travel assistance for the guest requiring support, according to agreed service hours and scope.",
+        "Sightseeing and experiences expressly listed as included in your final written quotation.",
+        "Assistance with itinerary coordination, venue access checks, flexible pacing, and planned comfort breaks."
+      ],
+      "exclusions": [
+        "International flights and airport taxes.",
+        "Meals and beverages not specified as included in the final quotation.",
+        "Entrance tickets and attraction admission fees unless expressly itemised as included.",
+        "Safari entrance fees and 4x4 safari jeep charges unless expressly itemised as included.",
+        "Mirissa whale-watching tickets unless expressly itemised as included.",
+        "Madu River boat safari charges unless expressly itemised as included.",
+        "Kandy cultural show tickets unless expressly itemised as included.",
+        "Personal expenses, laundry, shopping, and telephone charges.",
+        "Tips and gratuities for driver, guide, personal companion, hotel staff, and activity staff.",
+        "Travel insurance, medical expenses, medication, and emergency medical care.",
+        "Wheelchairs, specialised mobility equipment, and equipment rentals unless agreed in writing.",
+        "Professional nursing, physiotherapy, clinical care, or medical supervision.",
+        "Additional costs arising from special accessibility arrangements, extended helper hours, weather, sea conditions, or park closures.",
+        "Hotel upgrades, premium room categories, and any service not expressly listed as included."
+      ],
+      "exclusionsNote": "Every personalised written quotation will clearly itemise all confirmed hotel categories, meal plans, admission fees, excursion tickets, and agreed personal companion arrangements before booking.",
+      "importantTravelNotes": [
+        "Please share full details of the guest's mobility tolerance, wheelchair or walker dimensions, vehicle transfer ability, bathroom preferences, and assistance needs before confirming the booking.",
+        "Because historic temples, hill-country viewpoints, safari jeeps, and coastal boats have varied terrain and structures, not every location is step-free; we confirm realistic access options openly at every stage.",
+        "Confirmed hotels, exact sightseeing ticket inclusions, helper working hours/overnight terms, and vehicle specifications are set out transparently in your final quotation.",
+        "Excursions such as the Habarana wildlife safari, Mirissa whale watching, and Madu River boat safari remain subject to wildlife movement, seasonal weather, sea/water conditions, and safe boarding confirmation.",
+        "The daily schedule remains flexible and may be gently adjusted for rest, weather, comfort stops, or guest well-being."
+      ],
+      "faqs": [
+        {
+          "question": "What does the Dedicated Personal Travel Companion actually help with?",
+          "answer": "The personal travel companion provides practical, non-clinical one-to-one travel assistance for the guest who needs extra support—such as walking steadiness, wheelchair pushing where terrain permits, general travel movement, coordinating transfers, and staying comfortably with the guest if other family members explore stepped areas. It is strictly general travel assistance and companionship, not nursing, physiotherapy, medication management, or clinical care."
+        },
+        {
+          "question": "Are all attractions, hotels, and vehicles on this route wheelchair accessible?",
+          "answer": "No—being transparent upfront is central to how we plan this tour. This is an assisted travel itinerary rather than a step-free guarantee everywhere: ancient monuments like Dambulla's upper cave shrines involve steep steps (planned at ground level), Sigiriya is viewed strictly from flat exterior gardens, and marine boats or 4x4 safari jeeps vary in boarding height. Before booking, we assess every hotel entrance, lift, bathroom layout, vehicle step, and excursion boarding method around your specific mobility needs."
+        },
+        {
+          "question": "Does this itinerary include climbing Sigiriya Rock Fortress?",
+          "answer": "No. Climbing Sigiriya Rock Fortress is not part of this itinerary. Instead, you enjoy impressive exterior views and photographs from flat viewpoints and surrounding gardens. The Day 3 wildlife safari takes place in the Habarana area (Minneriya, Kaudulla, or Hurulu Eco Park) depending on wildlife movement and park conditions."
+        },
+        {
+          "question": "Which national park is used for the Day 3 wildlife safari?",
+          "answer": "Your Habarana-area afternoon safari visits Minneriya National Park, Kaudulla National Park, or Hurulu Eco Park depending on seasonal elephant movement, park operating conditions, and confirmation of safe vehicle boarding and seating for the guest."
+        },
+        {
+          "question": "What happens if sea conditions make whale watching or boat boarding unsuitable?",
+          "answer": "Whale watching in Mirissa and the Madu River boat safari in Balapitiya always depend on weather, water conditions, and verified safe boarding (steps, handrails, and seating). If boarding is unsuitable or sea conditions are rough on the day, our team seamlessly arranges a comfortable coastal alternative at no stress to your family."
+        },
+        {
+          "question": "Can we upgrade hotels to 4-star or 5-star, or request a tailored quotation?",
+          "answer": "Yes. The itinerary is designed for carefully selected 3-star standard hotels and above, with 4-star and 5-star resort upgrades readily available on request. Once you share your mobility details, dates, and preferences, we prepare a transparent written quotation listing all confirmed hotels, inclusions, and companion arrangements."
+        }
+      ],
+      "communityGiving": {
+        "badge": "Purposeful Luxury",
+        "title": "Charity & Giving Back",
+        "text": "At SL Mango Exotic Tours, a meaningful portion of proceeds from every private journey directly supports underprivileged Sri Lankan families, rural schoolchildren, and local community welfare initiatives.",
+        "points": [
+          "Supports school supplies and educational needs for rural children",
+          "Helps provide essential food packs and daily aid for low-income families",
+          "Contributes toward local healthcare and community assistance programmes"
+        ]
+      },
+      "enquiryConfig": {
+        "heading": "Let's Plan a Comfortable Sri Lankan Journey Together",
+        "description": "Every traveller has different needs. Contact our team to discuss your preferred travel arrangements, accessibility requirements and personal assistance options. We will work with you to prepare a suitable travel plan."
+      },
+      "days": [
+        {
+          "day": 1,
+          "title": "Arrival in Sri Lanka — Negombo",
+          "subtitle": "Airport Arrival, Gentle Transfer & Needs-Check Welcome",
+          "destination": "Negombo",
+          "overnight": "Negombo / Airport Area",
+          "introduction": "Arrive at Bandaranaike International Airport, meet your dedicated SL Mango Exotic Tours representative, and enjoy a relaxed private transfer to the nearby Negombo / airport area. The first day is intentionally unhurried with no demanding sightseeing—giving everyone time to rest, unpack, check mobility equipment and vehicle seating comfort, and confirm personal travel assistance arrangements.",
+          "activities": [
+            {
+              "title": "Airport Arrival & Personal Welcome",
+              "description": "Meet and greet outside the arrivals hall at Bandaranaike International Airport with unhurried luggage handling and assistance to your private air-conditioned vehicle."
+            },
+            {
+              "title": "Short Private Transfer to Negombo / Airport Area",
+              "description": "Minimal post-flight driving time so travellers can settle quickly into their pre-checked hotel room."
+            },
+            {
+              "title": "Hotel Check-In, Rest & Equipment Verification",
+              "description": "Time to relax after the flight while reviewing mobility equipment fit, preferred seating, and personal travel companion coordination for the days ahead."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Calm coastal resort hotel pool and palm gardens in Negombo for first-night relaxation",
+              "caption": "Negombo / Airport Area — Relaxed first-night check-in and flight recovery."
+            },
+            {
+              "alt": "Private air-conditioned SL Mango Exotic Tours vehicle ready for airport transfers",
+              "caption": "Private air-conditioned transfer checked for seating and mobility equipment space."
+            }
+          ],
+          "travelNotes": [
+            "Overnight in the Negombo / airport area close to Bandaranaike International Airport.",
+            "No demanding excursions scheduled on arrival day so guests can recover comfortably."
+          ]
+        },
+        {
+          "day": 2,
+          "title": "Pinnawala, Matale Spice Garden & Dambulla",
+          "subtitle": "Gentle Cultural Corridor to the Cultural Triangle",
+          "destination": "Pinnawala · Matale · Dambulla",
+          "overnight": "Dambulla / Habarana Area",
+          "introduction": "Begin heading inland after a relaxed breakfast with planned comfort stops along the way. Observe gentle Asian elephants at Pinnawala Elephant Orphanage from designated visitor viewing areas, explore an aromatic spice garden in Matale, and settle into your peaceful Dambulla / Habarana retreat.",
+          "activities": [
+            {
+              "title": "Pinnawala Elephant Orphanage",
+              "description": "Observe rescued herds from designated visitor areas at a comfortable pace, subject to venue access and daily operating arrangements."
+            },
+            {
+              "title": "Matale Spice Garden Visit",
+              "description": "Enjoy a fragrant walk among cinnamon, cardamom, clove, and medicinal tropical flora in Matale, subject to opening hours and level pathway access."
+            },
+            {
+              "title": "Dambulla / Habarana Check-In & Evening Rest",
+              "description": "Arrive in the peaceful Cultural Triangle region with scheduled comfort breaks and leisure time at the hotel."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Asian elephants relaxing near shaded grounds at Pinnawala Elephant Orphanage",
+              "caption": "Pinnawala Elephant Orphanage — Observing elephants from designated visitor areas."
+            },
+            {
+              "alt": "Shaded spice garden pathway surrounded by tropical plants in Matale",
+              "caption": "Matale Spice Garden — Discovering aromatic Ceylon herbs and spices at an unhurried pace."
+            }
+          ],
+          "travelNotes": [
+            "Planned comfort breaks included throughout the inland drive.",
+            "Venues confirmed in advance for level ground viewing and seating options."
+          ]
+        },
+        {
+          "day": 3,
+          "title": "Dambulla, Sigiriya View & Wildlife Safari",
+          "subtitle": "Ground-Level Heritage, Exterior Lion Rock & Habarana Safari",
+          "destination": "Dambulla · Sigiriya · Habarana",
+          "overnight": "Dambulla / Habarana Area",
+          "introduction": "Experience Sri Lanka's Cultural Triangle with thoughtful access planning: explore Dambulla Cave Temple using ground-level or step-free sightseeing areas where available, admire iconic Sigiriya Rock Fortress from scenic flat exterior viewpoints without any climb, and enjoy an afternoon wildlife safari in the Habarana area.",
+          "activities": [
+            {
+              "title": "Dambulla Cave Temple (Ground-Level Plan)",
+              "description": "Explore accessible lower temple grounds and museum precincts. Because the upper cave shrines require steep stone steps, cave-interior wheelchair access is not promised."
+            },
+            {
+              "title": "Sigiriya Rock Fortress Exterior Views",
+              "description": "Enjoy clear panoramic vistas and family photographs of the UNESCO Lion Rock from flat exterior viewpoints and garden avenues—no climbing included."
+            },
+            {
+              "title": "Habarana-Area Wildlife Safari",
+              "description": "Venture into Minneriya, Kaudulla, or Hurulu Eco Park—selected according to elephant movement and park conditions—with suitable vehicle transfer and seating confirmed in advance."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Ground-level golden stupa and temple complex entrance at Dambulla",
+              "caption": "Dambulla Cave Temple Complex — Ground-level precincts (upper caves involve steps)."
+            },
+            {
+              "alt": "Exterior view of Sigiriya Lion Rock Fortress along flat scenic palace gardens",
+              "caption": "Sigiriya Rock Fortress — Scenic exterior viewpoints with no climbing required."
+            },
+            {
+              "alt": "Wild Sri Lankan elephants gathered on grassland during a Habarana-area safari",
+              "caption": "Habarana Wildlife Safari — Minneriya, Kaudulla or Hurulu Eco Park."
+            }
+          ],
+          "travelNotes": [
+            "Standard 4x4 safari jeeps are high-clearance vehicles; safe boarding, seating, and companion support are arranged before departure.",
+            "Zero climbing required at Sigiriya; itinerary features flat exterior views only."
+          ]
+        },
+        {
+          "day": 4,
+          "title": "Habarana to Kandy",
+          "subtitle": "Scenic Central Drive & Traditional Wood-Carving Craftsmanship",
+          "destination": "Kandy",
+          "overnight": "Kandy",
+          "introduction": "Depart the Cultural Triangle and wind gently toward Sri Lanka's royal hill capital of Kandy, pausing comfortably along the way. Stop at selected traditional wood-carving workshops to admire artisans shaping ebony, rosewood, and mahogany carvings before checking into your Kandy hotel for a restful evening.",
+          "activities": [
+            {
+              "title": "Scenic Private Transfer to Kandy",
+              "description": "Journey southward through verdant foothill landscapes with flexible comfort breaks whenever needed."
+            },
+            {
+              "title": "Traditional Wood-Carving Shops",
+              "description": "Observe master artisans carving intricate traditional motifs and masks, subject to workshop opening hours and accessible showroom areas."
+            },
+            {
+              "title": "Kandy Hotel Check-In & Unhurried Evening",
+              "description": "Settle comfortably into your Kandy accommodation with relaxed leisure time."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Sri Lankan master artisan carving traditional wooden masks and handicrafts",
+              "caption": "Traditional Sri Lankan wood-carving workshop on the approach to Kandy."
+            },
+            {
+              "alt": "Tranquil golden-hour reflection across Kandy Lake nestled in green hills",
+              "caption": "Peaceful arrival in Sri Lanka's royal hill capital of Kandy."
+            }
+          ],
+          "travelNotes": [
+            "Workshop visitor floor areas confirmed for smooth access ahead of arrival."
+          ]
+        },
+        {
+          "day": 5,
+          "title": "Explore Kandy",
+          "subtitle": "Sri Dalada Maligawa, Gem Museum & Cultural Dance Performance",
+          "destination": "Kandy",
+          "overnight": "Kandy",
+          "introduction": "Spend a full cultural day in Kandy arranged around comfortable pacing. Visit Sri Dalada Maligawa (the Temple of the Sacred Tooth Relic) along pre-planned lower or manageable pathways, discover Ceylon gemstones at a Kandy Gem Museum, and enjoy a vibrant traditional Kandyan cultural dance performance.",
+          "activities": [
+            {
+              "title": "Sri Dalada Maligawa (Temple of the Sacred Tooth Relic)",
+              "description": "Explore the temple precinct and surrounding Kandy landmarks along a carefully selected route, taking into account steps, thresholds, and busy areas."
+            },
+            {
+              "title": "Kandy Gem Museum",
+              "description": "Learn about Sri Lanka's world-renowned blue sapphires and gem mining traditions in an air-conditioned showroom setting."
+            },
+            {
+              "title": "Traditional Kandy Cultural Dance Show",
+              "description": "Enjoy classical drumming and dance heritage in the evening, with seating and venue access arranged ahead of time."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Sri Dalada Maligawa Temple of the Sacred Tooth Relic beside Kandy Lake",
+              "caption": "Sri Dalada Maligawa — Temple of the Sacred Tooth Relic, Kandy."
+            },
+            {
+              "alt": "Brilliant cut blue Ceylon sapphires displayed at a Kandy Gem Museum",
+              "caption": "Kandy Gem Museum — Exploring historic Ceylon sapphires and gem heritage."
+            },
+            {
+              "alt": "Traditional Sri Lankan Kandyan dancer in silver Ves headdress",
+              "caption": "Evening traditional Kandy cultural dance performance."
+            }
+          ],
+          "travelNotes": [
+            "Modest temple attire covering shoulders and knees is required inside Sri Dalada Maligawa; footwear must be removed in sacred courtyards.",
+            "Venue seating and step-free entry routes checked prior to the cultural show."
+          ]
+        },
+        {
+          "day": 6,
+          "title": "Kandy to Nuwara Eliya",
+          "subtitle": "Mountain Tea Country & Heritage Ceylon Tea Factory",
+          "destination": "Nuwara Eliya",
+          "overnight": "Nuwara Eliya",
+          "introduction": "Ascend gracefully from Kandy into the cool mist-kissed highlands of Nuwara Eliya. Stop en route at a classic Ceylon tea factory to discover how hand-plucked leaves become Sri Lanka's signature brew, with accessible visitor areas and safe interior movement verified in advance.",
+          "activities": [
+            {
+              "title": "Scenic Hill-Country Drive",
+              "description": "Travel along sweeping mountain roads bordered by emerald tea slopes and cascading roadside valleys, pausing freely for scenic views and rest."
+            },
+            {
+              "title": "Ceylon Tea Factory Visit",
+              "description": "Tour a working tea factory and enjoy a freshly brewed cup of pure Ceylon tea, subject to operating hours and confirmed interior access."
+            },
+            {
+              "title": "Nuwara Eliya Hotel Check-In",
+              "description": "Check into your crisp highland retreat and relax in Nuwara Eliya's refreshing mountain climate."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Freshly plucked green tea leaves withering on troughs inside a Ceylon tea factory",
+              "caption": "Ceylon Tea Factory — Traditional withering and tea-making process en route."
+            },
+            {
+              "alt": "Emerald terraced tea plantations carpeting the hills around Nuwara Eliya",
+              "caption": "Scenic mountain tea estates climbing toward Nuwara Eliya."
+            }
+          ],
+          "travelNotes": [
+            "Light sweaters or jackets are recommended for the cool highland evening climate."
+          ]
+        },
+        {
+          "day": 7,
+          "title": "Nuwara Eliya Sightseeing",
+          "subtitle": "Gregory Lake & Gentle Highland Leisure",
+          "destination": "Nuwara Eliya",
+          "overnight": "Nuwara Eliya",
+          "introduction": "Keep Day 7 deliberately gentle in Nuwara Eliya with two nights in the cool hill country to rest properly mid-journey. Stroll or wheel along the level promenades of Gregory Lake, enjoy selected scenic viewpoints depending on weather, and leave generous time at leisure.",
+          "activities": [
+            {
+              "title": "Gregory Lake Promenade",
+              "description": "Take in crisp mountain air along accessible lakeside paths and shaded lawns beside Gregory Lake, subject to pathway conditions."
+            },
+            {
+              "title": "Selected Highland Viewpoints",
+              "description": "Optional short stops around scenic gardens or colonial town landmarks tailored smoothly to daily energy levels."
+            },
+            {
+              "title": "Flexible Rest & Mountain Relaxation",
+              "description": "Unwind at your hotel with peaceful highland scenery and zero afternoon rushing."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Calm waters and level lakeside banks at Gregory Lake in Nuwara Eliya",
+              "caption": "Gregory Lake — Level lakeside relaxation in Nuwara Eliya."
+            },
+            {
+              "alt": "Tranquil green highland valley and mountain mists in Nuwara Eliya",
+              "caption": "Relaxed highland atmosphere and tea-country scenery."
+            }
+          ],
+          "travelNotes": [
+            "Flexible timing adapts effortlessly to mountain mist, sunshine, or afternoon rest preferences."
+          ]
+        },
+        {
+          "day": 8,
+          "title": "Nuwara Eliya to Ella",
+          "subtitle": "Ravana Falls Safe Viewpoint & Nine Arches Bridge",
+          "destination": "Ella",
+          "overnight": "Ella",
+          "introduction": "Journey privately from Nuwara Eliya into picturesque Ella valley through green highland passes. Pause at a safe roadside viewing platform for Ravana Falls and visit the iconic Nine Arches Bridge using the most suitable accessible viewpoint available based on guest mobility and comfort.",
+          "activities": [
+            {
+              "title": "Private Drive Through Scenic Highland Passes",
+              "description": "Travel comfortably by private air-conditioned vehicle straight from Nuwara Eliya into Ella without steep railway station steps."
+            },
+            {
+              "title": "Ravana Falls Safe Roadside Viewpoint",
+              "description": "Admire and photograph Ravana Falls from the designated safe viewing area along the road, avoiding slippery boulders and steep paths."
+            },
+            {
+              "title": "Nine Arches Bridge Accessible Viewpoint",
+              "description": "Take in Ella's renowned stone viaduct from the most manageable viewing terrace suited to the guest's mobility (or enjoy a relaxed valley café overlook)."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Ravana Falls cascading beside a safe roadside viewing barrier near Ella",
+              "caption": "Ravana Falls — Safe roadside viewing area along the descent near Ella."
+            },
+            {
+              "alt": "Historic Nine Arches Bridge surrounded by forest canopy and tea slopes in Ella",
+              "caption": "Nine Arches Bridge — Viewed from a manageable Ella viewpoint."
+            }
+          ],
+          "travelNotes": [
+            "Direct private vehicle travel throughout keeps transitions simple and stress-free.",
+            "Nine Arches Bridge direct track walks involve sloped trails; our guide selects the safest accessible viewing option for you."
+          ]
+        },
+        {
+          "day": 9,
+          "title": "Ella to Mirissa / Weligama",
+          "subtitle": "Descending to the Warm Southern Coast",
+          "destination": "Mirissa",
+          "overnight": "Mirissa / Weligama Area",
+          "introduction": "Leave the misty hill country behind as you descend toward the golden palm-fringed shoreline of Mirissa and Weligama on Sri Lanka's southern coast. With scheduled rest breaks en route, arrive smoothly at your coastal hotel for a peaceful afternoon by the Indian Ocean.",
+          "activities": [
+            {
+              "title": "Comfortable Highland-to-Coast Private Transfer",
+              "description": "Scenic drive southward with timed refreshment and restroom breaks along the way."
+            },
+            {
+              "title": "Mirissa / Weligama Check-In & Seaside Relaxation",
+              "description": "Settle into your coastal accommodation with open ocean breezes and an unhurried evening at leisure."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Palm-fringed bay and gentle turquoise surf along the southern coast in Mirissa",
+              "caption": "Mirissa / Weligama Coast — Relaxing oceanfront atmosphere after the highland journey."
+            },
+            {
+              "alt": "Palm headland overlooking turquoise Indian Ocean waters in Mirissa",
+              "caption": "Warm southern coastal scenery on the Indian Ocean."
+            }
+          ],
+          "travelNotes": [
+            "Two consecutive nights at the coast allow unhurried morning rest."
+          ]
+        },
+        {
+          "day": 10,
+          "title": "Whale Watching Experience",
+          "subtitle": "Morning Ocean Excursion or Coastal Leisure in Mirissa",
+          "destination": "Mirissa",
+          "overnight": "Mirissa / Weligama Area",
+          "introduction": "Where seasonal conditions, calm seas, and the guest's boarding suitability permit, embark on an unforgettable whale-watching boat excursion from the Mirissa coast in search of blue whales and dolphins. The rest of the day remains completely unscheduled for coastal relaxation.",
+          "activities": [
+            {
+              "title": "Mirissa Whale Watching (Subject to Safe Boarding)",
+              "description": "Morning marine excursion subject to season, sea conditions, and pre-verified boat boarding steps, handrails, seating, and restroom facilities—or a serene coastal alternative if unsuitable."
+            },
+            {
+              "title": "Relaxed Afternoon on the Southern Coast",
+              "description": "Enjoy unhurried leisure at your Mirissa / Weligama hotel for the remainder of the afternoon."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Wild whale tail surfacing across open Indian Ocean waters off Mirissa",
+              "caption": "Mirissa Whale Watching — Subject to seasonal sea conditions and safe boat boarding."
+            }
+          ],
+          "travelNotes": [
+            "Marine wildlife sightings are natural phenomena and cannot be guaranteed.",
+            "Boat boarding steps, handrails, seating, and toilet suitability are checked beforehand, with a calm coastal alternative ready if sea conditions or boarding do not suit."
+          ]
+        },
+        {
+          "day": 11,
+          "title": "Galle Fort & Madu River Boat Safari",
+          "subtitle": "Southern Heritage, Balapitiya Mangroves & Transfer to Colombo",
+          "destination": "Galle · Balapitiya · Colombo",
+          "overnight": "Colombo",
+          "introduction": "Travel westward along the coast to explore manageable sections of UNESCO-listed Galle Fort, soaking up its sea breeze and centuries-old rampart views. Continue to Balapitiya for a serene Madu River boat safari through mangrove lagoons—subject to verified safe jetty and boat boarding—before arriving in Colombo for your final night.",
+          "activities": [
+            {
+              "title": "Historic Galle Fort (Selected Manageable Sections)",
+              "description": "Discover selected level promenades, lighthouse ocean vistas, and charming colonial architecture, planning routes carefully around cobblestones and uneven stone lanes."
+            },
+            {
+              "title": "Madu River Boat Safari in Balapitiya",
+              "description": "Glide across peaceful estuarine mangrove islands once jetty access, safe boat boarding, and stable seating are verified in advance."
+            },
+            {
+              "title": "Evening Transfer to Colombo",
+              "description": "Comfortable coastal expressway transfer to Sri Lanka's cosmopolitan capital with rest stops as needed."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Galle Fort lighthouse and palm-lined southern oceanfront rampart",
+              "caption": "Galle Fort — Historic oceanfront walls and manageable sightseeing routes."
+            },
+            {
+              "alt": "Historic heritage street inside UNESCO-listed Galle Fort",
+              "caption": "Galle Fort — Atmospheric Dutch-colonial lanes (some cobbled surfaces noted)."
+            },
+            {
+              "alt": "Open passenger tour boat cruising calmly along the Madu River in Balapitiya",
+              "caption": "Madu River Boat Safari, Balapitiya — Subject to safe jetty & boat boarding."
+            },
+            {
+              "alt": "Lush green mangrove reflections along tranquil Madu River channels in Balapitiya",
+              "caption": "Serene mangrove islands along the Madu River estuary."
+            }
+          ],
+          "travelNotes": [
+            "Some lanes within historic Galle Fort are cobbled or uneven; routes are chosen comfortably to match the guest's mobility.",
+            "Madu River boat type, jetty steps, and seating stability are confirmed ahead of arrival."
+          ]
+        },
+        {
+          "day": 12,
+          "title": "Colombo & Departure",
+          "subtitle": "Gentle City Impressions & Assisted Airport Departure Transfer",
+          "destination": "Colombo · Bandaranaike International Airport",
+          "overnight": "Departure",
+          "introduction": "Enjoy a relaxed breakfast at your Colombo hotel. Depending on your flight schedule, take a short, comfortable private drive past notable Colombo landmarks or browse for final Sri Lankan teas and souvenirs before a well-timed private transfer to Bandaranaike International Airport with ample time for check-in and requested airport mobility assistance.",
+          "activities": [
+            {
+              "title": "Relaxed Colombo Morning or Short City Drive",
+              "description": "Optional gentle panoramic sightseeing or relaxed hotel morning aligned smoothly with your flight schedule."
+            },
+            {
+              "title": "Private Airport Departure Transfer",
+              "description": "Arrive comfortably at Bandaranaike International Airport well ahead of boarding for luggage support and pre-requested airport assistance."
+            }
+          ],
+          "dayGallery": [
+            {
+              "alt": "Green lawns and scenic waterfront skyline in Colombo, Sri Lanka",
+              "caption": "Colombo — Gentle morning drive depending on departure flight schedule."
+            },
+            {
+              "alt": "International departure terminal area at Bandaranaike International Airport",
+              "caption": "Private airport departure transfer with generous time for check-in & assistance."
+            }
+          ],
+          "travelNotes": [
+            "Airline special assistance requests (wheelchair at airport gates/check-in) should also be registered directly with your airline ahead of travel."
+          ]
+        }
+      ],
+      "destinationGallery": [
+        {
+          "id": "acc-gal-1",
+          "title": "Pinnawala Elephant Orphanage",
+          "region": "Kegalle",
+          "pill": "Gentle Giants",
+          "desc": "Observe rescued Asian elephants comfortably from designated visitor viewing areas.",
+          "alt": "Elephants relaxing on shaded grounds at Pinnawala Elephant Orphanage",
+          "caption": "Pinnawala Elephant Orphanage — Designated visitor viewing areas."
+        },
+        {
+          "id": "acc-gal-2",
+          "title": "Matale Spice Garden",
+          "region": "Matale",
+          "pill": "Spices & Herbs",
+          "desc": "Walk amid cinnamon, nutmeg, cardamom, and traditional herbal gardens.",
+          "alt": "Shaded spice garden pathway in Matale",
+          "caption": "Matale Spice Garden — Fragrant Ceylon spices and medicinal plants."
+        },
+        {
+          "id": "acc-gal-3",
+          "title": "Dambulla Cave Temple Precinct",
+          "region": "Dambulla",
+          "pill": "Ground-Level Plan",
+          "desc": "Historic golden stupa and lower temple areas planned carefully without promises of upper-cave wheelchair access.",
+          "alt": "Golden Dambulla temple complex viewed from ground level",
+          "caption": "Dambulla Cave Temple — Ground-level precinct planning (caves involve steps)."
+        },
+        {
+          "id": "acc-gal-4",
+          "title": "Sigiriya Rock Exterior Views",
+          "region": "Sigiriya",
+          "pill": "Level Viewpoints",
+          "desc": "Iconic UNESCO Lion Rock admired from flat exterior gardens—no climbing included.",
+          "alt": "Sigiriya Rock Fortress viewed from flat exterior gardens",
+          "caption": "Sigiriya Rock Fortress — Flat exterior views with zero climbing."
+        },
+        {
+          "id": "acc-gal-5",
+          "title": "Habarana Wildlife Safari",
+          "region": "Minneriya / Kaudulla / Hurulu",
+          "pill": "Wildlife Safari",
+          "desc": "Afternoon elephant sanctuary drive tailored around wildlife movement and confirmed vehicle transfer safety.",
+          "alt": "Wild Sri Lankan elephants on Habarana safari grasslands",
+          "caption": "Habarana-area wildlife safari in Minneriya, Kaudulla, or Hurulu Eco Park."
+        },
+        {
+          "id": "acc-gal-6",
+          "title": "Traditional Wood Carving",
+          "region": "Central Highlands",
+          "pill": "Local Craft",
+          "desc": "Meet skilled Sri Lankan carvers crafting traditional masks and woodwork.",
+          "alt": "Traditional Sri Lankan wood carver crafting wooden figures",
+          "caption": "Traditional Sri Lankan wood-carving craftsmanship en route to Kandy."
+        },
+        {
+          "id": "acc-gal-7",
+          "title": "Sri Dalada Maligawa (Temple of the Tooth)",
+          "region": "Kandy",
+          "pill": "Sacred Heritage",
+          "desc": "Sri Lanka's revered royal tooth relic shrine explored at a flexible pace with pre-planned routing.",
+          "alt": "Temple of the Sacred Tooth Relic in Kandy",
+          "caption": "Sri Dalada Maligawa — Temple of the Sacred Tooth Relic, Kandy."
+        },
+        {
+          "id": "acc-gal-8",
+          "title": "Kandy Gem Museum & Sapphires",
+          "region": "Kandy",
+          "pill": "Ceylon Gems",
+          "desc": "Discover natural Ceylon blue sapphires and gem craftsmanship in Kandy.",
+          "alt": "Faceted blue sapphires displayed at Kandy Gem Museum",
+          "caption": "Kandy Gem Museum — Authentic Sri Lankan sapphires and jewellery craft."
+        },
+        {
+          "id": "acc-gal-9",
+          "title": "Kandy Cultural Dance Performance",
+          "region": "Kandy",
+          "pill": "Live Heritage",
+          "desc": "Classical Kandyan choreography and traditional percussion in an evening theatre setting.",
+          "alt": "Kandyan cultural dancer performing in traditional silver regalia",
+          "caption": "Traditional Kandy cultural dance show with pre-checked venue access."
+        },
+        {
+          "id": "acc-gal-10",
+          "title": "Ceylon Tea Factory & Plantations",
+          "region": "Hill Country",
+          "pill": "Pure Ceylon Tea",
+          "desc": "Freshly withered mountain leaves and aromatic tastings in Sri Lanka's tea heartland.",
+          "alt": "Fresh tea leaves inside a working Ceylon tea factory",
+          "caption": "Working Ceylon tea factory visit en route from Kandy to Nuwara Eliya."
+        },
+        {
+          "id": "acc-gal-11",
+          "title": "Nuwara Eliya & Gregory Lake",
+          "region": "Nuwara Eliya",
+          "pill": "Little England",
+          "desc": "Peaceful lakeside promenades and refreshing mountain scenery at 1,868 metres.",
+          "alt": "Calm waters and green shore of Gregory Lake in Nuwara Eliya",
+          "caption": "Gregory Lake & mild hill-country sightseeing in Nuwara Eliya."
+        },
+        {
+          "id": "acc-gal-12",
+          "title": "Ravana Falls",
+          "region": "Ella Valley",
+          "pill": "Safe Viewpoint",
+          "desc": "Dramatic multi-tiered waterfall observed safely from designated roadside viewing points.",
+          "alt": "Ravana Falls viewed behind a safety railing platform",
+          "caption": "Ravana Falls — Safe roadside viewing point on the approach to Ella."
+        },
+        {
+          "id": "acc-gal-13",
+          "title": "Nine Arches Bridge",
+          "region": "Ella",
+          "pill": "Scenic Vista",
+          "desc": "Historic railway stone arches admired from the most manageable viewpoint suited to guest mobility.",
+          "alt": "Nine Arches Bridge arching over green jungle valley in Ella",
+          "caption": "Nine Arches Bridge — Manageable scenic viewing options in Ella."
+        },
+        {
+          "id": "acc-gal-14",
+          "title": "Mirissa Whale Watching",
+          "region": "Mirissa",
+          "pill": "Southern Ocean",
+          "desc": "Seasonal blue whale and spinner dolphin watching subject to calm seas and safe boarding.",
+          "alt": "Whale surfacing on marine excursion off Mirissa",
+          "caption": "Mirissa Whale Watching — Subject to sea conditions and confirmed safe boarding."
+        },
+        {
+          "id": "acc-gal-15",
+          "title": "Galle Fort & Historic Ramparts",
+          "region": "Galle",
+          "pill": "UNESCO Heritage",
+          "desc": "17th-century coastal ramparts and ocean panoramas along selected manageable walkways.",
+          "alt": "Historic Galle Fort lighthouse and ocean ramparts",
+          "caption": "Galle Fort — Selected oceanfront sections with historic rampart atmosphere."
+        },
+        {
+          "id": "acc-gal-16",
+          "title": "Madu River Boat Safari",
+          "region": "Balapitiya",
+          "pill": "Mangrove Sanctuary",
+          "desc": "Peaceful boat cruise across Balapitiya mangroves after confirming safe jetty and boat seating.",
+          "alt": "Boats cruising calm waters along the Madu River in Balapitiya",
+          "caption": "Madu River Boat Safari, Balapitiya — Subject to jetty and boat boarding suitability."
         }
       ]
     }

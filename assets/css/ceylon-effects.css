@@ -1,0 +1,481 @@
+/* ==========================================================================
+   SL MANGO EXOTIC TOURS — CEYLON SUBTLE THEMED ANIMATIONS
+   Shared CSS (transform & opacity only, pointer-events: none, accessible)
+   ========================================================================== */
+
+/* Pause looping animations when off-screen or tab is hidden */
+.cfx-paused,
+.cfx-paused *,
+.cfx-tab-hidden .cfx *,
+.cfx-tab-hidden .cfx-surf-strip *,
+.cfx-tab-hidden .cfx-hero-sky *,
+.cfx-tab-hidden .cfx-waves-strip * {
+  animation-play-state: paused !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. WONDERS MAP OVERLAY (index.html)
+   -------------------------------------------------------------------------- */
+.cfx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 18px;
+  z-index: 3;
+}
+
+.cfx-mist {
+  position: absolute;
+  width: 30%;
+  height: 12%;
+  border-radius: 50%;
+  opacity: 0.55;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.72), transparent);
+  animation: cfxDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cfx-bird {
+  position: absolute;
+  left: 0;
+  width: 2.2%;
+  min-width: 14px;
+  transform: translate3d(-6vw, 0, 0);
+  animation: cfxFly 22s linear infinite;
+  will-change: transform;
+}
+
+.cfx-bird path {
+  animation: cfxFlap 0.7s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.cfx-whale {
+  position: absolute;
+  left: 83%;
+  top: 26%;
+  width: 8%;
+  opacity: 0;
+  animation: cfxWhale 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes cfxDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(42%, 0, 0); }
+}
+
+@keyframes cfxFly {
+  from { transform: translate3d(-60px, 0, 0); }
+  to { transform: translate3d(920px, -55px, 0); }
+}
+
+@keyframes cfxFlap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(-0.5); }
+}
+
+@keyframes cfxWhale {
+  0%, 55% { opacity: 0; transform: translate3d(0, 60%, 0); }
+  68%, 80% { opacity: 1; transform: translate3d(0, 0, 0); }
+  95%, 100% { opacity: 0; transform: translate3d(0, 60%, 0) rotate(12deg); }
+}
+
+/* --------------------------------------------------------------------------
+   2. SCROLL-TRIGGERED WILDLIFE POP-INS & SOUND TOGGLE (index.html)
+   -------------------------------------------------------------------------- */
+.cfx-animal {
+  position: fixed;
+  bottom: 14px;
+  width: 320px;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cfx-animal--right {
+  right: 14px;
+  transform: translate3d(120%, 0, 0);
+}
+
+.cfx-animal--left {
+  left: 14px;
+  transform: translate3d(-120%, 0, 0);
+}
+
+.cfx-animal.is-entering {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.58s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.32s ease;
+}
+
+.cfx-animal.is-leaving.cfx-animal--right {
+  opacity: 0;
+  transform: translate3d(120%, 0, 0);
+  transition: transform 0.48s ease-in, opacity 0.36s ease;
+}
+
+.cfx-animal.is-leaving.cfx-animal--left {
+  opacity: 0;
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.48s ease-in, opacity 0.36s ease;
+}
+
+.cfx-animal-body {
+  position: relative;
+  width: 100%;
+  transform-origin: center bottom;
+}
+
+.cfx-animal.is-roaring .cfx-animal-body {
+  animation: cfxAnimalRoar 0.72s ease-in-out 1;
+}
+
+.cfx-animal-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 22px rgba(16, 43, 38, 0.36));
+}
+
+.cfx-roar-waves {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+}
+
+.cfx-animal--right .cfx-roar-waves {
+  left: 16%;
+  top: 22%;
+}
+
+.cfx-animal--left .cfx-roar-waves {
+  right: 10%;
+  top: 16%;
+}
+
+.cfx-roar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid #C6A36A;
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+.cfx-animal.is-roaring .cfx-roar-ring--1 {
+  animation: cfxRoarWave 0.85s ease-out 0.05s 1;
+}
+
+.cfx-animal.is-roaring .cfx-roar-ring--2 {
+  animation: cfxRoarWave 0.85s ease-out 0.25s 1;
+}
+
+@keyframes cfxAnimalRoar {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.06) rotate(-2.5deg); }
+  40% { transform: scale(1.07) rotate(2.5deg); }
+  60% { transform: scale(1.05) rotate(-2deg); }
+  80% { transform: scale(1.03) rotate(1.2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes cfxRoarWave {
+  0% { opacity: 0.85; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+.cfx-sound-btn {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 163, 106, 0.72);
+  background: rgba(23, 59, 53, 0.92);
+  color: #F7F5EF;
+  font-family: var(--font-heading, 'Lexend', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16, 43, 38, 0.28);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cfx-sound-btn:hover {
+  background: #102B26;
+  border-color: #C6A36A;
+}
+
+.cfx-sound-btn[aria-pressed="true"] {
+  background: #C6A36A;
+  color: #102B26;
+  border-color: #102B26;
+}
+
+/* --------------------------------------------------------------------------
+   3. SURFER WAVE STRIP ABOVE FOOTER (index.html)
+   -------------------------------------------------------------------------- */
+.cfx-surf-strip {
+  position: relative;
+  height: 54px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-background, #F7F5EF);
+}
+
+.cfx-surf-wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 44px;
+  animation: cfxWaveSlide 14s linear infinite;
+  will-change: transform;
+}
+
+.cfx-surfer {
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+  width: 42px;
+  height: 30px;
+  animation: cfxSurferRide 16s linear infinite;
+  will-change: transform;
+}
+
+@keyframes cfxWaveSlide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes cfxSurferRide {
+  0% { transform: translate3d(-50px, 2px, 0) rotate(-3deg); }
+  25% { transform: translate3d(25vw, -4px, 0) rotate(2deg); }
+  50% { transform: translate3d(52vw, 2px, 0) rotate(-2deg); }
+  75% { transform: translate3d(78vw, -4px, 0) rotate(3deg); }
+  100% { transform: translate3d(104vw, 1px, 0) rotate(-2deg); }
+}
+
+/* --------------------------------------------------------------------------
+   4. THIN BLUE TRAIN SCROLL DIVIDER (tours.html, tour-details.html)
+   -------------------------------------------------------------------------- */
+.cfx-rail-divider {
+  position: relative;
+  height: 42px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+.cfx-rail-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(198, 163, 106, 0.55) 12%, rgba(198, 163, 106, 0.55) 88%, transparent);
+}
+
+.cfx-rail-train {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 150px;
+  height: 18px;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   5. VAN SILHOUETTE ROAD DIVIDER (services.html)
+   -------------------------------------------------------------------------- */
+.cfx-van-divider {
+  position: relative;
+  height: 46px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-cloud-white, #F7F5EF);
+}
+
+.cfx-van-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, rgba(23, 59, 53, 0.35) 0 18px, transparent 18px 34px);
+}
+
+.cfx-van-svg {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  width: 68px;
+  height: 28px;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   6. DRIFTING MIST & BIRDS IN TOP BANNER (about.html)
+   -------------------------------------------------------------------------- */
+.hero-inner-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-inner-page > .container {
+  position: relative;
+  z-index: 2;
+}
+
+.cfx-hero-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cfx-hero-mist {
+  position: absolute;
+  width: 36%;
+  height: 36%;
+  border-radius: 50%;
+  opacity: 0.28;
+  background: radial-gradient(closest-side, rgba(247, 245, 239, 0.75), transparent);
+  animation: cfxDrift 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.cfx-hero-bird {
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 12px;
+  opacity: 0.75;
+  animation: cfxHeroFly 24s linear infinite;
+  will-change: transform;
+}
+
+.cfx-hero-bird path {
+  animation: cfxFlap 0.75s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes cfxHeroFly {
+  from { transform: translate3d(-40px, 0, 0); }
+  to { transform: translate3d(105vw, -36px, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   7. GALLERY PHOTO SOFT FADE-IN (gallery.html — JS-only progressive reveal)
+   -------------------------------------------------------------------------- */
+.gallery-card.cfx-fade-pending {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.gallery-card.cfx-fade-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* --------------------------------------------------------------------------
+   8. GENTLE OCEAN WAVES ALONG BOTTOM (contact.html)
+   -------------------------------------------------------------------------- */
+.cfx-waves-strip {
+  position: relative;
+  height: 54px;
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-white, #FFFFFF);
+}
+
+.cfx-wave-layer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 46px;
+  will-change: transform;
+}
+
+.cfx-wave-layer--back {
+  opacity: 0.22;
+  animation: cfxWaveSlide 18s linear infinite;
+}
+
+.cfx-wave-layer--front {
+  opacity: 0.38;
+  animation: cfxWaveSlide 12s linear infinite reverse;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .cfx-bird--extra,
+  .cfx-mist--extra,
+  .cfx-hero-bird--extra,
+  .cfx-hero-mist--extra {
+    display: none;
+  }
+
+  .cfx-animal {
+    width: 150px;
+    bottom: 12px;
+  }
+
+  .cfx-animal--right {
+    right: 8px;
+  }
+
+  .cfx-animal--left {
+    left: 8px;
+  }
+
+  .cfx-roar-waves {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cfx-sound-btn {
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cfx,
+  .cfx-surf-strip,
+  .cfx-rail-divider,
+  .cfx-van-divider,
+  .cfx-hero-sky,
+  .cfx-waves-strip,
+  .cfx-animal,
+  .cfx-sound-btn {
+    display: none !important;
+  }
+
+  .gallery-card.cfx-fade-pending,
+  .gallery-card.cfx-fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

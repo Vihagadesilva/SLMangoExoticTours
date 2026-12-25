@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tour Packages — Handcrafted Sri Lanka Journeys | SL Mango Exotic Tours</title>
   <meta name="description"
-    content="Explore our signature Sri Lanka private tour itineraries including The Golden Pearl of Sri Lanka (14D), Silver Isle Explorer (10D), The Serendib Heritage &amp; Highland Escape (7D), and Ceylon Romance Honeymoon Special (7D / 6N).">
+    content="Explore our signature Sri Lanka private tour itineraries including The Golden Pearl of Sri Lanka (14D), Silver Isle Explorer (10D), The Serendib Heritage &amp; Highland Escape (7D), Ceylon Romance Honeymoon Special (7D / 6N), and Accessible &amp; Assisted Sri Lanka (12D / 11N).">
   <link rel="canonical" href="https://slmangoexotictours.com/tours.html">
 
   <meta property="og:type" content="website">
@@ -28,6 +28,7 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/ceylon-effects.css">
   <!-- Multilingual SEO hreflang alternates -->
   <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/tours.html?lang=en">
   <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/tours.html?lang=de">
@@ -145,13 +146,32 @@
     <!-- TOURS CATALOG & FILTER SECTION -->
     <section class="section section-bg-cloud">
       <div class="container">
-        <!-- Category Filter Tabs -->
-        <div class="filter-tabs" role="tablist" aria-label="Filter tours by category" data-i18n-aria-label="attr_297_filter_tours_by_category">
-          <button class="filter-btn active" data-category="all" role="tab" aria-selected="true" data-i18n="tours_298_all_packages_4">All Packages (4)</button>
-          <button class="filter-btn" data-category="honeymoon" role="tab" aria-selected="false" data-i18n="tours_299_honeymoon_special_7d">Honeymoon Special (7D)</button>
-          <button class="filter-btn" data-category="gold" role="tab" aria-selected="false" data-i18n="tours_300_gold_package_14d">Gold Package (14D)</button>
-          <button class="filter-btn" data-category="silver" role="tab" aria-selected="false" data-i18n="tours_301_silver_package_10d">Silver Package (10D)</button>
-          <button class="filter-btn" data-category="heritage" role="tab" aria-selected="false" data-i18n="tours_302_heritage_nature_7d">Heritage &amp; Nature (7D)</button>
+        <!-- Tour Search & Category Filters -->
+        <div class="tours-catalog-toolbar">
+          <div class="tours-search-wrap">
+            <span class="tours-search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="search" id="tours-search-input" class="tours-search-input" placeholder="Search tours by destination, travel style, or keyword (e.g. Accessible, Companion, Kandy)..." aria-label="Search tour packages" data-i18n-placeholder="attr_297b_search_tours_placeholder" data-i18n-aria-label="attr_297c_search_tour_packages">
+            <button type="button" id="tours-search-clear" class="tours-search-clear" aria-label="Clear tour search" data-i18n-aria-label="attr_297d_clear_tour_search" hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter tours by category" data-i18n-aria-label="attr_297_filter_tours_by_category">
+            <button class="filter-btn active" data-category="all" role="tab" aria-selected="true" data-i18n="tours_298_all_packages_4">All Packages (5)</button>
+            <button class="filter-btn" data-category="accessible" role="tab" aria-selected="false" data-i18n="tours_302b_accessible_assisted_12d">Accessible &amp; Assisted (12D)</button>
+            <button class="filter-btn" data-category="honeymoon" role="tab" aria-selected="false" data-i18n="tours_299_honeymoon_special_7d">Honeymoon Special (7D)</button>
+            <button class="filter-btn" data-category="gold" role="tab" aria-selected="false" data-i18n="tours_300_gold_package_14d">Gold Package (14D)</button>
+            <button class="filter-btn" data-category="silver" role="tab" aria-selected="false" data-i18n="tours_301_silver_package_10d">Silver Package (10D)</button>
+            <button class="filter-btn" data-category="heritage" role="tab" aria-selected="false" data-i18n="tours_302_heritage_nature_7d">Heritage &amp; Nature (7D)</button>
+          </div>
         </div>
 
         <!-- Tours Grid Mount Container (Hydrated by tours.js) -->
@@ -207,7 +227,7 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
+            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo" loading="lazy">
             <span class="brand-name">SL Mango Exotic Tours</span>
           </div>
           <p class="footer-bio" data-i18n="index_271_bespoke_private_tours_executive_">
@@ -250,6 +270,7 @@
             <li><a href="tour-details.html?tour=silver-isle-explorer" data-i18n="index_280_silver_isle_explorer_10d">Silver Isle Explorer (10D)</a></li>
             <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape" data-i18n="index_281_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
             <li><a href="tour-details.html?tour=ceylon-romance" data-i18n="index_282_ceylon_romance_honeymoon_special">Ceylon Romance — Honeymoon Special (7D)</a></li>
+            <li><a href="tour-details.html?tour=accessible-assisted-sri-lanka" data-i18n="index_282b_accessible_assisted_sri_lanka_12d">Accessible &amp; Assisted Sri Lanka (12D)</a></li>
             <li><a href="contact.html" data-i18n="index_283_custom_bespoke_itinerary">Custom Bespoke Itinerary</a></li>
           </ul>
         </div>
@@ -307,6 +328,7 @@
   <script src="assets/js/tours.js"></script>
   <script src="assets/js/gallery.js"></script>
   <script src="assets/js/forms.js"></script>
+  <script src="assets/js/ceylon-effects.js"></script>
 </body>
 
 </html>

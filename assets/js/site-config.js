@@ -32,6 +32,11 @@ const SITE_CONFIG = {
     tripadvisor: "https://www.tripadvisor.com" // Placeholder until live listing
   },
 
+  // MapTiler Cloud API key for the interactive 3D "Wonders of Ceylon" satellite map.
+  // Replace "[MY_MAPTILER_KEY]" with your real key from https://cloud.maptiler.com/
+  // While unset or if the map fails to load, the section displays a photo grid fallback.
+  mapTilerApiKey: "[MY_MAPTILER_KEY]",
+
   // Trust & Integrity notice
   transparency: {
     isDirectTourOperator: true,

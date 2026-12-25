@@ -8,6 +8,7 @@
 const _appT = (path, fallback, vars) => (window.I18N && typeof window.I18N.t === 'function') ? window.I18N.t(path, fallback, vars) : fallback;
 
 document.addEventListener('DOMContentLoaded', async () => {
+  initBaseAnchorScroll();
   initHeader();
   initMobileNav();
   initHeroVideo();
@@ -23,6 +24,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   initFloating3DReviews();
   initHeroVideo(); // refresh video button aria/titles cleanly
 });
+
+/**
+ * Ensures in-page hash links (#itinerary, #enquiry-section, etc.) stay on the
+ * current page even when a clean-URL subpath page declares <base href="../../">.
+ */
+function initBaseAnchorScroll() {
+  if (!document.querySelector('base')) return;
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const targetEl = document.getElementById(href.slice(1));
+    if (targetEl) {
+      e.preventDefault();
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+}
 
 /**
  * Sticky Header on Scroll
@@ -55,7 +75,7 @@ function updateActiveNavLink() {
   if (!navLinks.length) return;
 
   let currentPage = 'home';
-  if (path.includes('tours.html') || path.includes('tour-details.html')) {
+  if (path.includes('tours.html') || path.includes('tour-details.html') || path.includes('/tours/')) {
     currentPage = 'tours';
   } else if (path.includes('services.html')) {
     currentPage = 'services';
@@ -573,15 +593,285 @@ function initFloating3DGallery(customItems, forceRefresh = false) {
 }
 
 /**
- * Shared Gallery Preview initializer (bridges to 3D carousel)
+ * Homepage "Authentic Sri Lankan Moments" Opposing 3D Photography Streams
+ * Reuses verified local destination photography (zero watermarks, zero duplicates on disk).
+ */
+const MOMENTS_STREAM_UPPER = [
+  {
+    id: "moment-diyaluma",
+    title: "Diyaluma Falls",
+    location: "Koslanda, Uva Province",
+    image: "assets/images/experiences/diyaluma-falls.jpg",
+    alt: "Diyaluma Falls cascading over lush green cliffs in morning mist",
+    caption: "Sri Lanka's second-highest waterfall surrounded by emerald highland forest.",
+    size: "sm",
+    pose: "pose-a",
+    float: "moments-card--float"
+  },
+  {
+    id: "moment-tea",
+    title: "Nuwara Eliya Tea Terraces",
+    location: "Central Highlands",
+    image: "assets/images/destinations/nuwara-eliya.jpg",
+    alt: "Terraced green Ceylon tea plantations in Nuwara Eliya under blue skies",
+    caption: "Rolling emerald tea slopes producing pure high-grown Ceylon tea.",
+    size: "md",
+    pose: "pose-b"
+  },
+  {
+    id: "moment-sigiriya",
+    title: "Sigiriya Rock Fortress",
+    location: "Sigiriya, Central Province",
+    image: "assets/images/destinations/sigiriya.jpg",
+    alt: "Ancient Sigiriya Lion Rock Fortress rising above green palace gardens",
+    caption: "The iconic 5th-century UNESCO sky citadel framed by royal water gardens.",
+    size: "lg",
+    pose: "pose-c",
+    float: "moments-card--float-alt"
+  },
+  {
+    id: "moment-nine-arch",
+    title: "Nine Arch Bridge",
+    location: "Ella, Central Highlands",
+    image: "assets/images/tours/ceylon-romance/ella-nine-arch-bridge.jpg",
+    alt: "Blue passenger train crossing the historic Nine Arch Bridge in Ella",
+    caption: "Colonial stone arches spanning dense forest as the hill-country train passes by.",
+    size: "md",
+    pose: "pose-d"
+  },
+  {
+    id: "moment-galle",
+    title: "Galle Fort Lighthouse",
+    location: "Galle, Southern Coast",
+    image: "assets/images/destinations/galle.jpg",
+    alt: "Historic white lighthouse and palm trees on Galle Fort ramparts",
+    caption: "17th-century coastal fortifications beside the turquoise Indian Ocean.",
+    size: "sm",
+    pose: "pose-e",
+    float: "moments-card--float"
+  },
+  {
+    id: "moment-horton",
+    title: "Horton Plains Highlands",
+    location: "Central Highlands",
+    image: "assets/images/destinations/horton-plains.jpg",
+    alt: "Misty mountain escarpment and valleys at World's End, Horton Plains",
+    caption: "Dramatic cloud-forest cliffs opening above the southern valleys.",
+    size: "md",
+    pose: "pose-f"
+  },
+  {
+    id: "moment-guest-airport",
+    title: "Airport Arrival Welcome",
+    location: "Bandaranaike International Airport",
+    image: "assets/images/gallery/guests/airport-welcome-group.jpg",
+    alt: "SL Mango Exotic Tours guide welcoming international travellers at Sri Lanka airport arrivals",
+    caption: "Warm Sri Lankan welcome as our guided international group begins their island tour.",
+    size: "md",
+    pose: "pose-b",
+    float: "moments-card--float"
+  },
+  {
+    id: "moment-guest-dambulla",
+    title: "Dambulla Temple Guided Visit",
+    location: "Dambulla, Central Province",
+    image: "assets/images/gallery/guests/dambulla-temple-group.jpg",
+    alt: "National Tour Guide and international guests outside Dambulla Cave Temple",
+    caption: "Exploring the ancient Dambulla Cave Sanctuary alongside Buddhist monks and local hosts.",
+    size: "md",
+    pose: "pose-d"
+  }
+];
+
+const MOMENTS_STREAM_LOWER = [
+  {
+    id: "moment-guest-liptons",
+    title: "Guests at Lipton's Seat",
+    location: "Haputale, Hill Country",
+    image: "assets/images/gallery/guests/liptons-seat-flag-group.jpg",
+    alt: "Guide and international travellers holding the Sri Lankan flag at Lipton's Seat",
+    caption: "Celebrating misty tea-country views at Lipton's Seat with our guided guests.",
+    size: "md",
+    pose: "pose-c",
+    float: "moments-card--float"
+  },
+  {
+    id: "moment-guest-safari",
+    title: "4x4 Safari Convoy with Guests",
+    location: "Minneriya & Kaudulla",
+    image: "assets/images/gallery/guests/safari-jeeps-convoy-guests.jpg",
+    alt: "Row of 4x4 safari jeeps with international guests exploring Sri Lankan wildlife",
+    caption: "Private 4x4 wildlife safari convoy with visiting travellers from around the world.",
+    size: "md",
+    pose: "pose-a"
+  },
+  {
+    id: "moment-leopard",
+    title: "Wild Sri Lankan Leopard",
+    location: "Yala National Park",
+    image: "assets/images/destinations/yala-leopard.jpg",
+    alt: "Wild Sri Lankan leopard resting calmly amid dry-zone foliage",
+    caption: "Panthera pardus kotiya observed in its natural Sri Lankan dry-zone habitat.",
+    size: "md",
+    pose: "pose-e",
+    float: "moments-card--float-alt"
+  },
+  {
+    id: "moment-coconut-hill",
+    title: "Coconut Tree Hill",
+    location: "Mirissa, Southern Coast",
+    image: "assets/images/destinations/mirissa.jpg",
+    alt: "Curving coconut palms crowning a coastal red-earth bluff in Mirissa",
+    caption: "Scenic palm-lined promontory overlooking Mirissa Bay.",
+    size: "sm",
+    pose: "pose-a"
+  },
+  {
+    id: "moment-kandy",
+    title: "Temple of the Sacred Tooth Relic",
+    location: "Kandy, Central Province",
+    image: "assets/images/destinations/kandy.jpg",
+    alt: "Sri Dalada Maligawa temple complex reflecting in Kandy Lake",
+    caption: "The revered royal Buddhist sanctuary beside tranquil Kandy Lake.",
+    size: "lg",
+    pose: "pose-c",
+    float: "moments-card--float"
+  },
+  {
+    id: "moment-elephants",
+    title: "Wild Elephants in Minneriya",
+    location: "Minneriya, North Central Province",
+    image: "assets/images/destinations/minneriya-elephants.jpg",
+    alt: "Herd of wild Asian elephants grazing on open grasslands in Minneriya",
+    caption: "Iconic Sri Lankan elephant herds gathering across open reservoir plains.",
+    size: "md",
+    pose: "pose-b"
+  },
+  {
+    id: "moment-beach",
+    title: "Mirissa Bay Coastline",
+    location: "Mirissa, Southern Coast",
+    image: "assets/images/tours/ceylon-romance/mirissa-beach-palms.jpg",
+    alt: "Golden beach and palm-fringed turquoise cove on Sri Lanka's southern coast",
+    caption: "Warm ocean breezes and unspoiled sandy coves along the southern shore.",
+    size: "sm",
+    pose: "pose-d",
+    float: "moments-card--float-alt"
+  },
+  {
+    id: "moment-ella-valley",
+    title: "Ella Valley & Mountain Rail",
+    location: "Demodara, Ella",
+    image: "assets/images/destinations/ella.jpg",
+    alt: "Wide panoramic view of a blue train winding across green valleys in Ella",
+    caption: "Emerald hills and tea valleys unfolding around Demodara and Ella.",
+    size: "md",
+    pose: "pose-f"
+  }
+];
+
+function initMomentsStreamGallery() {
+  const mount = document.getElementById('moments-stream-mount');
+  if (!mount) return;
+
+  const allItems = [...MOMENTS_STREAM_UPPER, ...MOMENTS_STREAM_LOWER];
+
+  function buildCardMarkup(item, globalIndex, isClone) {
+    const sizeCls = `moments-card--${item.size || 'md'}`;
+    const poseCls = `moments-card--${item.pose || 'pose-b'}`;
+    const floatCls = item.float ? ` ${item.float}` : '';
+    const cloneCls = isClone ? ' is-clone' : '';
+    const ariaAttrs = isClone
+      ? 'aria-hidden="true" tabindex="-1"'
+      : `aria-label="Open photograph: ${item.title} — ${item.location}"`;
+    const altText = isClone ? '' : item.alt;
+
+    return `
+      <button
+        type="button"
+        class="moments-card ${sizeCls} ${poseCls}${floatCls}${cloneCls}"
+        data-id="${item.id}"
+        data-lightbox-index="${globalIndex}"
+        ${ariaAttrs}
+      >
+        <img
+          src="${item.image}"
+          alt="${altText}"
+          class="moments-card-img"
+          loading="lazy"
+          decoding="async"
+          width="480"
+          height="320"
+        >
+        <span class="moments-card-caption">${item.title}</span>
+      </button>
+    `;
+  }
+
+  const upperSetA = MOMENTS_STREAM_UPPER.map((item, i) => buildCardMarkup(item, i, false)).join('');
+  const upperSetB = MOMENTS_STREAM_UPPER.map((item, i) => buildCardMarkup(item, i, true)).join('');
+  const lowerOffset = MOMENTS_STREAM_UPPER.length;
+  const lowerSetA = MOMENTS_STREAM_LOWER.map((item, i) => buildCardMarkup(item, lowerOffset + i, false)).join('');
+  const lowerSetB = MOMENTS_STREAM_LOWER.map((item, i) => buildCardMarkup(item, lowerOffset + i, true)).join('');
+
+  mount.innerHTML = `
+    <div class="moments-stream-viewport">
+      <div class="moments-stream-direction-hint" aria-hidden="true">
+        <svg viewBox="0 0 64 16" width="54" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="2" y1="8" x2="60" y2="8"></line>
+          <polyline points="54 2 61 8 54 14"></polyline>
+        </svg>
+      </div>
+
+      <div class="moments-stream-row moments-stream-row--upper" aria-label="Upper Sri Lankan photography stream">
+        <div class="moments-stream-track">
+          ${upperSetA}
+          ${upperSetB}
+        </div>
+      </div>
+
+      <div class="moments-stream-row moments-stream-row--lower" aria-label="Lower Sri Lankan photography stream">
+        <div class="moments-stream-track">
+          ${lowerSetA}
+          ${lowerSetB}
+        </div>
+      </div>
+
+      <div class="moments-stream-direction-hint moments-stream-direction-hint--left" aria-hidden="true">
+        <svg viewBox="0 0 64 16" width="54" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="62" y1="8" x2="4" y2="8"></line>
+          <polyline points="10 2 3 8 10 14"></polyline>
+        </svg>
+      </div>
+    </div>
+  `;
+
+  mount.querySelectorAll('.moments-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-lightbox-index'), 10);
+      if (isNaN(idx) || !allItems[idx]) return;
+      if (typeof openLightboxByIndex === 'function') {
+        openLightboxByIndex(idx, allItems);
+      } else if (typeof openLightbox === 'function') {
+        const item = allItems[idx];
+        openLightbox(item.image, item.title, item.caption || item.location);
+      }
+    });
+  });
+}
+
+/**
+ * Shared Gallery Preview initializer (bridges to 3D carousel or homepage streams)
  */
 function initSharedGalleryPreviews() {
+  initMomentsStreamGallery();
   initFloating3DGallery();
 }
 
 if (typeof window !== 'undefined') {
   window.FLOATING_3D_DESTINATIONS = FLOATING_3D_DESTINATIONS;
   window.initFloating3DGallery = initFloating3DGallery;
+  window.initMomentsStreamGallery = initMomentsStreamGallery;
   window.initSharedGalleryPreviews = initSharedGalleryPreviews;
 }
 
@@ -706,8 +996,8 @@ const WONDERS_OF_CEYLON_DATA = [
     categoryLabel: "Wildlife",
     location: "Southern & Uva Provinces",
     eyebrow: "Realm of the Wild Sri Lankan Leopard",
-    image: "assets/images/destinations/yala.jpg",
-    alt: "Wild Sri Lankan leopard resting upon a rock in Yala",
+    image: "assets/images/destinations/yala-leopard.jpg",
+    alt: "Wild Sri Lankan leopard resting calmly in Yala National Park",
     desc: "Sri Lanka's premier wildlife sanctuary combining dry-zone forest, coastal lagoons, and rocky outcrops, holding the highest recorded density of wild leopards on Earth alongside Asian elephants and sloth bears.",
     facts: [
       { value: "978 sq km", label: "PROTECTED LAND" },
@@ -796,8 +1086,8 @@ const WONDERS_OF_CEYLON_DATA = [
     categoryLabel: "Waterfalls",
     location: "Uva Province (Ella Wildlife Sanctuary)",
     eyebrow: "Cascading Mountain Torrent of Ancient Legend",
-    image: "assets/images/gallery/ravana-falls.jpg",
-    alt: "Ravana Falls cascading over concave granite tiers amidst lush Ella forests",
+    image: "assets/images/tours/ceylon-romance/ella-ravana-falls.jpg",
+    alt: "Ravana Falls cascading over granite tiers amidst lush Ella forests",
     desc: "One of Sri Lanka's widest and most dramatic cascades, tumbling 25 metres over concave granite rock tiers amidst lush mountain forests, steeped in the ancient Ramayana legend of King Ravana.",
     facts: [
       { value: "25 Metres", label: "WATERFALL DROP" },
@@ -809,229 +1099,223 @@ const WONDERS_OF_CEYLON_DATA = [
 ];
 
 /**
- * Initializes "The Wonders of Ceylon" Editorial Travel Journal
+ * Percentage (x, y) pin positions on assets/images/map/ceylon-3d-map.jpg (1152x864)
  */
-let _wondersState = { currentCategory: 'all', activeId: null };
+const CEYLON_MAP_PINS = {
+  'sigiriya':      { x: 57.7, y: 35.5 },
+  'kandy-tooth':   { x: 47.5, y: 50.5 },
+  'nine-arch':     { x: 63.0, y: 60.0 },
+  'galle-fort':    { x: 32.5, y: 80.0 },
+  'dambulla':      { x: 51.8, y: 41.2 },
+  'adams-peak':    { x: 39.2, y: 44.2 },
+  'yala':          { x: 74.8, y: 68.5 },
+  'mirissa':       { x: 51.0, y: 85.5 },
+  'polonnaruwa':   { x: 65.0, y: 38.5 },
+  'ruwanwelisaya': { x: 42.7, y: 28.0 },
+  'horton-plains': { x: 53.5, y: 67.0 },
+  'ravana-falls':  { x: 38.6, y: 67.5 }
+};
 
+let _wondersState = {
+  currentCategory: 'all',
+  activeId: null,
+  boundUi: false,
+  boundTilt: false
+};
+
+/**
+ * Initializes "The Wonders of Ceylon" Interactive 3D-Style Illustrated Map
+ * Reuses WONDERS_OF_CEYLON_DATA (localized by i18n.js), category filters,
+ * percentage-positioned gold pins, mouse-only tilt, and responsive card display.
+ */
 function initWondersOfCeylon(forceRefresh = false) {
-  const journalEl = document.getElementById('wonders-journal');
-  if (!journalEl) return;
+  const root = document.getElementById('wonders-cmap');
+  if (!root || typeof WONDERS_OF_CEYLON_DATA === 'undefined' || !WONDERS_OF_CEYLON_DATA.length) return;
 
-  const allItems = WONDERS_OF_CEYLON_DATA;
-  let currentCategory = forceRefresh ? (_wondersState.currentCategory || 'all') : 'all';
-  let filteredItems = currentCategory === 'all' ? allItems.slice() : allItems.filter(item => item.category === currentCategory);
-  let activeId = (forceRefresh && _wondersState.activeId) ? _wondersState.activeId : allItems[0].id;
-  _wondersState.currentCategory = currentCategory;
-  _wondersState.activeId = activeId;
+  const view = root.querySelector('.cmap-view');
+  const stage = root.querySelector('.cmap-stage');
+  const list = root.querySelector('.cmap-list');
+  const card = root.querySelector('.cmap-card');
+  const filterBtns = document.querySelectorAll('#destinations .wonders-cat-btn');
+  if (!view || !stage || !list || !card) return;
 
-  // DOM Elements
-  const heroFrame = journalEl.querySelector('.wonders-hero-frame');
-  const heroImg = document.getElementById('wonders-hero-img');
-  const heroCat = document.getElementById('wonders-hero-cat');
-  const heroNum = document.getElementById('wonders-hero-num');
-  const heroLocText = document.getElementById('wonders-hero-loc-text');
-  const heroOverlayTitle = document.getElementById('wonders-hero-overlay-title');
+  const items = WONDERS_OF_CEYLON_DATA;
+  if (!forceRefresh) {
+    _wondersState.currentCategory = 'all';
+    _wondersState.activeId = items[0].id;
+  }
 
-  const storyEyebrow = document.getElementById('wonders-story-eyebrow');
-  const storyTitle = document.getElementById('wonders-story-title');
-  const storyLocation = document.getElementById('wonders-story-location');
-  const storyDesc = document.getElementById('wonders-story-desc');
-  const storyFacts = document.getElementById('wonders-story-facts');
-  const exploreBtn = document.getElementById('wonders-explore-btn');
+  function renderCard(place) {
+    const imgEl = card.querySelector('.cmap-card-media img');
+    const titleEl = card.querySelector('h3');
+    const descEl = card.querySelector('p');
+    const linkEl = card.querySelector('a');
+    if (imgEl) {
+      imgEl.src = place.image;
+      imgEl.alt = place.alt || place.name;
+    }
+    if (titleEl) titleEl.textContent = place.name;
+    if (descEl) descEl.textContent = place.desc;
+    if (linkEl) linkEl.href = place.link || 'tours.html';
+  }
 
-  const selectorList = document.getElementById('wonders-selector-list');
-  const filterBtns = document.querySelectorAll('.wonders-cat-btn');
-
-  /**
-   * Renders the cards in the right selector column according to current category
-   */
-  function renderSelectorCards() {
-    if (!selectorList) return;
-    selectorList.innerHTML = '';
-
-    if (filteredItems.length === 0) {
-      selectorList.innerHTML = `
-        <div class="wonders-empty-filter">
-          ${_appT('wondersUI.noAttractions', 'No attractions found in this category.')}
-        </div>
-      `;
+  function scrollChipIntoList(chip) {
+    if (!chip || chip.hidden || !list) return;
+    const calm = typeof window.matchMedia === 'function' &&
+                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = calm ? 'auto' : 'smooth';
+    if (window.innerWidth < 768) {
+      if (list.scrollWidth <= list.clientWidth + 2) return;
+      const targetLeft = chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2;
+      list.scrollTo({ left: Math.max(0, targetLeft), behavior });
       return;
     }
+    if (list.scrollHeight <= list.clientHeight + 2) return;
+    const chipTop = chip.offsetTop;
+    const chipBottom = chipTop + chip.offsetHeight;
+    if (chipTop < list.scrollTop) {
+      list.scrollTo({ top: Math.max(0, chipTop - 8), behavior });
+    } else if (chipBottom > list.scrollTop + list.clientHeight) {
+      list.scrollTo({ top: chipBottom - list.clientHeight + 8, behavior });
+    }
+  }
 
-    filteredItems.forEach((item) => {
-      const card = document.createElement('div');
-      const isActive = item.id === activeId;
-      card.className = `wonders-card ${isActive ? 'is-active' : ''}`;
-      card.setAttribute('role', 'tab');
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('data-id', item.id);
-      card.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      card.setAttribute('aria-label', `Select ${item.name}, ${item.categoryLabel}`);
+  function selectPlace(id, opts) {
+    const place = items.find(p => p.id === id) || items[0];
+    if (!place) return;
+    _wondersState.activeId = place.id;
+    renderCard(place);
+    let activeChip = null;
+    root.querySelectorAll('[data-id]').forEach(btn => {
+      const isMatch = btn.dataset.id === place.id;
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+      if (isMatch && btn.classList.contains('cmap-chip')) {
+        activeChip = btn;
+      }
+    });
+    if (!(opts && opts.skipScroll)) {
+      scrollChipIntoList(activeChip);
+    }
+  }
 
-      card.innerHTML = `
-        <div class="wonders-card-thumb-wrap">
-          <img src="${item.image}" alt="${item.name}" class="wonders-card-thumb" loading="lazy" width="66" height="50">
-        </div>
-        <div class="wonders-card-info">
-          <h4 class="wonders-card-name">${item.name}</h4>
-          <span class="wonders-card-cat">${item.categoryLabel}</span>
-        </div>
-        <div class="wonders-card-meta">
-          <span class="wonders-card-num">${item.number}</span>
-          <span class="wonders-card-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </span>
-        </div>
-      `;
+  function buildPinsAndChips() {
+    stage.querySelectorAll('.cmap-pin').forEach(el => el.remove());
+    list.innerHTML = '';
 
-      card.addEventListener('click', () => {
-        selectAttraction(item.id);
-      });
+    const cat = _wondersState.currentCategory || 'all';
+    items.forEach(place => {
+      const coords = CEYLON_MAP_PINS[place.id];
+      if (!coords) return;
+      const visible = cat === 'all' || place.category === cat;
 
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectAttraction(item.id);
-        }
-      });
+      const pin = document.createElement('button');
+      pin.type = 'button';
+      pin.className = 'cmap-pin';
+      pin.dataset.id = place.id;
+      pin.dataset.category = place.category;
+      pin.style.left = coords.x + '%';
+      pin.style.top = coords.y + '%';
+      pin.setAttribute('aria-label', place.name);
+      pin.setAttribute('aria-pressed', place.id === _wondersState.activeId ? 'true' : 'false');
+      pin.hidden = !visible;
+      const tip = document.createElement('span');
+      tip.textContent = place.name;
+      pin.appendChild(tip);
+      pin.addEventListener('click', () => selectPlace(place.id));
+      stage.appendChild(pin);
 
-      selectorList.appendChild(card);
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cmap-chip';
+      chip.dataset.id = place.id;
+      chip.dataset.category = place.category;
+      chip.setAttribute('role', 'tab');
+      chip.setAttribute('aria-pressed', place.id === _wondersState.activeId ? 'true' : 'false');
+      chip.hidden = !visible;
+
+      const thumb = document.createElement('img');
+      thumb.className = 'cmap-chip-thumb';
+      thumb.src = place.image;
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+
+      const textWrap = document.createElement('span');
+      textWrap.className = 'cmap-chip-text';
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'cmap-chip-name';
+      nameEl.textContent = place.name;
+
+      const catEl = document.createElement('span');
+      catEl.className = 'cmap-chip-cat';
+      catEl.textContent = place.categoryLabel || place.category;
+
+      textWrap.appendChild(nameEl);
+      textWrap.appendChild(catEl);
+      chip.appendChild(thumb);
+      chip.appendChild(textWrap);
+      chip.addEventListener('click', () => selectPlace(place.id));
+      list.appendChild(chip);
     });
   }
 
-  /**
-   * Selects an attraction by ID, updating the hero photo, story panel, and active card
-   */
-  function selectAttraction(id) {
-    const attraction = allItems.find(item => item.id === id);
-    if (!attraction) return;
-
-    activeId = id;
-    _wondersState.activeId = id;
-
-    // Update active state in selector cards
-    const cards = selectorList ? selectorList.querySelectorAll('.wonders-card') : [];
-    cards.forEach(card => {
-      const match = card.getAttribute('data-id') === id;
-      card.classList.toggle('is-active', match);
-      card.setAttribute('aria-selected', match ? 'true' : 'false');
+  function applyFilter(cat) {
+    _wondersState.currentCategory = cat;
+    filterBtns.forEach(b => {
+      const active = b.getAttribute('data-category') === cat;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    // Scroll active card into view in horizontal mode on mobile/tablet
-    const activeCardEl = selectorList ? selectorList.querySelector(`.wonders-card[data-id="${id}"]`) : null;
-    if (activeCardEl && window.innerWidth <= 1120) {
-      activeCardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    const visibleItems = items.filter(p => cat === 'all' || p.category === cat);
+    root.querySelectorAll('[data-id]').forEach(el => {
+      const show = cat === 'all' || el.dataset.category === cat;
+      el.hidden = !show;
+    });
+
+    const activeStillVisible = visibleItems.some(p => p.id === _wondersState.activeId);
+    if (!activeStillVisible && visibleItems.length > 0) {
+      selectPlace(visibleItems[0].id);
     }
-
-    // Trigger subtle image crossfade transition
-    if (heroFrame) {
-      heroFrame.classList.add('is-transitioning');
-    }
-
-    if (storyTitle) storyTitle.style.opacity = '0.4';
-    if (storyDesc) storyDesc.style.opacity = '0.4';
-    if (storyFacts) storyFacts.style.opacity = '0.4';
-
-    setTimeout(() => {
-      // Update Left Hero Photo
-      if (heroImg) {
-        heroImg.src = attraction.image;
-        heroImg.alt = attraction.alt || attraction.name;
-      }
-      if (heroCat) {
-        heroCat.textContent = attraction.categoryLabel;
-      }
-      if (heroNum) {
-        heroNum.textContent = `${attraction.number} / 12`;
-      }
-      if (heroLocText) {
-        heroLocText.textContent = attraction.location;
-      }
-      if (heroOverlayTitle) {
-        heroOverlayTitle.textContent = attraction.name;
-      }
-
-      // Update Center Story
-      if (storyEyebrow) {
-        storyEyebrow.textContent = attraction.eyebrow;
-      }
-      if (storyTitle) {
-        storyTitle.textContent = attraction.name;
-        storyTitle.style.opacity = '1';
-      }
-      if (storyLocation) {
-        storyLocation.textContent = attraction.location;
-      }
-      if (storyDesc) {
-        storyDesc.textContent = attraction.desc;
-        storyDesc.style.opacity = '1';
-      }
-      if (storyFacts && attraction.facts) {
-        storyFacts.innerHTML = attraction.facts.map(fact => `
-          <div class="wonders-fact-item">
-            <span class="wonders-fact-val">${fact.value}</span>
-            <span class="wonders-fact-lbl">${fact.label}</span>
-          </div>
-        `).join('');
-        storyFacts.style.opacity = '1';
-      }
-      if (exploreBtn) {
-        exploreBtn.href = attraction.link || 'tours.html';
-      }
-
-      if (heroFrame) {
-        heroFrame.classList.remove('is-transitioning');
-      }
-    }, 180);
   }
 
-  /**
-   * Filter attractions by category
-   */
-  function filterCategory(category) {
-    currentCategory = category;
-    _wondersState.currentCategory = category;
-
-    // Update filter buttons
+  if (!_wondersState.boundUi) {
+    _wondersState.boundUi = true;
     filterBtns.forEach(btn => {
-      const match = btn.getAttribute('data-category') === category;
-      btn.classList.toggle('is-active', match);
-      btn.setAttribute('aria-selected', match ? 'true' : 'false');
-      btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+      btn.addEventListener('click', () => {
+        applyFilter(btn.getAttribute('data-category') || 'all');
+      });
     });
+  }
 
-    if (category === 'all') {
-      filteredItems = allItems.slice();
-    } else {
-      filteredItems = allItems.filter(item => item.category === category);
-    }
-
-    renderSelectorCards();
-
-    // If currently active attraction is not in filtered list, select first available
-    const isStillVisible = filteredItems.some(item => item.id === activeId);
-    if (!isStillVisible && filteredItems.length > 0) {
-      selectAttraction(filteredItems[0].id);
+  if (!_wondersState.boundTilt) {
+    _wondersState.boundTilt = true;
+    const calm = typeof window.matchMedia === 'function' &&
+                 window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm) {
+      view.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || window.innerWidth < 768) return;
+        const r = view.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        stage.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg');
+        stage.style.setProperty('--rx', (3 - y * 8).toFixed(2) + 'deg');
+      });
+      view.addEventListener('pointerleave', () => {
+        stage.style.removeProperty('--rx');
+        stage.style.removeProperty('--ry');
+      });
     }
   }
 
-  // Setup category button listeners
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-category') || 'all';
-      filterCategory(cat);
-    });
-  });
-
-  // Initial render & active selection
-  renderSelectorCards();
-  selectAttraction(activeId);
+  buildPinsAndChips();
+  selectPlace(_wondersState.activeId || items[0].id, { skipScroll: true });
 }
 
 if (typeof window !== 'undefined') {
   window.WONDERS_OF_CEYLON_DATA = WONDERS_OF_CEYLON_DATA;
+  window.CEYLON_MAP_PINS = CEYLON_MAP_PINS;
   window.initWondersOfCeylon = initWondersOfCeylon;
 }
 
@@ -1760,3 +2044,143 @@ if (typeof window !== 'undefined') {
   window.FLOATING_3D_REVIEWS = FLOATING_3D_REVIEWS;
   window.initFloating3DReviews = initFloating3DReviews;
 }
+
+/**
+ * Interactive Executive Fleet Showcase (#transport-preview)
+ * Single source of truth: reads localized labels directly from the 4 selector buttons
+ * (auto-translated by js/i18n.js across all 12 languages) and updates the main
+ * featured branded vehicle photograph, details, features, and Explore Vehicle URL.
+ */
+function initExecutiveFleet(isLangRefresh = false) {
+  const showcase = document.getElementById('ef-showcase');
+  const selectorsWrap = document.getElementById('ef-selectors');
+  if (!showcase || !selectorsWrap) return;
+
+  const selectors = Array.from(selectorsWrap.querySelectorAll('.ef-selector'));
+  if (!selectors.length) return;
+
+  const mediaWrap = document.getElementById('ef-media-wrap');
+  const mediaBackdrop = document.getElementById('ef-media-backdrop');
+  const imgEl = document.getElementById('ef-featured-img');
+  const panelEl = document.getElementById('ef-panel');
+  const catEl = document.getElementById('ef-category');
+  const titleEl = document.getElementById('ef-title');
+  const capEl = document.getElementById('ef-capacity');
+  const descEl = document.getElementById('ef-desc');
+  const featuresEl = document.getElementById('ef-features');
+  const exploreBtn = document.getElementById('ef-explore-btn');
+
+  const featureIcons = [
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="12" x2="22" y2="12"></line><line x1="12" y1="2" x2="12" y2="22"></line><path d="m20 16-4-4 4-4"></path><path d="m4 8 4 4-4 4"></path><path d="m16 4-4 4-4-4"></path><path d="m8 20 4-4 4 4"></path></svg>',
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>',
+    '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>'
+  ];
+
+  function populateFromSelector(btn, animate) {
+    const src = btn.getAttribute('data-src') || '';
+    const href = btn.getAttribute('data-href') || 'services.html#vehicle-fleet';
+    const fit = btn.getAttribute('data-fit') || 'cover';
+    const nameText = (btn.querySelector('.ef-selector-name') || {}).textContent || '';
+    const srcWrap = btn.querySelector('.ef-source');
+    const getTxt = (cls) => {
+      const el = srcWrap ? srcWrap.querySelector(cls) : null;
+      return el ? el.textContent.trim() : '';
+    };
+
+    selectors.forEach(s => {
+      const isActive = s === btn;
+      s.classList.toggle('is-active', isActive);
+      s.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    const applyContent = () => {
+      if (catEl) catEl.textContent = getTxt('.src-cat');
+      if (titleEl) titleEl.textContent = nameText.trim();
+      if (capEl) capEl.textContent = getTxt('.src-cap-full');
+      if (descEl) descEl.textContent = getTxt('.src-desc');
+      if (exploreBtn) exploreBtn.setAttribute('href', href);
+
+      if (featuresEl) {
+        const feats = [getTxt('.src-f1'), getTxt('.src-f2'), getTxt('.src-f3')].filter(Boolean);
+        featuresEl.innerHTML = feats.map((text, idx) =>
+          `<li class="ef-feature-item">${featureIcons[idx % featureIcons.length]}<span>${text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span></li>`
+        ).join('');
+      }
+
+      if (imgEl && src) {
+        imgEl.src = src;
+        imgEl.alt = getTxt('.src-alt') || nameText.trim();
+      }
+      if (mediaWrap) {
+        const isContain = fit === 'contain';
+        mediaWrap.classList.toggle('is-contain', isContain);
+        if (mediaBackdrop && isContain && src) {
+          mediaBackdrop.style.backgroundImage = `url('${src}')`;
+        }
+      }
+    };
+
+    const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (animate && !reduceMotion && imgEl && panelEl) {
+      imgEl.classList.add('is-swapping');
+      panelEl.classList.add('is-swapping');
+      setTimeout(() => {
+        applyContent();
+        imgEl.classList.remove('is-swapping');
+        panelEl.classList.remove('is-swapping');
+      }, 150);
+    } else {
+      applyContent();
+    }
+  }
+
+  // Bind click & keyboard events once
+  if (!selectorsWrap.dataset.efBound) {
+    selectorsWrap.dataset.efBound = '1';
+    selectors.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        window.__efActiveId = btn.getAttribute('data-vehicle-id');
+        populateFromSelector(btn, true);
+      });
+      btn.addEventListener('keydown', (e) => {
+        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const step = (e.key === 'ArrowRight' ? 1 : -1) * (isRtl ? -1 : 1);
+          const next = selectors[(idx + step + selectors.length) % selectors.length];
+          next.focus();
+          window.__efActiveId = next.getAttribute('data-vehicle-id');
+          populateFromSelector(next, true);
+        }
+      });
+    });
+
+    // Subtle scroll reveal
+    if (!showcase.classList.contains('is-visible')) {
+      if ('IntersectionObserver' in window && !(typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              showcase.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        obs.observe(showcase);
+      } else {
+        showcase.classList.add('is-visible');
+      }
+    }
+  }
+
+  const activeBtn = selectors.find(s => s.getAttribute('data-vehicle-id') === window.__efActiveId) || selectors[0];
+  populateFromSelector(activeBtn, !isLangRefresh && false);
+}
+
+if (typeof window !== 'undefined') {
+  window.initExecutiveFleet = initExecutiveFleet;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initExecutiveFleet(false);
+});

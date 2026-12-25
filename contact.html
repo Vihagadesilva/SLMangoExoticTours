@@ -25,6 +25,7 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/ceylon-effects.css">
   <!-- Multilingual SEO hreflang alternates -->
   <link rel="alternate" hreflang="en" href="https://slmangoexotictours.com/contact.html?lang=en">
   <link rel="alternate" hreflang="de" href="https://slmangoexotictours.com/contact.html?lang=de">
@@ -148,7 +149,7 @@
             </div>
             <h2 class="h2" style="margin-bottom: 1.25rem;" data-i18n="contact_512_we_are_ready_to_help">We Are Ready to Help</h2>
             <p style="color:var(--color-text-muted); font-size:0.95rem; line-height:1.65; margin-bottom:2rem;" data-i18n="contact_513_whether_you_have_already_chosen_">
-              Whether you have already chosen one of our four signature tour packages or want an entirely customised itinerary from scratch, our tour directors are available seven days a week.
+              Whether you have already chosen one of our five signature tour packages or want an entirely customised itinerary from scratch, our tour directors are available seven days a week.
             </p>
 
             <!-- Phone & WhatsApp Card -->
@@ -262,6 +263,7 @@
                     <option value="silver-isle-explorer" data-i18n="contact_545_silver_isle_explorer_10_days_9_n">Silver Isle Explorer (10 Days / 9 Nights — Silver Collection)</option>
                     <option value="the-serendib-heritage-highland-escape" data-i18n="contact_546_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7 Days / 6 Nights — Heritage &amp; Nature)</option>
                     <option value="ceylon-romance" data-i18n="contact_547_ceylon_romance_a_romantic_journe">Ceylon Romance — A Romantic Journey Through Sri Lanka (7 Days / 6 Nights — Honeymoon Special)</option>
+                    <option value="accessible-assisted-sri-lanka" data-i18n="contact_547b_accessible_assisted_sri_lanka_12d">Accessible &amp; Assisted Sri Lanka (12 Days / 11 Nights — Assisted Travel)</option>
                     <option value="prius-premio" data-i18n="contact_548_prius_car_premio_car_1_2_pax_wit">Prius Car / Premio Car (1–2 Pax with Full A/C &amp; Chauffeur Guide)</option>
                     <option value="kdh-flat-roof" data-i18n="contact_549_kdh_flat_roof_van_4_pax_with_ful">KDH Flat Roof Van (4 Pax with Full A/C &amp; Chauffeur Guide)</option>
                     <option value="kdh-high-roof" data-i18n="contact_550_high_roof_kdh_luxury_van_6_8_pax">High Roof KDH Luxury Van (6–8 Pax with Full A/C &amp; National Tour Guide)</option>
@@ -271,6 +273,28 @@
                 </div>
 
                 <!-- Message -->
+                <div id="contact-acc-fields" class="form-group col-span-2 enq-accessible-fieldset" hidden>
+                  <div class="enq-accessible-fieldset-title" data-i18n="contact_552b_acc_details_title">Mobility, Equipment &amp; Personal Assistance Details</div>
+                  <div class="form-grid" style="margin-bottom:0;">
+                    <div class="form-group">
+                      <label for="form-mobility" class="form-label" data-i18n="contact_552c_mobility_req">Mobility or Accessibility Requirements</label>
+                      <input type="text" id="form-mobility" class="form-input" placeholder="e.g. Step-free ground-floor room, limited walking tolerance" data-i18n-placeholder="attr_552d_mobility_placeholder">
+                    </div>
+                    <div class="form-group">
+                      <label for="form-equipment" class="form-label" data-i18n="contact_552e_equipment_req">Wheelchair or Mobility Equipment (if applicable)</label>
+                      <input type="text" id="form-equipment" class="form-input" placeholder="e.g. Folding manual wheelchair + dimensions, walker" data-i18n-placeholder="attr_552f_equipment_placeholder">
+                    </div>
+                    <div class="form-group col-span-2">
+                      <label for="form-assistance" class="form-label" data-i18n="contact_552g_assistance_req">Personal Assistance Requirements</label>
+                      <select id="form-assistance" class="form-select">
+                        <option value="Dedicated Personal Travel Companion (Non-clinical travel assistance)" data-i18n="contact_552h_assistance_full">Dedicated Personal Travel Companion (Non-clinical travel assistance)</option>
+                        <option value="Assistance for selected sightseeing days & transfers" data-i18n="contact_552i_assistance_selected">Assistance for selected sightseeing days &amp; transfers</option>
+                        <option value="Discuss individual assistance options before confirming" data-i18n="contact_552j_assistance_discuss">Discuss individual assistance options before confirming</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="form-group col-span-2">
                   <label for="form-message" class="form-label" data-i18n-html="contact_553_your_message_or_special_wishes_s">Your Message or Special Wishes <span class="required">*</span></label>
                   <textarea id="form-message" class="form-textarea" placeholder="Tell us about what you want to see (wildlife, train ride, beach time, accommodation preferences, etc.)..." required data-i18n-placeholder="attr_554_tell_us_about_what_you_want_to_s"></textarea>
@@ -315,7 +339,7 @@
       <div class="footer-top-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo">
+            <img src="assets/images/logo.png" alt="SL Mango Exotic Tours Logo" class="footer-logo-img" width="58" height="58" data-i18n-alt="attr_2_sl_mango_exotic_tours_logo" loading="lazy">
             <span class="brand-name">SL Mango Exotic Tours</span>
           </div>
           <p class="footer-bio" data-i18n="index_271_bespoke_private_tours_executive_">
@@ -355,6 +379,7 @@
             <li><a href="tour-details.html?tour=silver-isle-explorer" data-i18n="index_280_silver_isle_explorer_10d">Silver Isle Explorer (10D)</a></li>
             <li><a href="tour-details.html?tour=the-serendib-heritage-highland-escape" data-i18n="index_281_the_serendib_heritage_highland_e">The Serendib Heritage &amp; Highland Escape (7D)</a></li>
             <li><a href="tour-details.html?tour=ceylon-romance" data-i18n="index_282_ceylon_romance_honeymoon_special">Ceylon Romance — Honeymoon Special (7D)</a></li>
+            <li><a href="tour-details.html?tour=accessible-assisted-sri-lanka" data-i18n="index_282b_accessible_assisted_sri_lanka_12d">Accessible &amp; Assisted Sri Lanka (12D)</a></li>
             <li><a href="contact.html" data-i18n="index_283_custom_bespoke_itinerary">Custom Bespoke Itinerary</a></li>
           </ul>
         </div>
@@ -402,5 +427,6 @@
   <script src="assets/js/tours.js"></script>
   <script src="assets/js/gallery.js"></script>
   <script src="assets/js/forms.js"></script>
+  <script src="assets/js/ceylon-effects.js"></script>
 </body>
 </html>

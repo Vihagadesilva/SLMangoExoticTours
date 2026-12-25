@@ -14,7 +14,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     await window.I18N.ready();
   }
 
-  // If on tours.html or homepage with #featured-tours-mount or #tours-catalog-mount
+  // If on homepage with Editorial 3D Tour Card Deck mount
+  initFeaturedToursDeck();
+
+  // If on tours.html or legacy homepage with #featured-tours-mount or #tours-catalog-mount
   initToursCatalog();
 
   // If on tour-details.html or standalone tour page with #tour-detail-mount
@@ -22,6 +25,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     initTourDetailPage();
   }
 });
+
+function getTourDetailUrl(tour) {
+  if (!tour) return 'tours.html';
+  if (tour.cleanUrl && window.location.protocol !== 'file:') {
+    return tour.cleanUrl;
+  }
+  return `tour-details.html?tour=${tour.slug}`;
+}
 
 /**
  * Renders tour cards in the catalog or homepage featured section
@@ -31,27 +42,72 @@ function initToursCatalog(initialCategory = 'all') {
   if (!mount || typeof TOURS_DATA === 'undefined') return;
 
   const filterBtns = document.querySelectorAll('.filter-btn[data-category]');
-  const cat = (initialCategory || 'all').toLowerCase();
+  const searchInput = document.getElementById('tours-search-input');
+  const searchClear = document.getElementById('tours-search-clear');
+  const urlParams = new URLSearchParams(window.location.search);
 
-  if (filterBtns.length) {
-    filterBtns.forEach(b => {
-      const isMatch = (b.getAttribute('data-category') || '').toLowerCase() === cat;
-      b.classList.toggle('active', isMatch);
-      b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-    });
+  let activeCat = (initialCategory || 'all').toLowerCase();
+  const paramCat = (urlParams.get('category') || '').toLowerCase().trim();
+  const paramQuery = (urlParams.get('q') || urlParams.get('destination') || '').trim();
+  if (paramCat && activeCat === 'all') {
+    activeCat = paramCat;
   }
 
-  if (cat === 'all') {
-    renderTourCards(mount, TOURS_DATA);
-  } else {
+  let activeSearch = (searchInput && searchInput.value ? searchInput.value : paramQuery).trim();
+  if (searchInput && paramQuery && !searchInput.value) {
+    searchInput.value = paramQuery;
+  }
+
+  function applyCatalogFilters() {
+    const query = activeSearch.toLowerCase();
+    if (searchClear) {
+      searchClear.hidden = !activeSearch.length;
+    }
+
+    if (filterBtns.length) {
+      filterBtns.forEach(b => {
+        const isMatch = (b.getAttribute('data-category') || '').toLowerCase() === activeCat;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+    }
+
     const filtered = TOURS_DATA.filter(t => {
-      const catSlug = (t.categorySlug || '').toLowerCase();
-      const catName = (t.category || '').toLowerCase();
-      const hasBadge = t.activityBadges && t.activityBadges.some(b => b.toLowerCase().includes(cat));
-      return catSlug === cat || catName.includes(cat) || hasBadge;
+      let matchesCat = activeCat === 'all';
+      if (!matchesCat) {
+        const catSlug = (t.categorySlug || '').toLowerCase();
+        const catName = (t.category || '').toLowerCase();
+        const hasBadge = t.activityBadges && t.activityBadges.some(b => b.toLowerCase().includes(activeCat));
+        matchesCat = catSlug === activeCat || catName.includes(activeCat) || Boolean(hasBadge);
+      }
+      if (!matchesCat) return false;
+
+      if (!query) return true;
+      const haystack = [
+        t.title, t.subtitle, t.category, t.collection, t.duration,
+        t.destinationsSummary, t.shortDescription, t.overview, t.suitableFor,
+        ...(t.highlights || []),
+        ...(t.activityBadges || []),
+        ...((t.days || []).flatMap(d => [d.title, d.subtitle, d.destination, d.introduction]))
+      ].filter(Boolean).join(' ').toLowerCase();
+      return haystack.includes(query);
     });
-    renderTourCards(mount, filtered.length ? filtered : TOURS_DATA);
+
+    if (!filtered.length) {
+      renderTourCards(mount, []);
+    } else {
+      renderTourCards(mount, filtered);
+    }
+
+    if (typeof window.refreshMotionReveals === 'function') {
+      setTimeout(() => window.refreshMotionReveals(), 50);
+    }
+    if (typeof ScrollTrigger !== 'undefined') {
+      setTimeout(() => ScrollTrigger.refresh(), 100);
+    }
   }
+
+  applyCatalogFilters();
 
   // Filter tabs on tours.html (bind listeners once)
   if (filterBtns.length) {
@@ -59,40 +115,281 @@ function initToursCatalog(initialCategory = 'all') {
       if (btn.dataset.i18nBound) return;
       btn.dataset.i18nBound = '1';
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => {
-          b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-
-        const selectedCat = (btn.getAttribute('data-category') || 'all').toLowerCase();
-        if (selectedCat === 'all') {
-          renderTourCards(mount, TOURS_DATA);
-        } else {
-          const filtered = TOURS_DATA.filter(t => {
-            const catSlug = (t.categorySlug || '').toLowerCase();
-            const catName = (t.category || '').toLowerCase();
-            const hasBadge = t.activityBadges && t.activityBadges.some(b => b.toLowerCase().includes(selectedCat));
-            return catSlug === selectedCat || catName.includes(selectedCat) || hasBadge;
-          });
-          renderTourCards(mount, filtered.length ? filtered : TOURS_DATA);
-        }
-
-        // Re-trigger motion reveals
-        if (typeof window.refreshMotionReveals === 'function') {
-          setTimeout(() => window.refreshMotionReveals(), 50);
-        }
-        if (typeof ScrollTrigger !== 'undefined') {
-          setTimeout(() => ScrollTrigger.refresh(), 100);
-        }
+        activeCat = (btn.getAttribute('data-category') || 'all').toLowerCase();
+        applyCatalogFilters();
       });
+    });
+  }
+
+  // Search box listener on tours.html (bind once)
+  if (searchInput && !searchInput.dataset.searchBound) {
+    searchInput.dataset.searchBound = '1';
+    searchInput.addEventListener('input', () => {
+      activeSearch = searchInput.value.trim();
+      applyCatalogFilters();
+    });
+  }
+  if (searchClear && !searchClear.dataset.searchBound) {
+    searchClear.dataset.searchBound = '1';
+    searchClear.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      activeSearch = '';
+      applyCatalogFilters();
+      if (searchInput) searchInput.focus();
     });
   }
 }
 
+/**
+ * Editorial 3D Tour Card Deck for Homepage ("Signature Sri Lankan Journeys")
+ * Pulls live directly from TOURS_DATA (zero duplicated package data).
+ * Supports: click supporting card to activate, prev/next buttons, 01 / 05 counter,
+ * Left/Right keyboard arrows when focused, touch swipe on mobile, and subtle
+ * desktop mouse-following 3D tilt (+-3.5deg max) on the active card only.
+ */
+function initFeaturedToursDeck() {
+  const deck = document.getElementById('featured-tours-deck-mount');
+  if (!deck || typeof TOURS_DATA === 'undefined' || !TOURS_DATA.length) return;
+
+  const stage = document.getElementById('sj-stage-wrap');
+  const prevBtn = document.getElementById('sj-prev-btn');
+  const nextBtn = document.getElementById('sj-next-btn');
+  const counterEl = document.getElementById('sj-counter');
+  const layoutEl = document.querySelector('#featured-tours .sj-layout');
+
+  const tours = TOURS_DATA.slice(0, 5);
+  const total = tours.length;
+  let activeIndex = Number.isInteger(window.__sjActiveIndex) ? (window.__sjActiveIndex % total + total) % total : 0;
+
+  // Map preferred 3 key destination indices from each tour's real destinationsSummary
+  // (keeps indices valid & naturally translated in all 12 languages)
+  const keyDestIndices = {
+    'golden-pearl-of-sri-lanka': [1, 2, 4],           // Sigiriya, Kandy, Ella
+    'silver-isle-explorer': [6, 5, 10],               // Kandy, Riverston, Galle
+    'the-serendib-heritage-highland-escape': [1, 4, 6], // Kandy, Nuwara Eliya, Bentota
+    'ceylon-romance': [0, 2, 3],                      // Kandy, Ella, Mirissa
+    'accessible-assisted-sri-lanka': [1, 6, 10]       // Pinnawala, Kandy, Galle
+  };
+
+  function getRouteSummary(tour) {
+    // Deduplicate real itinerary destinations while preserving order
+    const seen = new Set();
+    const unique = [];
+    (tour.destinationsSummary || '').split(/\s*[•·]\s*/).forEach(item => {
+      const clean = item.trim();
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        unique.push(clean);
+      }
+    });
+    const idxs = keyDestIndices[tour.slug];
+    const picked = (idxs && idxs.every(i => unique[i])) ? idxs.map(i => unique[i]) : unique.slice(0, 3);
+    const remaining = Math.max(0, unique.length - picked.length);
+    return {
+      shownText: picked.join(' · '),
+      remainingCount: remaining
+    };
+  }
+
+  function formatCounter(idx) {
+    const cur = String(idx + 1).padStart(2, '0');
+    const max = String(total).padStart(2, '0');
+    return `${cur} / ${max}`;
+  }
+
+  const viewJourneyText = _tourT('sj_view_journey', 'View Journey');
+  const exploreRouteText = _tourT('sj_explore_route', 'EXPLORE THE ROUTE');
+  const selectTourText = _tourT('sj_select_tour', 'Preview Tour');
+  deck.innerHTML = '';
+
+  tours.forEach((tour, idx) => {
+    const card = document.createElement('article');
+    card.className = 'sj-card';
+    card.setAttribute('data-index', String(idx));
+    card.setAttribute('data-slug', tour.slug);
+    card.setAttribute('aria-roledescription', 'slide');
+    card.setAttribute('aria-label', `${idx + 1} / ${total}: ${tour.title}`);
+
+    const durationText = tour.durationNights || tour.duration || `${tour.durationDays || ''} Days`;
+    const routeInfo = getRouteSummary(tour);
+    const moreLabel = routeInfo.remainingCount > 0
+      ? _tourT('sj_more_destinations', `+ ${routeInfo.remainingCount} More Destinations`, { count: routeInfo.remainingCount })
+      : '';
+    const tourHref = getTourDetailUrl(tour);
+
+    card.innerHTML = `
+      <div class="sj-card-media">
+        <img src="${tour.heroImage}" alt="${escapeHtml(tour.title)}" class="sj-card-img" loading="${idx === 0 ? 'eager' : 'lazy'}" width="600" height="400">
+      </div>
+      <div class="sj-card-body">
+        <h3 class="sj-card-title">${escapeHtml(tour.title)}</h3>
+        <span class="sj-card-rule" aria-hidden="true"></span>
+        <div class="sj-card-duration">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>${escapeHtml(durationText)}</span>
+        </div>
+        <p class="sj-card-desc">${escapeHtml(tour.shortDescription || '')}</p>
+        <div class="sj-route-block">
+          <span class="sj-route-eyebrow">${escapeHtml(exploreRouteText)}</span>
+          <div class="sj-route-line">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>${escapeHtml(routeInfo.shownText)}</span>
+          </div>
+          ${moreLabel ? `<span class="sj-route-more">${escapeHtml(moreLabel)}</span>` : ''}
+        </div>
+        <div class="sj-card-footer">
+          <a href="${tourHref}" class="sj-view-btn">
+            <span>${escapeHtml(viewJourneyText)}</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+          <span class="sj-select-cue" aria-hidden="true">
+            <span class="sj-select-arrow">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+            <span>${escapeHtml(selectTourText)}</span>
+          </span>
+        </div>
+      </div>
+    `;
+
+    // Clicking a supporting card brings it forward; active card's link navigates normally
+    card.addEventListener('click', (e) => {
+      const rel = (idx - activeIndex + total) % total;
+      if (rel !== 0) {
+        e.preventDefault();
+        setActive(idx);
+      }
+    });
+
+    // Subtle desktop mouse-following 3D tilt (max ±3.5°) on active card only
+    const canTilt = typeof window.matchMedia === 'function' &&
+                    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+                    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (canTilt) {
+      card.addEventListener('mousemove', (e) => {
+        if (card.getAttribute('data-rel') !== '0') return;
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = (nx * 7).toFixed(2);
+        const rotX = (-ny * 6).toFixed(2);
+        card.classList.add('is-tilting');
+        card.style.setProperty('--sj-tilt-y', `${rotY}deg`);
+        card.style.setProperty('--sj-tilt-x', `${rotX}deg`);
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--sj-tilt-y');
+        card.style.removeProperty('--sj-tilt-x');
+      });
+    }
+
+    deck.appendChild(card);
+  });
+
+  function updatePositions() {
+    window.__sjActiveIndex = activeIndex;
+    const cards = deck.querySelectorAll('.sj-card');
+    cards.forEach((c, idx) => {
+      const rel = (idx - activeIndex + total) % total;
+      c.setAttribute('data-rel', String(rel));
+      c.setAttribute('aria-hidden', rel === 0 ? 'false' : 'true');
+      const link = c.querySelector('.sj-view-btn');
+      if (link) link.setAttribute('tabindex', rel === 0 ? '0' : '-1');
+      if (rel !== 0) {
+        c.classList.remove('is-tilting');
+        c.style.removeProperty('--sj-tilt-y');
+        c.style.removeProperty('--sj-tilt-x');
+      }
+    });
+    if (counterEl) counterEl.textContent = formatCounter(activeIndex);
+  }
+
+  function setActive(newIdx) {
+    activeIndex = (newIdx % total + total) % total;
+    updatePositions();
+  }
+
+  // Bind navigation listeners once per page load (safe across i18n re-renders)
+  if (!deck.dataset.sjBound) {
+    deck.dataset.sjBound = '1';
+    if (prevBtn) prevBtn.addEventListener('click', () => setActive(activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => setActive(activeIndex + 1));
+
+    if (stage) {
+      stage.addEventListener('keydown', (e) => {
+        const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setActive(activeIndex + (isRtl ? -1 : 1));
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setActive(activeIndex + (isRtl ? 1 : -1));
+        }
+      });
+
+      // Touch swipe navigation on mobile
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          const isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+          setActive(activeIndex + ((dx < 0 ? 1 : -1) * (isRtl ? -1 : 1)));
+        }
+      }, { passive: true });
+    }
+  }
+
+  updatePositions();
+
+  // Scroll reveal (safe fallback if IntersectionObserver unavailable)
+  if (layoutEl && !layoutEl.classList.contains('is-visible')) {
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            layoutEl.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      obs.observe(layoutEl);
+    } else {
+      layoutEl.classList.add('is-visible');
+    }
+  }
+}
+
 window.initToursCatalog = initToursCatalog;
-window.initHomeToursSection = initToursCatalog;
+window.initFeaturedToursDeck = initFeaturedToursDeck;
+window.initHomeToursSection = function () {
+  initFeaturedToursDeck();
+  initToursCatalog();
+};
 
 /**
  * Helper to render an array of tour cards into a mount container
@@ -107,7 +404,7 @@ function renderTourCards(container, toursList) {
   }
 
   if (!toursList.length) {
-    container.innerHTML = `<div class="no-tours-found"><p>${_tourT('tourCards.noToursFound', 'No tour packages matched this category.')}</p></div>`;
+    container.innerHTML = `<div class="tours-empty-state"><p style="margin:0; color:var(--color-muted);">${_tourT('tourCards.noToursFound', 'No tour packages matched your search or category filter.')}</p></div>`;
     return;
   }
 
@@ -117,12 +414,14 @@ function renderTourCards(container, toursList) {
     const isSilver = tour.slug === 'silver-isle-explorer' || Boolean(tour.isSilverPackage);
     const isHeritage = tour.slug === 'the-serendib-heritage-highland-escape' || Boolean(tour.isHeritagePackage);
     const isHoneymoon = tour.slug === 'ceylon-romance' || Boolean(tour.isHoneymoonPackage);
+    const isAccessible = tour.slug === 'accessible-assisted-sri-lanka' || Boolean(tour.isAccessiblePackage);
 
     let packageClass = 'tour-card-standard';
     if (isGold) packageClass = 'tour-card-premium tour-card-gold-package';
     else if (isSilver) packageClass = 'tour-card-premium tour-card-silver-package';
     else if (isHeritage) packageClass = 'tour-card-premium tour-card-heritage-package';
     else if (isHoneymoon) packageClass = 'tour-card-premium tour-card-honeymoon-package';
+    else if (isAccessible) packageClass = 'tour-card-premium tour-card-accessible-package';
 
     card.className = `tour-card ${packageClass}`;
     card.setAttribute('data-category', tour.categorySlug || 'all');
@@ -131,7 +430,7 @@ function renderTourCards(container, toursList) {
     let buttonLabel = _tourT('tourCards.exploreTour', 'Explore Tour');
     if (isSilver) buttonLabel = _tourT('tourCards.viewTour', 'View Tour');
     if (isHoneymoon) buttonLabel = _tourT('tourCards.explorePackage', 'Explore Package');
-    const tourLink = `tour-details.html?tour=${tour.slug}`;
+    const tourLink = getTourDetailUrl(tour);
 
     // 1 & 2: Standardized Package Badge
     let badgeHtml = '';
@@ -206,6 +505,17 @@ function renderTourCards(container, toursList) {
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
           <span class="tour-badge-text">${honeymoonLbl}</span>
+        </span>
+      `;
+    } else if (isAccessible) {
+      const accLbl = _tourT('tourCards.accessibleBadgeLabel', 'ACCESSIBLE & ASSISTED');
+      badgeHtml = `
+        <span class="tour-card-badge tour-badge-accessible" aria-label="${escapeHtml(accLbl)}">
+          <svg class="tour-badge-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M9 12h6m-3-3v8m-3 4 3-4 3 4"></path>
+          </svg>
+          <span class="tour-badge-text">${accLbl}</span>
         </span>
       `;
     } else {
@@ -497,7 +807,12 @@ function initTourDetailPage() {
   if (typeof TOURS_DATA === 'undefined') return;
 
   const urlParams = new URLSearchParams(window.location.search);
-  const slug = urlParams.get('tour') || 'golden-pearl-of-sri-lanka';
+  let slug = urlParams.get('tour') || window.__PRESELECTED_TOUR__ || '';
+  if (!slug) {
+    const pathMatch = window.location.pathname.match(/\/tours\/([a-z0-9-]+)\/?$/i);
+    if (pathMatch) slug = pathMatch[1];
+  }
+  if (!slug) slug = 'golden-pearl-of-sri-lanka';
 
   // Find matching tour (defaults to Golden Pearl)
   let tour = TOURS_DATA.find(t => t.slug === slug);
@@ -509,6 +824,7 @@ function initTourDetailPage() {
   const isSilverExplorer = tour.slug === 'silver-isle-explorer' || tour.isSilverPackage;
   const isHeritageEscape = tour.slug === 'the-serendib-heritage-highland-escape' || tour.isHeritagePackage;
   const isHoneymoon = tour.slug === 'ceylon-romance' || Boolean(tour.isHoneymoonPackage);
+  const isAccessible = tour.slug === 'accessible-assisted-sri-lanka' || Boolean(tour.isAccessiblePackage);
   const hasNanuOyaTrain = hasNanuOyaTrainJourney(tour);
 
   // Toggle theme classes on hero and detail container cleanly
@@ -516,23 +832,25 @@ function initTourDetailPage() {
   const heroSectionEl = document.querySelector('.hero-tour-detail');
   if (detailMountEl) {
     detailMountEl.classList.toggle('tour-detail-honeymoon', isHoneymoon);
+    detailMountEl.classList.toggle('tour-detail-accessible', isAccessible);
   }
   if (heroSectionEl) {
     heroSectionEl.classList.toggle('hero-tour-honeymoon', isHoneymoon);
+    heroSectionEl.classList.toggle('hero-tour-accessible', isAccessible);
   }
 
   // Update localized page title & meta tags
-  document.title = `${tour.title} — ${tour.subtitle || tour.duration} | SL Mango Exotic Tours`;
+  document.title = tour.seoTitle || `${tour.title} — ${tour.subtitle || tour.duration} | SL Mango Exotic Tours`;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) {
-    metaDesc.setAttribute('content', `${tour.title}: ${tour.shortDescription}`);
+    metaDesc.setAttribute('content', tour.seoDescription || `${tour.title}: ${tour.shortDescription}`);
   }
 
   // Update Open Graph Metadata
   const ogTitle = document.querySelector('meta[property="og:title"]');
-  if (ogTitle) ogTitle.setAttribute('content', `${tour.title} — ${tour.subtitle || tour.duration}`);
+  if (ogTitle) ogTitle.setAttribute('content', tour.seoTitle || `${tour.title} — ${tour.subtitle || tour.duration}`);
   const ogDesc = document.querySelector('meta[property="og:description"]');
-  if (ogDesc) ogDesc.setAttribute('content', tour.shortDescription);
+  if (ogDesc) ogDesc.setAttribute('content', tour.seoDescription || tour.shortDescription);
   const ogImage = document.querySelector('meta[property="og:image"]');
   if (ogImage) ogImage.setAttribute('content', tour.heroImage);
 
@@ -576,6 +894,29 @@ function initTourDetailPage() {
     }
   };
   schemaScript.textContent = JSON.stringify(tripSchema, null, 2);
+
+  // Inject or Update FAQPage JSON-LD when FAQs exist
+  const existingFaqSchema = document.getElementById('tour-faq-jsonld');
+  if (Array.isArray(tour.faqs) && tour.faqs.length) {
+    const faqScript = existingFaqSchema || document.createElement('script');
+    faqScript.id = 'tour-faq-jsonld';
+    faqScript.type = 'application/ld+json';
+    faqScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": tour.faqs.map(item => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }))
+    }, null, 2);
+    if (!existingFaqSchema) document.head.appendChild(faqScript);
+  } else if (existingFaqSchema) {
+    existingFaqSchema.remove();
+  }
 
   // 1. Hydrate Cinematic Hero
   const heroTitle = document.getElementById('detail-hero-title');
@@ -634,6 +975,15 @@ function initTourDetailPage() {
           <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
         </svg>
         <span>${_tourT('tourDetail.honeymoonSpecialLabel', 'Honeymoon Special')} &bull; ${tour.packageLevel || ''}</span>
+      `;
+    } else if (isAccessible) {
+      heroBadge.className = 'badge tour-badge-accessible';
+      heroBadge.innerHTML = `
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: middle; margin-right: 6px;">
+          <circle cx="12" cy="5" r="2"></circle>
+          <path d="M9 12h6m-3-3v8m-3 4 3-4 3 4"></path>
+        </svg>
+        <span>${tour.badge || _tourT('tourCards.accessibleBadgeLabel', 'Assisted Travel')} &bull; ${tour.packageLevel || ''}</span>
       `;
     } else {
       heroBadge.textContent = tour.category;
@@ -758,6 +1108,10 @@ function initTourDetailPage() {
         'Scenic Hill Country': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
         'Coastal Adventures': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
         'Community Giving': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+        'Dedicated Personal Companion': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+        'Verified Venues & Hotels': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+        'Private Flexible Pacing': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+        'Transparent Access Guidance': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
         'Hill Country Romance': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>',
         'Scenic Highland Train': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8" cy="15" r="1.2" fill="currentColor"/><circle cx="16" cy="15" r="1.2" fill="currentColor"/></svg>',
         'Southern Beach Bliss': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M2 16h20M2 20h20M2 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
@@ -833,6 +1187,88 @@ function initTourDetailPage() {
       `;
     }
 
+    // Dedicated Personal Travel Companion Section (Accessible & Assisted Sri Lanka)
+    let personalCompanionHtml = '';
+    if (tour.personalCompanion && tour.personalCompanion.title) {
+      const pc = tour.personalCompanion;
+      personalCompanionHtml = `
+        <section class="companion-showcase-section" id="personal-companion-section" aria-label="${escapeHtml(pc.title)}">
+          <div class="companion-showcase-grid">
+            <div>
+              <span class="companion-eyebrow">${pc.eyebrow || _tourT('tourDetail.companionEyebrow', 'Dedicated Personal Travel Assistance')}</span>
+              <h3 class="companion-heading">${pc.title}</h3>
+              <div class="companion-intro">
+                ${(pc.paragraphs || []).map(p => `<p>${p}</p>`).join('')}
+              </div>
+              ${(pc.points && pc.points.length) ? `
+                <ul class="companion-points-list">
+                  ${pc.points.map(pt => `
+                    <li>
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span>${pt}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : ''}
+            </div>
+            <div>
+              ${pc.image ? `
+                <figure class="companion-media-figure">
+                  <div class="companion-media-frame">
+                    <img src="${pc.image}" alt="${escapeHtml(pc.imageAlt || pc.title)}" loading="lazy" width="600" height="450">
+                  </div>
+                  ${pc.imageCaption ? `<figcaption class="companion-media-caption">${pc.imageCaption}</figcaption>` : ''}
+                </figure>
+              ` : ''}
+            </div>
+          </div>
+          ${pc.disclaimerText ? `
+            <div class="companion-disclaimer-box" role="note">
+              <h4 class="companion-disclaimer-title">${pc.disclaimerTitle || _tourT('tourDetail.companionDisclaimerTitle', 'Important Service Clarification')}</h4>
+              <p>${pc.disclaimerText}</p>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    // Honest Accessibility & Travel Considerations Section
+    let accessibilityNotesHtml = '';
+    if (tour.accessibilityNotes && Array.isArray(tour.accessibilityNotes.items)) {
+      const an = tour.accessibilityNotes;
+      accessibilityNotesHtml = `
+        <section class="accessibility-notes-section" id="accessibility-considerations" aria-label="${escapeHtml(an.title)}">
+          <div class="accessibility-section-header">
+            <span class="companion-eyebrow">${an.eyebrow || _tourT('tourDetail.accessibilityEyebrow', 'Honest Access Planning')}</span>
+            <h3 class="companion-heading">${an.title}</h3>
+            ${an.intro ? `<p class="accessibility-section-intro">${an.intro}</p>` : ''}
+          </div>
+          <div class="accessibility-considerations-grid">
+            ${an.items.map(item => `
+              <div class="accessibility-consideration-item">
+                <h4 class="accessibility-consideration-label">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  <span>${item.title}</span>
+                </h4>
+                <p>${item.text}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${an.consultationNote ? `
+            <div class="accessibility-consultation-banner">
+              ${an.consultationNote}
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
     // Guide Selection Section
     let guideSectionHtml = '';
     if (tour.guideOptions && tour.guideOptions.optionA && tour.guideOptions.optionB) {
@@ -896,7 +1332,7 @@ function initTourDetailPage() {
 
       const staysHtml = staysList.length ? `
         <div class="accommodation-stays-wrap">
-          <div class="accommodation-stays-label">${_tourT('tourDetail.plannedDistributionLabel', 'Planned 6-Night Distribution')}</div>
+          <div class="accommodation-stays-label">${acc.staysLabel || _tourT('tourDetail.plannedDistributionLabel', 'Planned 6-Night Distribution')}</div>
           <div class="accommodation-stays-grid">
             ${staysList.map(s => `
               <div class="accommodation-stay-card">
@@ -953,6 +1389,31 @@ function initTourDetailPage() {
       `;
     }
 
+    // Transportation & Mobility Equipment Suitability Box
+    let transportSectionHtml = '';
+    if (tour.transportInfo && Array.isArray(tour.transportInfo.items)) {
+      const ti = tour.transportInfo;
+      transportSectionHtml = `
+        <div class="transport-suitability-box" id="transport-suitability-section">
+          <div class="section-header text-left" style="margin-bottom: 0.75rem;">
+            <span class="section-tag" style="background: rgba(23, 59, 53, 0.1); color: var(--color-primary);">${_tourT('tourDetail.transportTag', 'Private Vehicle & Equipment Fit')}</span>
+            <h3 class="h3" style="color: var(--color-ocean-navy);">${ti.title || _tourT('tourDetail.transportDefaultTitle', 'Transportation & Mobility Equipment Planning')}</h3>
+            <span class="accent-line"></span>
+          </div>
+          <ul class="tour-highlights-list" style="margin-top: 0.75rem;">
+            ${ti.items.map(item => `
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
     const overviewParagraphs = (tour.overview || '')
       .split('\n\n')
       .filter(p => p.trim().length > 0)
@@ -974,10 +1435,13 @@ function initTourDetailPage() {
           </ul>
         </div>
 
+        ${personalCompanionHtml}
         ${honeymoonExperiencesHtml}
         ${specialFeaturesHtml}
+        ${accessibilityNotesHtml}
         ${guideSectionHtml}
         ${accommodationSectionHtml}
+        ${transportSectionHtml}
       </div>
     `;
   }
@@ -1067,35 +1531,68 @@ function initTourDetailPage() {
       // Dedicated Day Visual Highlights (Day Gallery) with clean captions below
       let dayGalleryHtml = '';
       if (day.dayGallery && day.dayGallery.length) {
-        const galleryItems = day.dayGallery.map((img, idx) => `
-          <div class="day-gallery-card ${idx === 0 ? 'featured' : 'secondary'}">
-            <div class="day-gallery-item" onclick="openLightbox('${img.src}', '${escapeHtml(img.caption)}', '${escapeHtml(img.alt)}')" role="button" tabindex="0" aria-label="View photo: ${escapeHtml(img.caption)}">
-              <img src="${img.src}" alt="${img.alt}" loading="lazy" width="600" height="375" onerror="this.onerror=null;this.src='assets/images/destinations/sigiriya.jpg';">
-            </div>
-            ${img.caption ? `<div class="photo-caption-below">${escapeText(img.caption)}</div>` : ''}
-          </div>
-        `).join('');
+        if (tour.cleanGalleryCaptions) {
+          const cleanItems = day.dayGallery.map(img => {
+            const imgSrc = img.src || img.image || 'assets/images/destinations/sigiriya.jpg';
+            return `
+              <figure class="day-gallery-clean-figure" onclick="openLightbox('${imgSrc}', '${escapeHtml(img.caption)}', '${escapeHtml(img.alt)}')" role="button" tabindex="0" aria-label="View photo: ${escapeHtml(img.caption)}">
+                <div class="day-gallery-clean-img-wrap">
+                  <img src="${imgSrc}" alt="${escapeHtml(img.alt || img.caption || '')}" loading="lazy" width="600" height="375" onerror="this.onerror=null;this.src='assets/images/destinations/sigiriya.jpg';">
+                </div>
+                ${img.caption ? `<figcaption class="day-gallery-clean-caption">${escapeText(img.caption)}</figcaption>` : ''}
+              </figure>
+            `;
+          }).join('');
 
-        dayGalleryHtml = `
-          <div class="day-gallery-container">
-            <div class="day-gallery-label">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                <polyline points="21 15 16 10 5 21"></polyline>
-              </svg>
+          dayGalleryHtml = `
+            <div class="day-gallery-container">
+              <div class="day-gallery-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
                 <span>${_tourT('tourDetail.visualHighlightsSuffix', 'Day {day} Visual Highlights', { day: formattedDayNum })}</span>
+              </div>
+              <div class="day-gallery-clean">
+                ${cleanItems}
+              </div>
             </div>
-            <div class="day-gallery-grid">
-              ${galleryItems}
+          `;
+        } else {
+          const galleryItems = day.dayGallery.map((img, idx) => {
+            const imgSrc = img.src || img.image || 'assets/images/destinations/sigiriya.jpg';
+            return `
+              <div class="day-gallery-card ${idx === 0 ? 'featured' : 'secondary'}">
+                <div class="day-gallery-item" onclick="openLightbox('${imgSrc}', '${escapeHtml(img.caption)}', '${escapeHtml(img.alt)}')" role="button" tabindex="0" aria-label="View photo: ${escapeHtml(img.caption)}">
+                  <img src="${imgSrc}" alt="${img.alt}" loading="lazy" width="600" height="375" onerror="this.onerror=null;this.src='assets/images/destinations/sigiriya.jpg';">
+                </div>
+                ${img.caption ? `<div class="photo-caption-below">${escapeText(img.caption)}</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          dayGalleryHtml = `
+            <div class="day-gallery-container">
+              <div class="day-gallery-label">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span>${_tourT('tourDetail.visualHighlightsSuffix', 'Day {day} Visual Highlights', { day: formattedDayNum })}</span>
+              </div>
+              <div class="day-gallery-grid">
+                ${galleryItems}
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        }
       }
 
-      // Day 8 Safety Callout Notice (Diyaluma Pools)
+      // Day 8 Safety Callout Notice (Diyaluma Pools - Golden Pearl only)
       let safetyNoticeHtml = '';
-      if (day.day === 8) {
+      if (tour.slug === 'golden-pearl-of-sri-lanka' && day.day === 8) {
         safetyNoticeHtml = `
           <div class="day-safety-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1343,6 +1840,36 @@ function initTourDetailPage() {
       `;
     }
 
+    // Tour FAQ Accordion Section (when FAQs exist on the tour)
+    let faqsHtml = '';
+    if (Array.isArray(tour.faqs) && tour.faqs.length) {
+      faqsHtml = `
+        <section class="tour-faq-section" id="tour-faq-section" aria-label="${escapeHtml(_tourT('tourDetail.faqSectionTitle', 'Frequently Asked Questions'))}">
+          <span class="companion-eyebrow">${_tourT('tourDetail.faqEyebrow', 'Helpful Answers Before You Enquire')}</span>
+          <h3 class="companion-heading">${_tourT('tourDetail.faqSectionTitle', 'Frequently Asked Questions')}</h3>
+          <div class="tour-faq-list">
+            ${tour.faqs.map((item, fIdx) => `
+              <div class="tour-faq-item ${fIdx === 0 ? 'is-open' : ''}">
+                <button type="button" class="tour-faq-trigger" aria-expanded="${fIdx === 0 ? 'true' : 'false'}" aria-controls="tour-faq-panel-${fIdx}">
+                  <span>${item.question}</span>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="tour-faq-panel" id="tour-faq-panel-${fIdx}">
+                  <p style="margin:0;">${item.answer}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    const exclusionsNoteHtml = tour.exclusionsNote
+      ? `<p class="tour-exclusions-note">${tour.exclusionsNote}</p>`
+      : '';
+
     inclusionsMount.innerHTML = `
       ${trainNoticeHtml}
 
@@ -1369,10 +1896,12 @@ function initTourDetailPage() {
           <ul class="cross-list">
             ${excHtml}
           </ul>
+          ${exclusionsNoteHtml}
         </div>
       </div>
 
       ${travelNotesHtml}
+      ${faqsHtml}
 
       <!-- Luxury Upgrade Banner -->
       <div class="tour-highlights-box" style="margin-top: 2rem; background: #FFFFFF; border-left: 4px solid var(--color-ceylon-gold);">
@@ -1386,6 +1915,17 @@ function initTourDetailPage() {
 
       ${communityGivingHtml}
     `;
+
+    // Interactive FAQ accordion toggles
+    inclusionsMount.querySelectorAll('.tour-faq-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.tour-faq-item');
+        if (!item) return;
+        const willOpen = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
   }
 
   // 6. Hydrate Interactive Destination Photo Gallery
@@ -1433,6 +1973,18 @@ function initTourDetailPage() {
       `;
       sidebarEmblem = `<img src="assets/images/logo.png" alt="SL Mango Exotic Tours Emblem" style="width:46px; height:auto;">`;
       guideRowText = _tourT('tourDetail.sidebarGuideChauffeur', 'English-speaking Chauffeur Guide');
+    } else if (isAccessible) {
+      sidebarBadge = `
+        <span class="badge tour-badge-accessible" style="font-size:0.75rem; padding:0.35rem 0.85rem; display:inline-flex; align-items:center; gap:0.35rem;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M9 12h6m-3-3v8m-3 4 3-4 3 4"></path>
+          </svg>
+          <span>${tour.badge || _tourT('tourCards.accessibleBadgeLabel', 'Assisted Travel')}</span>
+        </span>
+      `;
+      sidebarEmblem = `<img src="assets/images/logo.png" alt="SL Mango Exotic Tours Emblem" style="width:46px; height:auto;">`;
+      guideRowText = _tourT('tourDetail.sidebarGuideNational', 'National Tourist Guide throughout');
     }
 
     sidebarMount.innerHTML = `
@@ -1461,14 +2013,21 @@ function initTourDetailPage() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>${_tourT('tourDetail.sidebarBreakfast', 'Daily breakfast included')}</span>
+            <span>${isAccessible ? _tourT('tourDetail.sidebarCustomMeals', 'Meal plan confirmed in final quotation') : _tourT('tourDetail.sidebarBreakfast', 'Daily breakfast included')}</span>
           </div>
           <div class="sidebar-feature-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
-            <span>${isHoneymoon ? _tourT('tourDetail.sidebarHotelIncluded', 'Selected Mid-Range Hotels included') : _tourT('tourDetail.sidebarHotel3Star', '3-Star Standard Hotels included')}</span>
+            <span>${isHoneymoon ? _tourT('tourDetail.sidebarHotelIncluded', 'Selected Mid-Range Hotels included') : (isAccessible ? _tourT('tourDetail.sidebarHotel3StarPlus', '3-Star Standard+ Hotels (4 & 5-Star Upgrades)') : _tourT('tourDetail.sidebarHotel3Star', '3-Star Standard Hotels included'))}</span>
           </div>
+          ${isAccessible ? `
+          <div class="sidebar-feature-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>${_tourT('tourDetail.sidebarCompanionOption', 'Dedicated Personal Travel Companion option')}</span>
+          </div>` : ''}
           ${isHoneymoon ? `
           <div class="sidebar-feature-row">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1620,6 +2179,7 @@ function renderDedicatedDestinationGallery(tour) {
     waterfalls: _tourT('tourDetail.catWaterfalls', 'Waterfalls & Adventure'),
     train: _tourT('tourDetail.catTrain', 'Scenic Train Journey'),
     beaches: _tourT('tourDetail.catBeaches', 'Tropical Beaches'),
+    coast: _tourT('tourDetail.catCoast', 'Coast & Waterways'),
     coastlines: _tourT('tourDetail.catBeaches', 'Tropical Beaches'),
     experiences: _tourT('tourDetail.catExperiences', 'Local Experiences')
   };
@@ -1756,24 +2316,42 @@ function renderTourEnquirySection(tour) {
 
   const isSilver = tour.slug === 'silver-isle-explorer' || tour.isSilverPackage;
   const isHoneymoon = tour.slug === 'ceylon-romance' || Boolean(tour.isHoneymoonPackage);
+  const isAccessible = tour.slug === 'accessible-assisted-sri-lanka' || Boolean(tour.isAccessiblePackage);
+  const enqCfg = tour.enquiryConfig || {};
   const tourSubtitle = tour.subtitle || `${tour.duration} Handcrafted Itinerary`;
+
+  const enquiryTag = isHoneymoon
+    ? _tourT('tourDetail.honeymoonEnquiryTag', 'Honeymoon Special Booking & Tailoring')
+    : (isAccessible
+      ? _tourT('tourDetail.accessibleEnquiryTag', 'Assisted Travel Consultation & Needs Review')
+      : (isSilver ? _tourT('tourDetail.silverEnquiryTag', 'Silver Collection Booking & Tailoring') : _tourT('tourDetail.defaultEnquiryTag', 'Start Planning Your Ceylon Journey')));
+
+  const enquiryTitle = enqCfg.heading || _tourT('tourDetail.enquireAboutTitle', 'Enquire About {title}', { title: tour.title });
+  const enquiryLead = enqCfg.description || (isHoneymoon
+    ? _tourT('tourDetail.honeymoonEnquiryLead', 'Share your preferred wedding or travel dates, accommodation style, and romantic wishes. Our tour director reviews every honeymoon enquiry directly and prepares a personalized quotation within a few hours.')
+    : _tourT('tourDetail.defaultEnquiryLead', 'Share your preferred dates, party size, and travel style. Our tour director reviews all enquiries directly and returns a comprehensive, transparent quotation with confirmed hotel categories within a few hours.'));
+
+  const showAccFields = Boolean(enqCfg.showAccessibilityFields || isAccessible);
 
   enquirySection.innerHTML = `
     <div class="container">
       <div class="tour-enquiry-card ${isHoneymoon ? 'tour-enquiry-card-honeymoon' : ''}">
         <div class="tour-enquiry-header">
-          <span class="section-tag">${isHoneymoon ? _tourT('tourDetail.honeymoonEnquiryTag', 'Honeymoon Special Booking & Tailoring') : (isSilver ? _tourT('tourDetail.silverEnquiryTag', 'Silver Collection Booking & Tailoring') : _tourT('tourDetail.defaultEnquiryTag', 'Start Planning Your Ceylon Journey'))}</span>
-          <h2 class="tour-enquiry-title">${_tourT('tourDetail.enquireAboutTitle', 'Enquire About {title}', { title: tour.title })}</h2>
+          <span class="section-tag">${enquiryTag}</span>
+          <h2 class="tour-enquiry-title">${enquiryTitle}</h2>
           <div class="tour-enquiry-subtitle">${isHoneymoon ? _tourT('tourDetail.honeymoonEnquirySub', 'Seven days. Six nights. A thousand beautiful memories.') : _tourT('tourDetail.defaultEnquirySub', '{duration}. Countless authentic experiences. One seamless private journey.', { duration: tour.duration })}</div>
           <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-top: 0.5rem; margin-bottom: 0;">
-            ${isHoneymoon
-              ? _tourT('tourDetail.honeymoonEnquiryLead', 'Share your preferred wedding or travel dates, accommodation style, and romantic wishes. Our tour director reviews every honeymoon enquiry directly and prepares a personalized quotation within a few hours.')
-              : _tourT('tourDetail.defaultEnquiryLead', 'Share your preferred dates, party size, and travel style. Our tour director reviews all enquiries directly and returns a comprehensive, transparent quotation with confirmed hotel categories within a few hours.')}
+            ${enquiryLead}
           </p>
         </div>
 
         <form id="tour-package-enquiry-form" class="tour-enquiry-form" novalidate>
+          <input type="hidden" id="enq-tour-package" name="tourPackage" value="${escapeHtml(tour.title)}">
           <div class="tour-enquiry-grid">
+            <div class="form-group tour-enquiry-full">
+              <label for="enq-selected-package" class="form-label">${_tourT('tourDetail.selectedTourPackageLabel', 'Selected Tour Package')}</label>
+              <input type="text" id="enq-selected-package" class="form-control" value="${escapeHtml(tour.title)} (${escapeHtml(tour.duration)})" readonly>
+            </div>
             <div class="form-group">
               <label for="enq-name" class="form-label">${_tourT('tourDetail.formFullName', 'Full Name')} <span style="color:#d9534f;">*</span></label>
               <input type="text" id="enq-name" name="name" class="form-control" placeholder="${escapeHtml(_tourT('tourDetail.formNamePlaceholder', 'e.g. David & Sarah Jenkins'))}" required>
@@ -1845,6 +2423,30 @@ function renderTourEnquirySection(tour) {
               </select>
             </div>
 
+            ${showAccFields ? `
+            <div class="form-group tour-enquiry-full enq-accessible-fieldset">
+              <div class="enq-accessible-fieldset-title">${_tourT('tourDetail.accNeedsFieldsetTitle', 'Mobility, Equipment & Personal Assistance Details')}</div>
+              <div class="tour-enquiry-grid">
+                <div class="form-group">
+                  <label for="enq-mobility" class="form-label">${_tourT('tourDetail.formMobility', 'Mobility or Accessibility Requirements')}</label>
+                  <input type="text" id="enq-mobility" name="mobility" class="form-control" placeholder="${escapeHtml(_tourT('tourDetail.formMobilityPlaceholder', 'e.g. Step-free ground-floor room preference, limited walking stamina, step assistance'))}">
+                </div>
+                <div class="form-group">
+                  <label for="enq-equipment" class="form-label">${_tourT('tourDetail.formEquipment', 'Wheelchair or Mobility Equipment (if applicable)')}</label>
+                  <input type="text" id="enq-equipment" name="equipment" class="form-control" placeholder="${escapeHtml(_tourT('tourDetail.formEquipmentPlaceholder', 'e.g. Manual folding wheelchair + folded dimensions, walking frame, none'))}">
+                </div>
+                <div class="form-group tour-enquiry-full">
+                  <label for="enq-assistance" class="form-label">${_tourT('tourDetail.formAssistance', 'Personal Assistance Requirements')}</label>
+                  <select id="enq-assistance" name="assistance" class="form-control">
+                    <option value="Full-day Dedicated Personal Travel Companion (Non-clinical)">${_tourT('tourDetail.assistanceFull', 'Dedicated Personal Travel Companion (Non-clinical travel assistance)')}</option>
+                    <option value="Selected Excursions & Transfers Companion Support">${_tourT('tourDetail.assistanceSelected', 'Assistance for selected sightseeing days & transfers')}</option>
+                    <option value="Family-assisted (Hotel & vehicle accessibility coordination only)">${_tourT('tourDetail.assistanceFamily', 'Family-assisted (Hotel & vehicle coordination only)')}</option>
+                    <option value="Discuss requirements by phone / email">${_tourT('tourDetail.assistanceDiscuss', 'Discuss individual assistance options before confirming')}</option>
+                  </select>
+                </div>
+              </div>
+            </div>` : ''}
+
             <div class="form-group tour-enquiry-full">
               <label for="enq-requests" class="form-label">${_tourT('tourDetail.formRequests', 'Additional Requirements or Tailoring Preferences')}</label>
               <textarea id="enq-requests" name="requests" class="form-control" rows="4" placeholder="${escapeHtml(_tourT('tourDetail.formRequestsPlaceholder', 'Share any specific wishes: e.g. hot-air balloon ride booking, dietary preferences, extra beach leisure, room types, or community school visit participation...'))}"></textarea>
@@ -1894,6 +2496,9 @@ function renderTourEnquirySection(tour) {
       const childrenSelect = document.getElementById('enq-children');
       const accomSelect = document.getElementById('enq-accommodation');
       const guideSelect = document.getElementById('enq-guide');
+      const mobilityInput = document.getElementById('enq-mobility');
+      const equipmentInput = document.getElementById('enq-equipment');
+      const assistanceSelect = document.getElementById('enq-assistance');
       const requestsInput = document.getElementById('enq-requests');
 
       // Validation
@@ -1923,10 +2528,18 @@ function renderTourEnquirySection(tour) {
         adults: adultsSelect ? adultsSelect.value : '2 Adults',
         children: childrenSelect ? childrenSelect.value : '0 Children',
         accommodation: accomSelect ? accomSelect.value : '3-Star Standard',
-        guide: guideSelect ? guideSelect.value : 'Option A – National Tourist Guide',
+        guide: guideSelect ? guideSelect.value : 'Option A',
+        mobility: mobilityInput && mobilityInput.value.trim() ? mobilityInput.value.trim() : '',
+        equipment: equipmentInput && equipmentInput.value.trim() ? equipmentInput.value.trim() : '',
+        assistance: assistanceSelect ? assistanceSelect.value : '',
         requests: requestsInput && requestsInput.value.trim() ? requestsInput.value.trim() : 'None specified',
         interest: tour.title
       };
+
+      const accDetailsBlock = (payload.mobility || payload.equipment || payload.assistance) ? `
+*Mobility Requirements:* ${payload.mobility || 'To be discussed'}
+*Mobility Equipment:* ${payload.equipment || 'Not specified'}
+*Personal Assistance:* ${payload.assistance || 'To be discussed'}` : '';
 
       const formattedText = 
 `*NEW TOUR ENQUIRY — SL MANGO EXOTIC TOURS*
@@ -1940,7 +2553,7 @@ function renderTourEnquirySection(tour) {
 *Preferred Travel Date:* ${payload.dates}
 *Party Size:* ${payload.adults}, ${payload.children}
 *Preferred Guide Experience:* ${payload.guide}
-*Preferred Accommodation:* ${payload.accommodation}
+*Preferred Accommodation:* ${payload.accommodation}${accDetailsBlock}
 
 *Special Requests & Notes:*
 ${payload.requests}
